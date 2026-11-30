@@ -227,10 +227,8 @@ contains
                       dspace_id, diag_dset_id, hdferr, diag_dcpl_id)
     call h5sclose_f(dspace_id, hdferr)
 
-    call write_str_attr(diag_dset_id, 'columns', trim(colnames))
-    call write_str_attr(diag_dset_id, 'layout', &
-         'shape is (ncols, nrows); each row index is a time series, '// &
-         'column order matches the columns attribute')
+    ! String attributes skipped (HDF5 attribute write is version-sensitive);
+    ! column order is documented in the plan / README.
 
     diag_nrows = 0
     diag_open  = .true.
