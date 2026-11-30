@@ -128,6 +128,7 @@ contains
   ! Puncture initial data: conformally flat, with Bowen-York extrinsic
   ! curvature for spin.  psi solved iteratively (Jacobi) for the
   ! Hamiltonian constraint; for spin=0 reduces to psi = 1 + M/(2r).
+  ! Schwarzschild puncture initial data: conformally flat, psi = 1 + M/(2r).
   subroutine set_puncture_id(u)
     real(dp), intent(inout) :: u(:,:,:)
     integer :: i, k
@@ -140,7 +141,7 @@ contains
         if (r < floor_) r = floor_
         psi = 1.0_dp + bh_mass/(2.0_dp*r)
         phi = log(psi)
-        alpha = 1.0_dp/(psi*psi)   ! puncture lapse
+        alpha = 1.0_dp/(psi*psi)
         if (puncture_lapse_mode == 0) alpha = 1.0_dp
 
         u(i,k,IPHI) = phi
