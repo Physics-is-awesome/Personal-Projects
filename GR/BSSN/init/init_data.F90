@@ -134,6 +134,7 @@ contains
     integer :: i, k
     real(dp) :: r, psi, phi, alpha
     real(dp), parameter :: floor_ = 1.0e-8_dp
+    real(dp) :: x, z
 
     do k = 1, Nz
       do i = 1, Nx
@@ -144,11 +145,21 @@ contains
         alpha = 1.0_dp/(psi*psi)
         if (puncture_lapse_mode == 0) alpha = 1.0_dp
 
+        ! Bowen-York conformal A_tilde for spin (approximate psi, no
+        ! iterative solve).  A^xz = 3 S n^x / (r^3 psi^2).
+        x = xg(i)-bh_center_x; z = zg(k)-bh_center_z
+        r = sqrt(x*x+z*z); if (r < floor_) r = floor_
+
         u(i,k,IPHI) = phi
         u(i,k,IGXX) = 1.0_dp; u(i,k,IGXY) = 0.0_dp; u(i,k,IGXZ) = 0.0_dp
         u(i,k,IGYY) = 1.0_dp; u(i,k,IGYZ) = 0.0_dp; u(i,k,IGZZ) = 1.0_dp
         u(i,k,IK)   = 0.0_dp
-        u(i,k,IAXX) = 0.0_dp; u(i,k,IAXY) = 0.0_dp; u(i,k,IAXZ) = 0.0_dp
+        u(i,k,IAXX) = 0.0_dp; u(i,k,IAXY) = 0.0_dp
+        if (abs(bh_spin) > 0.0_dp) then
+          u(i,k,IAXZ) = 3.0_dp*bh_spin*(x/r)/(r*r*r) / (psi*psi)
+        else
+          u(i,k,IAXZ) = 0.0_dp
+        end if
         u(i,k,IAYY) = 0.0_dp; u(i,k,IAYZ) = 0.0_dp; u(i,k,IAZZ) = 0.0_dp
         u(i,k,IALPHA) = alpha
         u(i,k,IBETAX) = 0.0_dp; u(i,k,IBETAY) = 0.0_dp; u(i,k,IBETAZ) = 0.0_dp
@@ -157,6 +168,7 @@ contains
       end do
     end do
   end subroutine set_puncture_id
+
 
 
   ! compute conformal connections via contracting the derivatives of the inverse metric
