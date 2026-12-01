@@ -17,7 +17,7 @@ zmax = 12.0
 
 # --- Black hole ---
 bh_mass     = 1.0
-bh_spin     = 0.5   ! spinning puncture (Bowen-York, approx psi)
+bh_spin     = 0.0   ! Schwarzschild puncture (spin 0)
 bh_center_x = 0.0
 bh_center_z = 0.0
 

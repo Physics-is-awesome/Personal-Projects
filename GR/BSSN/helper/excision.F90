@@ -4,10 +4,14 @@ module excision_mod
   use params_mod, only: Nx, Nz, r_excise, dx, bh_spin, excision_order, slicing_mode
   use grid_mod,   only: xg, zg
   use vars_mod,   only: NVARS, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
-                        IALPHA, IBETAX, IBETAZ
+                        IALPHA, IBETAX, IBETAY, IBETAZ, IBX, IBY, IBZ, &
+                        IK, IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, &
+                        IGTX, IGTY, IGTZ
 
   implicit none
   private
+
+  real(dp), parameter :: r_puncture = 1.0_dp
 
   !---------------------------------------------------------------------------
   ! Point classification
