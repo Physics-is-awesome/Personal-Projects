@@ -158,6 +158,7 @@ contains
     end do
   end subroutine set_puncture_id
 
+
   ! compute conformal connections via contracting the derivatives of the inverse metric
   subroutine compute_conformal_connections(u)
     real(dp), intent(inout) :: u(:,:,:)
