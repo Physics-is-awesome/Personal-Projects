@@ -1,0 +1,24 @@
+---- S1/S2: gradient and two RHS routes (random 3-level states)
+[PASS] S1   |grad H - FD| / |grad H|: 4.898e-12  (tol 1e-07)
+[PASS] S2   |J grad H - Vlasov-weak RHS|: 5.551e-17  (tol 1e-12)
+---- S3: conservation laws of the finite-dimensional ODE (k=3, 8x16 cells)
+[PASS] S3a  total mass drift: 0.000e+00  (tol 1e-14)
+[PASS] S3b  total momentum drift (initial P0 = 0.0e+00): 3.553e-15  (tol 1e-12)
+      energy drift |dH|/H0 = 4.90e-02   max det M2 drift = 3.42e-03  (RK4, dt=0.05: approximate)
+---- S4: reference solver convergence
+      Nq=64 Np=512 dt=0.025: E(q) rms 1.517580e-02  energy 9.3015942176  mom -2.1e-12
+      Nq=64 Np=512 dt=0.0125: E(q) rms 1.517581e-02  energy 9.3015943425  mom -4.0e-12
+      Nq=96 Np=768 dt=0.0125: E(q) rms 1.517581e-02  energy 9.3015943425  mom 1.7e-12
+      (field Fourier coefficients are O(1e-3..1e-2); tolerances below are absolute)
+[PASS] S4a  time convergence |E(dt=.025)-E(dt=.0125)|: 1.112e-08  (tol 1e-07)
+[PASS] S4b  grid  convergence |E(64x512)-E(96x768)| (dt=.0125): 2.818e-14  (tol 1e-07)
+[PASS] S4c  reference energy conservation  |H(6)-H(0)|/H(0): 8.974e-10  (tol 1e-08)
+[PASS] S4d  reference momentum |P(6)| (P(0)=0): 3.960e-12  (tol 1e-10)
+---- S5: decorated-system time-step convergence (k=3, 16x32 cells, T=6)
+      dt=0.1:  E-field rms 2.69681434e-02
+      dt=0.05:  E-field rms 2.69684080e-02
+      dt=0.025:  E-field rms 2.69684219e-02
+      successive differences: 1.44e-06, 9.18e-08  (ratio 15.6)
+[PASS] S5   RK4 time error at dt=0.05 (vs dt=0.025): 9.185e-08  (tol 1e-06)
+
+ALL SELF-CONSISTENT SANITY TESTS PASSED

@@ -1,0 +1,68 @@
+---- N1: two independent RHS routes, k=1..5
+[PASS] N1  k=1 harmonic m=1.3: |J grad H - weak|: 1.612e-16  (tol 1e-12)
+[PASS] N1  k=1 quartic m=1.3: |J grad H - weak|: 3.223e-17  (tol 1e-12)
+[PASS] N1  k=1 Fourier m=2.5: |J grad H - weak|: 1.157e-16  (tol 1e-12)
+[PASS] N1  k=2 harmonic m=1.3: |J grad H - weak|: 1.109e-16  (tol 1e-12)
+[PASS] N1  k=2 quartic m=1.3: |J grad H - weak|: 4.836e-17  (tol 1e-12)
+[PASS] N1  k=2 Fourier m=2.5: |J grad H - weak|: 7.802e-17  (tol 1e-12)
+[PASS] N1  k=3 harmonic m=1.3: |J grad H - weak|: 3.535e-16  (tol 1e-12)
+[PASS] N1  k=3 quartic m=1.3: |J grad H - weak|: 4.627e-17  (tol 1e-12)
+[PASS] N1  k=3 Fourier m=2.5: |J grad H - weak|: 2.222e-16  (tol 1e-12)
+[PASS] N1  k=4 harmonic m=1.3: |J grad H - weak|: 1.757e-16  (tol 1e-12)
+[PASS] N1  k=4 quartic m=1.3: |J grad H - weak|: 1.313e-16  (tol 1e-12)
+[PASS] N1  k=4 Fourier m=2.5: |J grad H - weak|: 1.967e-16  (tol 1e-12)
+[PASS] N1  k=5 harmonic m=1.3: |J grad H - weak|: 3.241e-16  (tol 1e-12)
+[PASS] N1  k=5 quartic m=1.3: |J grad H - weak|: 6.759e-17  (tol 1e-12)
+[PASS] N1  k=5 Fourier m=2.5: |J grad H - weak|: 2.624e-16  (tol 1e-12)
+---- N1b: finite-difference check of the analytic gradient (k=4,5, Fourier field)
+[PASS] N1b k=4 |grad - FD|/|grad|: 5.272e-10  (tol 1e-06)
+[PASS] N1b k=5 |grad - FD|/|grad|: 6.873e-10  (tol 1e-06)
+---- N1c: finite-difference Jacobiator of J_matrix (independent of SymPy), k=1..5
+[PASS] N1c k=2 max|Jacobiator|: 0.000e+00  (tol 1e-08)
+[PASS] N1c k=3 max|Jacobiator|: 7.890e-11  (tol 1e-08)
+[PASS] N1c k=4 max|Jacobiator|: 1.567e-10  (tol 1e-08)
+[PASS] N1c k=5 max|Jacobiator|: 8.339e-10  (tol 1e-08)
+---- N2: harmonic oscillator, ODE vs exact linear transformation of ALL moments, k=1..5, T=7
+[PASS] N2  k=1: max |ODE - exact linear pushforward|: 2.220e-14  (tol 1e-10)
+[PASS] N2  k=2: max |ODE - exact linear pushforward|: 5.351e-14  (tol 1e-10)
+[PASS] N2  k=3: max |ODE - exact linear pushforward|: 2.802e-14  (tol 1e-10)
+[PASS] N2  k=4: max |ODE - exact linear pushforward|: 3.461e-14  (tol 1e-10)
+[PASS] N2  k=5: max |ODE - exact linear pushforward|: 3.599e-14  (tol 1e-10)
+---- N3: finite symmetric Gaussian cluster, quartic potential, T=6 (exact characteristics = independent truth)
+   eps              0.200      0.140      0.100      0.070      0.050   fitted rate
+   weak err k=1  1.31e-01   7.94e-02   4.40e-02   2.23e-02   1.16e-02   eps^1.77
+   weak err k=2  1.31e-01   7.94e-02   4.40e-02   2.23e-02   1.16e-02   eps^1.77
+   weak err k=3  5.62e-02   1.24e-02   2.84e-03   6.21e-04   1.55e-04   eps^4.26
+   weak err k=4  5.62e-02   1.24e-02   2.84e-03   6.21e-04   1.55e-04   eps^4.26
+   weak err k=5  1.81e-02   3.23e-03   4.57e-04   5.05e-05   6.21e-06   eps^5.80
+   max moment err k=2  1.88e-01   1.02e-01   5.44e-02   2.72e-02   1.40e-02   eps^1.88
+   max moment err k=3  1.40e-01   3.26e-02   7.90e-03   1.84e-03   4.77e-04   eps^4.11
+   max moment err k=4  2.14e-01   7.09e-02   2.05e-02   5.11e-03   1.35e-03   eps^3.68
+   max moment err k=5  1.88e-01   3.88e-02   7.21e-03   9.70e-04   1.36e-04   eps^5.24
+[PASS] N3  k=1: weak-average error rate 1.77, predicted 2 (symmetric cluster)
+[PASS] N3  k=2: weak-average error rate 1.77, predicted 2 (symmetric cluster)
+[PASS] N3  k=3: weak-average error rate 4.26, predicted 4 (symmetric cluster)
+[PASS] N3  k=4: weak-average error rate 4.26, predicted 4 (symmetric cluster)
+[PASS] N3  k=5: weak-average error rate 5.80, predicted 6 (symmetric cluster)
+---- N4: conservation along a self-consistent run (cells 16x64, T=4, RK4 dt=0.025)
+   k=3: 1008 particles, dH/H 1.09e-09, dP 9.6e-16, dM0 0.0e+00, Casimir relative drifts detM2: 4.7e-08
+[PASS] N4  k=3 mass drift: 0.000e+00  (tol 1e-13)
+[PASS] N4  k=3 momentum drift: 9.633e-16  (tol 1e-12)
+[PASS] N4  k=3 energy drift (RK4, small dt): 1.086e-09  (tol 1e-06)
+[PASS] N4  k=3 Casimir detM2 relative drift (RK4 approximate): 4.674e-08  (tol 1e-04)
+   k=4: 1008 particles, dH/H 1.07e-09, dP 5.2e-16, dM0 0.0e+00, Casimir relative drifts disc3: 4.2e-07
+[PASS] N4  k=4 mass drift: 0.000e+00  (tol 1e-13)
+[PASS] N4  k=4 momentum drift: 5.192e-16  (tol 1e-12)
+[PASS] N4  k=4 energy drift (RK4, small dt): 1.074e-09  (tol 1e-06)
+[PASS] N4  k=4 Casimir disc3 relative drift (RK4 approximate): 4.220e-07  (tol 1e-04)
+   k=5: 1008 particles, dH/H 1.14e-09, dP 9.6e-16, dM0 0.0e+00, Casimir relative drifts I4: 4.5e-07, J4: 5.8e-06
+[PASS] N4  k=5 mass drift: 0.000e+00  (tol 1e-13)
+[PASS] N4  k=5 momentum drift: 9.633e-16  (tol 1e-12)
+[PASS] N4  k=5 energy drift (RK4, small dt): 1.136e-09  (tol 1e-06)
+[PASS] N4  k=5 Casimir I4 relative drift (RK4 approximate): 4.494e-07  (tol 1e-04)
+[PASS] N4  k=5 Casimir J4 relative drift (RK4 approximate): 5.822e-06  (tol 1e-04)
+---- N5: regression, k=3 against the original sw3 package (same cells, same field)
+[PASS] N5  rhs  |sw3 - swk|: 2.220e-16  (tol 1e-13)
+[PASS] N5  energy |sw3 - swk|: 0.000e+00  (tol 1e-12)
+
+ALL swk TESTS PASSED

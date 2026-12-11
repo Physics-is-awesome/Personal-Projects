@@ -1,0 +1,6 @@
+wall time [s] of the cheapest tested run reaching the target (T=10 space-time error); grid in brackets
+  1e-02       3s (16x128, 5k DOF)           6s (12x256, 22k DOF)          6s (12x256, 33k DOF)         10s (8x512, 63k DOF)      
+  1e-03      18s (48x256, 33k DOF)         13s (24x256, 44k DOF)         11s (12x512, 67k DOF)         16s (12x512, 94k DOF)     
+  1e-04     186s (192x512, 268k DOF)       16s (16x512, 59k DOF)         16s (16x512, 89k DOF)         19s (16x512, 126k DOF)    
+  1e-05  -                                 28s (24x512, 89k DOF)     -                                 19s (16x512, 126k DOF)    
+  1e-06  -                             -                             -                                 31s (24x512, 189k DOF)    

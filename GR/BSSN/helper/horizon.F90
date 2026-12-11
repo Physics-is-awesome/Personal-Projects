@@ -603,6 +603,11 @@ contains
     do s = 1, min(size(seeds), NCAND)
        cand(s) = seeds(s)
     end do
+    ! Always try the caller's guess itself (important for puncture data).
+    if (ntry < NCAND) then
+      ntry = ntry + 1
+      cand(ntry) = guess
+    end if
     do s = 1, NLAD
        if (ntry >= NCAND) exit
        ntry = ntry + 1
@@ -688,7 +693,7 @@ contains
     integer  :: is
 
     nseed = 0
-    rlo = 0.30_hdp*guess
+    rlo = max(0.30_hdp*guess, 2.5_hdp*min(dxg,dzg))
     rhi = 4.00_hdp*guess
     ok_prev = .false.
     th_prev = 0.0_hdp

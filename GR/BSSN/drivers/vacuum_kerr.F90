@@ -164,7 +164,8 @@ program main
   print '(A,F6.3,A,F6.3,A,F6.3)', " dx=", dx, "  dy=", dy, "  dz=", dz
   print '(A,F6.3,A,F6.3)', " BH mass M=", bh_mass, "   spin a=", bh_spin
   if (initial_data_mode == 2) then
-    ! Isotropic-coordinate Kerr puncture horizon radius.
+    ! Isotropic-coordinate reference radius.  For Bowen-York puncture data the
+    ! apparent horizon is near M/2 (isotropic Schwarzschild) even with spin.
     r_horizon = 0.5_dp*sqrt(max(bh_mass**2 - bh_spin**2, 0.0_dp))
     if (r_horizon <= 0.0_dp) r_horizon = 0.25_dp*bh_mass
   else
@@ -617,7 +618,7 @@ contains
     end if
 
     call horizon_adm_from_state(u, IPHI, IK, ICONFMET, IATILDE, 1, 1)
-    call find_horizon(hz, r_horizon, hz_ierr)     ! r_horizon only seeds the 1st solve
+    call find_horizon(hz, merge(0.5_dp*bh_mass, r_horizon, initial_data_mode == 2), hz_ierr)
 
     if (hz_ierr /= 0) then
       call horizon_log_line(hz_unit, step, tnow, hz)

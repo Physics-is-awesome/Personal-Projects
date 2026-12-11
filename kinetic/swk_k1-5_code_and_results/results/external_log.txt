@@ -1,0 +1,39 @@
+---- T1: structure and two independent RHS routes
+[PASS] T1a  J_matrix g == apply_J: 0.000e+00  (tol 1e-14)
+[PASS] T1b  J antisymmetric: 0.000e+00  (tol 1e-15)
+[PASS] T1c  J grad H  ==  Vlasov-weak RHS  (harmonic): 2.220e-16  (tol 1e-13)
+[PASS] T1c  J grad H  ==  Vlasov-weak RHS  (quartic): 1.776e-15  (tol 1e-13)
+---- T2: finite-difference gradient test (quartic)
+[PASS] T2   |grad H - FD|: 3.482e-10  (tol 1e-07)
+---- T3: harmonic oscillator, exact vs numerical
+[PASS] T3a  RK4 (dt=0.01) vs exact, all 8 variables, T=25: 5.049e-10  (tol 1e-09)
+[PASS] T3b  DOP853 vs exact, T=25: 9.094e-14  (tol 1e-10)
+        implicit midpoint dt=0.01 error 2.66e-05  (2nd order)
+---- T4: quartic oscillator, independent flow-map reference
+   T=  0.0: |decorated ODE (DOP853) - flow-map reference| = 0.00e+00   RK4(dt=.005): 0.00e+00
+   T=  5.0: |decorated ODE (DOP853) - flow-map reference| = 3.16e-13   RK4(dt=.005): 2.54e-09
+   T= 10.0: |decorated ODE (DOP853) - flow-map reference| = 1.52e-12   RK4(dt=.005): 1.03e-08
+   T= 20.0: |decorated ODE (DOP853) - flow-map reference| = 5.85e-11   RK4(dt=.005): 3.56e-07
+[PASS] T4   decorated ODE == pushforward of (Z,A,B) flow (worst over T): 5.847e-11  (tol 1e-09)
+---- T5: finite Gaussian cluster (exact characteristics) -> moments about the image of the centre
+   eps= 0.200  weak err k=1 1.31e-01  k=2 1.31e-01  k=3 5.62e-02 | moment err  M1 3.78e-02  M2 1.40e-01
+   eps= 0.100  weak err k=1 4.40e-02  k=2 4.40e-02  k=3 2.84e-03 | moment err  M1 2.08e-03  M2 7.90e-03
+   eps= 0.050  weak err k=1 1.16e-02  k=2 1.16e-02  k=3 1.55e-04 | moment err  M1 1.56e-04  M2 4.77e-04
+   eps= 0.025  weak err k=1 2.92e-03  k=2 2.92e-03  k=3 9.38e-06 | moment err  M1 1.11e-05  M2 2.99e-05
+   fitted rates in eps:  weak k=1 1.84   k=2 1.84   k=3 4.18   M1 3.89   M2 4.06
+[PASS] T5   k=3 rate ~ eps^4, k=1,2 rate ~ eps^2
+---- T6: conservation laws, RK4 vs implicit midpoint (single particle, quartic)
+   RK4       dt=0.100:  max|dH| 9.93e-03   max|d detM2| 8.72e-01   max|d M0| 0.00e+00
+   RK4       dt=0.050:  max|dH| 4.29e-04   max|d detM2| 2.82e-02   max|d M0| 0.00e+00
+   RK4       dt=0.025:  max|dH| 2.13e-05   max|d detM2| 1.00e-03   max|d M0| 0.00e+00
+   midpoint  dt=0.100:  max|dH| 1.60e+00   max|d detM2| 7.46e-12   max|d M0| 0.00e+00
+   midpoint  dt=0.050:  max|dH| 1.16e-01   max|d detM2| 1.18e-12   max|d M0| 0.00e+00
+   midpoint  dt=0.025:  max|dH| 1.98e-02   max|d detM2| 1.18e-12   max|d M0| 0.00e+00
+[PASS] T6a  M0 exactly conserved (all integrators): 0.000e+00  (tol 1e-15)
+[PASS] T6b  det M2 conserved to round-off by implicit midpoint (quadratic invariant): 7.459e-12  (tol 1e-10)
+        det M2 drift with RK4 (dt=0.1): 8.72e-01  -> only approximately conserved
+        RK4 energy drift ratio dt 0.1 -> 0.05: 23.1  (4th order => ~16)
+[PASS] T6c  RK4 energy error converges at >= 4th order (ratio dt .05 -> .025 = 20.1, expect >= ~16)
+        implicit midpoint: det M2 to round-off but dH only 2nd order (it is not an energy-preserving scheme)
+
+ALL EXTERNAL TESTS PASSED

@@ -214,7 +214,7 @@ contains
   subroutine solve_puncture_chi(chi)
     real(dp), intent(inout) :: chi(:,:)
     integer :: i, k, it, ip, kp
-    integer, parameter :: max_it = 50000
+    integer, parameter :: max_it = 200000
     real(dp), parameter :: omega = 0.8_dp
     real(dp), parameter :: tol = 1.0e-10_dp
     real(dp) :: x, z, r, psi_s, psi, A2, src

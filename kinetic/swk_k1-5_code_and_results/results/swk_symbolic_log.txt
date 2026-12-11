@@ -1,0 +1,72 @@
+==============================================================================
+ k = 2
+==============================================================================
+  variables: 5  (= 2 + k(k+1)/2 = 5)
+  [PASS] variable count 2+k(k+1)/2
+  [PASS] G3a  J^T = -J
+  [PASS] G3b  Jacobi identity, all 10 triples (symbolic, exact)
+  [PASS] G1   D J D^T == N_{mu_a,mu_b}  (6 monomials of degree <= 2)
+  [PASS] G2   rank D = 5 at a random point (=> J unique)
+  [PASS] G4   weak Vlasov d_t<f,xi> = <f,{xi,h}> holds identically for generic xi,h (deg<=2) with xdot = J grad N_h (6 coefficient identities)
+  [PASS] G5   closed moment hierarchy (higher moments = 0) == J grad N_h  (generic h)
+   rank J = 4, kernel dimension = 1
+  [PASS] G6   Casimir  m00:  J grad = 0
+  [PASS] G6   #Casimirs found (1) == kernel dimension (1)  (no others at generic points)
+   [0s elapsed]
+==============================================================================
+ k = 3
+==============================================================================
+  variables: 8  (= 2 + k(k+1)/2 = 8)
+  [PASS] variable count 2+k(k+1)/2
+  [PASS] G3a  J^T = -J
+  [PASS] G3b  Jacobi identity, all 56 triples (symbolic, exact)
+  [PASS] G1   D J D^T == N_{mu_a,mu_b}  (10 monomials of degree <= 3)
+  [PASS] G2   rank D = 8 at a random point (=> J unique)
+  [PASS] G4   weak Vlasov d_t<f,xi> = <f,{xi,h}> holds identically for generic xi,h (deg<=3) with xdot = J grad N_h (10 coefficient identities)
+  [PASS] G5   closed moment hierarchy (higher moments = 0) == J grad N_h  (generic h)
+   rank J = 6, kernel dimension = 2
+  [PASS] G6   Casimir  m00:  J grad = 0
+  [PASS] G6   Casimir  det M2 = m20 m02 - m11^2:  J grad = 0
+  [PASS] G6   #Casimirs found (2) == kernel dimension (2)  (no others at generic points)
+   (det M2 is a Casimir at this k: True)
+  [PASS] G7   level-2 is a Poisson submanifold of level 3: J|_(top moments=0) block-decouples and equals J_2
+   [1s elapsed]
+==============================================================================
+ k = 4
+==============================================================================
+  variables: 12  (= 2 + k(k+1)/2 = 12)
+  [PASS] variable count 2+k(k+1)/2
+  [PASS] G3a  J^T = -J
+  [PASS] G3b  Jacobi identity, all 220 triples (symbolic, exact)
+  [PASS] G1   D J D^T == N_{mu_a,mu_b}  (15 monomials of degree <= 4)
+  [PASS] G2   rank D = 12 at a random point (=> J unique)
+  [PASS] G4   weak Vlasov d_t<f,xi> = <f,{xi,h}> holds identically for generic xi,h (deg<=4) with xdot = J grad N_h (15 coefficient identities)
+  [PASS] G5   closed moment hierarchy (higher moments = 0) == J grad N_h  (generic h)
+   rank J = 10, kernel dimension = 2
+  [PASS] G6   Casimir  m00:  J grad = 0
+  [PASS] G6   Casimir  disc(cubic):  J grad = 0
+  [PASS] G6   #Casimirs found (2) == kernel dimension (2)  (no others at generic points)
+   (det M2 is a Casimir at this k: False)
+  [PASS] G7   level-3 is a Poisson submanifold of level 4: J|_(top moments=0) block-decouples and equals J_3
+   [6s elapsed]
+==============================================================================
+ k = 5
+==============================================================================
+  variables: 17  (= 2 + k(k+1)/2 = 17)
+  [PASS] variable count 2+k(k+1)/2
+  [PASS] G3a  J^T = -J
+  [PASS] G3b  Jacobi identity, all 680 triples (symbolic, exact)
+  [PASS] G1   D J D^T == N_{mu_a,mu_b}  (21 monomials of degree <= 5)
+  [PASS] G2   rank D = 17 at a random point (=> J unique)
+  [PASS] G4   weak Vlasov d_t<f,xi> = <f,{xi,h}> holds identically for generic xi,h (deg<=5) with xdot = J grad N_h (21 coefficient identities)
+  [PASS] G5   closed moment hierarchy (higher moments = 0) == J grad N_h  (generic h)
+   rank J = 14, kernel dimension = 3
+  [PASS] G6   Casimir  m00:  J grad = 0
+  [PASS] G6   Casimir  I(quartic)=a0a4-4a1a3+3a2^2:  J grad = 0
+  [PASS] G6   Casimir  J(quartic)=det catalecticant:  J grad = 0
+  [PASS] G6   #Casimirs found (3) == kernel dimension (3)  (no others at generic points)
+   (det M2 is a Casimir at this k: False)
+  [PASS] G7   level-4 is a Poisson submanifold of level 5: J|_(top moments=0) block-decouples and equals J_4
+   [22s elapsed]
+
+ALL CHECKS PASSED
