@@ -116,13 +116,16 @@ contains
         call compute_conformal_geometry(S, G)
         gt = G%gt
         call sym3_inverse(gt, gtinv, det)
-        phi = u(i,k,IPHI)
-        e4  = exp(4.0_dp*phi)
-        e4m = 1.0_dp/e4
+        block
+          real(dp) :: Wc
+          Wc = max(u(i,k,IW), 1.0e-30_dp)
+          e4m = Wc * Wc
+          e4  = 1.0_dp / e4m
+          t1 = S%d1x;  t2 = S%d1y;  t3 = S%d1z
+          dphi = -[t1(IW), t2(IW), t3(IW)] / (2.0_dp * Wc)
+        end block
         Ktr = u(i,k,IK)
-
         t1 = S%d1x;  t2 = S%d1y;  t3 = S%d1z
-        dphi = [t1(IPHI), t2(IPHI), t3(IPHI)]
         dKtr = [t1(IK),   t2(IK),   t3(IK)  ]
 
         ! ---- Atilde_ij and its directional derivatives
@@ -287,8 +290,7 @@ contains
     real(dp) :: v(NVARS), phi
 
     v = get_neighbor(u, i, k, ix_off, iz_off, y_val)
-    phi = v(IPHI)
-    gij = exp(4.0_dp*phi) * pack6(v)
+    gij = pack6(v) / max(v(IW), 1.0e-30_dp)**2
   end subroutine physical_metric_at
 
   ! Physical-metric Christoffel symbols at the point offset from (i,k) by
@@ -429,7 +431,7 @@ contains
         ! Hamiltonian violation near the hole.
         call compute_stencil(u, i, k, excision_status, S, high_order_xz, high_order_y)
         call compute_conformal_geometry(S, G)
-        R = exp(-4.0_dp*u(i,k,IPHI)) * sum(G%gtinv * (G%Rt + G%Rphi))
+        R = max(u(i,k,IW), 1.0e-30_dp)**2 * sum(G%gtinv * (G%Rt + G%Rphi))
 
         Hout(i,k) = R + (2.0_dp/3.0_dp)*Ktrace*Ktrace - AijAij
         !if (present(hydro_cons)) then
@@ -489,10 +491,10 @@ contains
           next(i,k) = delta(i,k) + min(max(next(i,k)-delta(i,k),-0.05_dp),0.05_dp)
         end do
       end do
-      phi_old = u(:,:,IPHI)
+      phi_old = -0.5_dp * log(max(u(:,:,IW), 1.0e-30_dp))
       step = 1.0_dp
       do
-        u(:,:,IPHI) = phi_old + step*(next-delta)
+        u(:,:,IW) = exp(-2.0_dp * (phi_old + step*(next-delta)))
         if (present(hydro_cons)) then
           call hamiltonian_constraint(u,H,imin,imax,kmin,kmax,hydro_cons)
         else
@@ -505,7 +507,7 @@ contains
       if (trialnorm < oldnorm) then
         delta = delta + step*(next-delta)
       else
-        u(:,:,IPHI) = phi_old
+        u(:,:,IW) = exp(-2.0_dp * phi_old)
       end if
       if (present(hydro_cons)) then
         call hamiltonian_constraint(u,H,imin,imax,kmin,kmax,hydro_cons)

@@ -3,7 +3,7 @@ module excision_mod
   use kinds_mod,  only: dp
   use params_mod, only: Nx, Nz, r_excise, dx, bh_spin, excision_order, slicing_mode
   use grid_mod,   only: xg, zg
-  use vars_mod,   only: NVARS, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
+  use vars_mod,   only: NVARS, IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
                         IALPHA, IBETAX, IBETAY, IBETAZ, IBX, IBY, IBZ, &
                         IK, IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, &
                         IGTX, IGTY, IGTZ
@@ -159,7 +159,6 @@ contains
         if (grad_norm <= tiny(1.0_dp)) cycle
         normal_x = grad_qx/grad_norm
         normal_z = grad_qz/grad_norm
-        phi = u(i,k,IPHI)
         alpha = u(i,k,IALPHA)
         beta_n = u(i,k,IBETAX)*normal_x + u(i,k,IBETAZ)*normal_z
         gxx=u(i,k,IGXX); gxy=u(i,k,IGXY); gxz=u(i,k,IGXZ)
@@ -173,7 +172,7 @@ contains
         gi22=(gxx*gzz-gxz*gxz)/det
         gi23=(gxy*gxz-gxx*gyz)/det
         gi33=(gxx*gyy-gxy*gxy)/det
-        gamma_nn = exp(-4.0_dp*phi) * (gi11*normal_x*normal_x + &
+        gamma_nn = max(u(i,k,IW), 1.0e-30_dp)**2 * (gi11*normal_x*normal_x + &
           2.0_dp*gi13*normal_x*normal_z + gi33*normal_z*normal_z)
         if (gamma_nn <= 0.0_dp) cycle
         ! Bona-Masso lapse speed is alpha*sqrt(f*gamma^{nn}).  The

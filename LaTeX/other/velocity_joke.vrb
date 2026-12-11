@@ -1,0 +1,4 @@
+\frametitle{Introduction (cont.)}\framesubtitle {\footnotesize \begin {align*} \dot {F} &= (Q_{\xi },F) \\[0.6ex] (Q_{\xi },g_{ab}) &= \mathcal {L}_{\xi }g_{ab} = 2\nabla _{(a}\xi _{b)} \\ (Q_{\xi },\psi ^{I}) &= \mathcal {L}_{\xi }\psi ^{I} \\ (Q_{\xi },x^{\mu }) &= \xi ^{\mu } \\[0.8ex] \Gamma ^{c}{}_{ab} &= \tfrac 12 g^{cd}(\partial _{a}g_{db}+\partial _{b}g_{da}-\partial _{d}g_{ab}) \\ g^{ac}g_{cb}&=\delta ^{a}{}_{b},\qquad \nabla _{c}g_{ab}=0 \\[0.8ex] (Q_{\xi },Q_{\xi }) &= -G(\mathfrak {L}_{\xi },\mathfrak {L}_{\xi }) = \oint _{\partial \Sigma }\xi \mathbin {\lrcorner }\vartheta (\mathfrak {L}_{\xi }) \end {align*} }
+
+\vspace{0.8em}
+\centering\large \ldots uhm, well\ldots maybe I am wrong about that.

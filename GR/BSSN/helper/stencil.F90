@@ -3,7 +3,7 @@ module stencil_mod
   use kinds_mod,   only: dp
   use params_mod,  only: dx, dy, dz, Nx, Nz
   use vars_mod,    only: NVARS
-  use cartoon_mod, only: get_neighbor
+  use cartoon_mod, only: get_neighbor, get_neighbor_into
   use excision_mod, only: EXCISED
 
   implicit none
@@ -68,7 +68,6 @@ contains
     logical, intent(in), optional :: high_order_xz, high_order_y
 
     logical :: ho_xz, ho_y
-    integer, allocatable :: m(:,:)
     real(dp) :: c0(NVARS)
 
     ! Cartesian neighbors
@@ -109,12 +108,6 @@ contains
     ho_y  = .false.
     if (present(high_order_xz)) ho_xz = high_order_xz
     if (present(high_order_y))  ho_y  = high_order_y
-
-    if (size(mask,1) >= Nx .and. size(mask,2) >= Nz) then
-      allocate(m(Nx,Nz)); m = mask(1:Nx,1:Nz)
-    else
-      allocate(m(Nx,Nz)); m = stencil_fallback_mask
-    end if
 
     !-------------------------------------------------------------------
     ! Central value
@@ -172,55 +165,49 @@ contains
 
     if (xp_ok .and. xm_ok .and. xp2_ok .and. xm2_ok) then
 
-      xp2 = get_neighbor(u,i,k, 2,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-      xp  = get_neighbor(u,i,k, 1,0,0.0_dp)
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 2,0,0.0_dp, xp2)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
+      call get_neighbor_into(u,i,k, 1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
       S%d1x = (xm2 - 8.0_dp*xm + 8.0_dp*xp - xp2)/(12.0_dp*dx)
 
     else if (ho_xz .and. xp_ok .and. .not. xm_ok .and. xp4_ok) then
 
       ! Fourth-order forward one-sided stencil.  This is a diagnostic control:
       ! production falls through to the second-order formula below.
-      xp  = get_neighbor(u,i,k, 1,0,0.0_dp)
-      xp2 = get_neighbor(u,i,k, 2,0,0.0_dp)
-      xp3 = get_neighbor(u,i,k, 3,0,0.0_dp)
-      xp4 = get_neighbor(u,i,k, 4,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k, 2,0,0.0_dp, xp2)
+      call get_neighbor_into(u,i,k, 3,0,0.0_dp, xp3)
+      call get_neighbor_into(u,i,k, 4,0,0.0_dp, xp4)
       S%d1x = (-25.0_dp*c0 + 48.0_dp*xp - 36.0_dp*xp2 &
                + 16.0_dp*xp3 - 3.0_dp*xp4)/(12.0_dp*dx)
 
     else if (ho_xz .and. xm_ok .and. .not. xp_ok .and. xm4_ok) then
 
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-      xm3 = get_neighbor(u,i,k,-3,0,0.0_dp)
-      xm4 = get_neighbor(u,i,k,-4,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
+      call get_neighbor_into(u,i,k,-3,0,0.0_dp, xm3)
+      call get_neighbor_into(u,i,k,-4,0,0.0_dp, xm4)
       S%d1x = (25.0_dp*c0 - 48.0_dp*xm + 36.0_dp*xm2 &
                - 16.0_dp*xm3 + 3.0_dp*xm4)/(12.0_dp*dx)
 
     else if (xp_ok .and. xm_ok) then
 
-      xp = get_neighbor(u,i,k, 1,0,0.0_dp)
-      xm = get_neighbor(u,i,k,-1,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
       S%d1x = (xp-xm)/(2.0_dp*dx)
 
     else if (xp2_ok) then
 
-      xp  = get_neighbor(u,i,k,1,0,0.0_dp)
-      xp2 = get_neighbor(u,i,k,2,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k,2,0,0.0_dp, xp2)
       S%d1x = (-3.0_dp*c0 + 4.0_dp*xp - xp2) &
               /(2.0_dp*dx)
 
     else if (xm2_ok) then
 
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
       S%d1x = (3.0_dp*c0 - 4.0_dp*xm + xm2) &
               /(2.0_dp*dx)
 
@@ -239,53 +226,47 @@ contains
 
     if (zp_ok .and. zm_ok .and. zp2_ok .and. zm2_ok) then
 
-      zp2 = get_neighbor(u,i,k,0, 2,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-      zp  = get_neighbor(u,i,k,0, 1,0.0_dp)
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0, 2,0.0_dp, zp2)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
+      call get_neighbor_into(u,i,k,0, 1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
       S%d1z = (zm2 - 8.0_dp*zm + 8.0_dp*zp - zp2)/(12.0_dp*dz)
 
     else if (ho_xz .and. zp_ok .and. .not. zm_ok .and. zp4_ok) then
 
-      zp  = get_neighbor(u,i,k,0, 1,0.0_dp)
-      zp2 = get_neighbor(u,i,k,0, 2,0.0_dp)
-      zp3 = get_neighbor(u,i,k,0, 3,0.0_dp)
-      zp4 = get_neighbor(u,i,k,0, 4,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0, 1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0, 2,0.0_dp, zp2)
+      call get_neighbor_into(u,i,k,0, 3,0.0_dp, zp3)
+      call get_neighbor_into(u,i,k,0, 4,0.0_dp, zp4)
       S%d1z = (-25.0_dp*c0 + 48.0_dp*zp - 36.0_dp*zp2 &
                + 16.0_dp*zp3 - 3.0_dp*zp4)/(12.0_dp*dz)
 
     else if (ho_xz .and. zm_ok .and. .not. zp_ok .and. zm4_ok) then
 
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-      zm3 = get_neighbor(u,i,k,0,-3,0.0_dp)
-      zm4 = get_neighbor(u,i,k,0,-4,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
+      call get_neighbor_into(u,i,k,0,-3,0.0_dp, zm3)
+      call get_neighbor_into(u,i,k,0,-4,0.0_dp, zm4)
       S%d1z = (25.0_dp*c0 - 48.0_dp*zm + 36.0_dp*zm2 &
                - 16.0_dp*zm3 + 3.0_dp*zm4)/(12.0_dp*dz)
 
     else if (zp_ok .and. zm_ok) then
 
-      zp = get_neighbor(u,i,k,0, 1,0.0_dp)
-      zm = get_neighbor(u,i,k,0,-1,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0, 1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
       S%d1z = (zp-zm)/(2.0_dp*dz)
 
     else if (zp2_ok) then
 
-      zp  = get_neighbor(u,i,k,0,1,0.0_dp)
-      zp2 = get_neighbor(u,i,k,0,2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,2,0.0_dp, zp2)
       S%d1z = (-3.0_dp*c0 + 4.0_dp*zp - zp2) &
               /(2.0_dp*dz)
 
     else if (zm2_ok) then
 
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
       S%d1z = (3.0_dp*c0 - 4.0_dp*zm + zm2) &
               /(2.0_dp*dz)
 
@@ -304,17 +285,15 @@ contains
     ! These are NOT ordinary grid derivatives. Keep using get_neighbor().
     !===================================================================
 
-    yp = get_neighbor(u,i,k,0,0, dy)
-    ym = get_neighbor(u,i,k,0,0,-dy)
-
+    call get_neighbor_into(u,i,k,0,0, dy, yp)
+    call get_neighbor_into(u,i,k,0,0,-dy, ym)
     if (ho_y) then
 
       ! Diagnostic fourth-order cartoon control.  The reconstruction is
       ! accurate enough to support the wider ghost pair; production keeps the
       ! second-order pair below.
-      yp2 = get_neighbor(u,i,k,0,0, 2.0_dp*dy)
-      ym2 = get_neighbor(u,i,k,0,0,-2.0_dp*dy)
-
+      call get_neighbor_into(u,i,k,0,0, 2.0_dp*dy, yp2)
+      call get_neighbor_into(u,i,k,0,0,-2.0_dp*dy, ym2)
       S%d1y = (ym2 - 8.0_dp*ym + 8.0_dp*yp - yp2)/(12.0_dp*dy)
 
       S%d2y = (-yp2 + 16.0_dp*yp - 30.0_dp*c0 &
@@ -347,31 +326,28 @@ contains
 
     if (xp_ok .and. xm_ok .and. xp2_ok .and. xm2_ok) then
 
-      xp2 = get_neighbor(u,i,k, 2,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-      xp  = get_neighbor(u,i,k, 1,0,0.0_dp)
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 2,0,0.0_dp, xp2)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
+      call get_neighbor_into(u,i,k, 1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
       S%d2x = (-xp2 + 16.0_dp*xp - 30.0_dp*c0 + 16.0_dp*xm - xm2) &
               /(12.0_dp*dx**2)
 
     else if (ho_xz .and. xp_ok .and. .not. xm_ok .and. xp4_ok) then
 
-      xp  = get_neighbor(u,i,k, 1,0,0.0_dp)
-      xp2 = get_neighbor(u,i,k, 2,0,0.0_dp)
-      xp3 = get_neighbor(u,i,k, 3,0,0.0_dp)
-      xp4 = get_neighbor(u,i,k, 4,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k, 2,0,0.0_dp, xp2)
+      call get_neighbor_into(u,i,k, 3,0,0.0_dp, xp3)
+      call get_neighbor_into(u,i,k, 4,0,0.0_dp, xp4)
       S%d2x = (35.0_dp*c0 - 104.0_dp*xp + 114.0_dp*xp2 &
                - 56.0_dp*xp3 + 11.0_dp*xp4)/(12.0_dp*dx**2)
 
     else if (ho_xz .and. xm_ok .and. .not. xp_ok .and. xm4_ok) then
 
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-      xm3 = get_neighbor(u,i,k,-3,0,0.0_dp)
-      xm4 = get_neighbor(u,i,k,-4,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
+      call get_neighbor_into(u,i,k,-3,0,0.0_dp, xm3)
+      call get_neighbor_into(u,i,k,-4,0,0.0_dp, xm4)
       S%d2x = (35.0_dp*c0 - 104.0_dp*xm + 114.0_dp*xm2 &
                - 56.0_dp*xm3 + 11.0_dp*xm4)/(12.0_dp*dx**2)
 
@@ -385,16 +361,14 @@ contains
 
     else if (xp2_ok) then
 
-      xp  = get_neighbor(u,i,k,1,0,0.0_dp)
-      xp2 = get_neighbor(u,i,k,2,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,1,0,0.0_dp, xp)
+      call get_neighbor_into(u,i,k,2,0,0.0_dp, xp2)
       S%d2x = (c0 - 2.0_dp*xp + xp2)/(dx**2)
 
     else if (xm2_ok) then
 
-      xm  = get_neighbor(u,i,k,-1,0,0.0_dp)
-      xm2 = get_neighbor(u,i,k,-2,0,0.0_dp)
-
+      call get_neighbor_into(u,i,k,-1,0,0.0_dp, xm)
+      call get_neighbor_into(u,i,k,-2,0,0.0_dp, xm2)
       S%d2x = (c0 - 2.0_dp*xm + xm2)/(dx**2)
 
     else
@@ -412,31 +386,28 @@ contains
 
     if (zp_ok .and. zm_ok .and. zp2_ok .and. zm2_ok) then
 
-      zp2 = get_neighbor(u,i,k,0, 2,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-      zp  = get_neighbor(u,i,k,0, 1,0.0_dp)
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0, 2,0.0_dp, zp2)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
+      call get_neighbor_into(u,i,k,0, 1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
       S%d2z = (-zp2 + 16.0_dp*zp - 30.0_dp*c0 + 16.0_dp*zm - zm2) &
               /(12.0_dp*dz**2)
 
     else if (ho_xz .and. zp_ok .and. .not. zm_ok .and. zp4_ok) then
 
-      zp  = get_neighbor(u,i,k,0, 1,0.0_dp)
-      zp2 = get_neighbor(u,i,k,0, 2,0.0_dp)
-      zp3 = get_neighbor(u,i,k,0, 3,0.0_dp)
-      zp4 = get_neighbor(u,i,k,0, 4,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0, 1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0, 2,0.0_dp, zp2)
+      call get_neighbor_into(u,i,k,0, 3,0.0_dp, zp3)
+      call get_neighbor_into(u,i,k,0, 4,0.0_dp, zp4)
       S%d2z = (35.0_dp*c0 - 104.0_dp*zp + 114.0_dp*zp2 &
                - 56.0_dp*zp3 + 11.0_dp*zp4)/(12.0_dp*dz**2)
 
     else if (ho_xz .and. zm_ok .and. .not. zp_ok .and. zm4_ok) then
 
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-      zm3 = get_neighbor(u,i,k,0,-3,0.0_dp)
-      zm4 = get_neighbor(u,i,k,0,-4,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
+      call get_neighbor_into(u,i,k,0,-3,0.0_dp, zm3)
+      call get_neighbor_into(u,i,k,0,-4,0.0_dp, zm4)
       S%d2z = (35.0_dp*c0 - 104.0_dp*zm + 114.0_dp*zm2 &
                - 56.0_dp*zm3 + 11.0_dp*zm4)/(12.0_dp*dz**2)
 
@@ -446,16 +417,14 @@ contains
 
     else if (zp2_ok) then
 
-      zp  = get_neighbor(u,i,k,0,1,0.0_dp)
-      zp2 = get_neighbor(u,i,k,0,2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,2,0.0_dp, zp2)
       S%d2z = (c0 - 2.0_dp*zp + zp2)/(dz**2)
 
     else if (zm2_ok) then
 
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
       S%d2z = (c0 - 2.0_dp*zm + zm2)/(dz**2)
 
     else
@@ -483,11 +452,10 @@ contains
 
     if (xp_ok .and. xm_ok .and. zp_ok .and. zm_ok) then
 
-      xpzp = get_neighbor(u,i,k, 1, 1,0.0_dp)
-      xpzm = get_neighbor(u,i,k, 1,-1,0.0_dp)
-      xmzp = get_neighbor(u,i,k,-1, 1,0.0_dp)
-      xmzm = get_neighbor(u,i,k,-1,-1,0.0_dp)
-
+      call get_neighbor_into(u,i,k, 1, 1,0.0_dp, xpzp)
+      call get_neighbor_into(u,i,k, 1,-1,0.0_dp, xpzm)
+      call get_neighbor_into(u,i,k,-1, 1,0.0_dp, xmzp)
+      call get_neighbor_into(u,i,k,-1,-1,0.0_dp, xmzm)
       S%d2xz = (xpzp - xpzm - xmzp + xmzm) &
                /(4.0_dp*dx*dz)
 
@@ -505,12 +473,10 @@ contains
     ! We therefore differentiate the Cartoon d/dy quantity in x.
     !===================================================================
 
-    xpyp = get_neighbor(u,i,k, 1,0, dy)
-    xpym = get_neighbor(u,i,k, 1,0,-dy)
-
-    xmyp = get_neighbor(u,i,k,-1,0, dy)
-    xmym = get_neighbor(u,i,k,-1,0,-dy)
-
+    call get_neighbor_into(u,i,k, 1,0, dy, xpyp)
+    call get_neighbor_into(u,i,k, 1,0,-dy, xpym)
+    call get_neighbor_into(u,i,k,-1,0, dy, xmyp)
+    call get_neighbor_into(u,i,k,-1,0,-dy, xmym)
     if (xp_ok .and. xm_ok) then
 
       S%d2xy = (xpyp - xpym - xmyp + xmym) &
@@ -547,12 +513,10 @@ contains
     ! Mixed y-z derivative
     !===================================================================
 
-    zpyp = get_neighbor(u,i,k,0, 1, dy)
-    zpym = get_neighbor(u,i,k,0, 1,-dy)
-
-    zmyp = get_neighbor(u,i,k,0,-1, dy)
-    zmym = get_neighbor(u,i,k,0,-1,-dy)
-
+    call get_neighbor_into(u,i,k,0, 1, dy, zpyp)
+    call get_neighbor_into(u,i,k,0, 1,-dy, zpym)
+    call get_neighbor_into(u,i,k,0,-1, dy, zmyp)
+    call get_neighbor_into(u,i,k,0,-1,-dy, zmym)
     if (zp_ok .and. zm_ok) then
 
       S%d2yz = (zpyp - zpym - zmyp + zmym) &
@@ -578,7 +542,6 @@ contains
 
     end if
 
-    if (allocated(m)) deallocate(m)
   end subroutine compute_stencil
 
 
@@ -884,23 +847,20 @@ contains
     if (valid_z(i,k,+1,mask) .and. &
         valid_z(i,k,-1,mask)) then
 
-      zp = get_neighbor(u,i,k,0,1,0.0_dp)
-      zm = get_neighbor(u,i,k,0,-1,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
       dzv = (zp-zm)/(2.0_dp*dz)
 
     else if (valid_z2(i,k,+1,mask)) then
 
-      zp  = get_neighbor(u,i,k,0,1,0.0_dp)
-      zp2 = get_neighbor(u,i,k,0,2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,1,0.0_dp, zp)
+      call get_neighbor_into(u,i,k,0,2,0.0_dp, zp2)
       dzv = (-3.0_dp*c+4.0_dp*zp-zp2)/(2.0_dp*dz)
 
     else if (valid_z2(i,k,-1,mask)) then
 
-      zm  = get_neighbor(u,i,k,0,-1,0.0_dp)
-      zm2 = get_neighbor(u,i,k,0,-2,0.0_dp)
-
+      call get_neighbor_into(u,i,k,0,-1,0.0_dp, zm)
+      call get_neighbor_into(u,i,k,0,-2,0.0_dp, zm2)
       dzv = (3.0_dp*c-4.0_dp*zm+zm2)/(2.0_dp*dz)
 
     else

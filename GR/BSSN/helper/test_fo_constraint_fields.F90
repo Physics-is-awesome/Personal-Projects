@@ -1,6 +1,6 @@
 program test_fo_constraint_fields
   use kinds_mod, only: dp
-  use vars_mod, only: NVARS, IGXX, IGYY, IGZZ, IAXX, IGTX
+  use vars_mod, only: NVARS, IW, IGXX, IGYY, IGZZ, IAXX, IGTX
   use fo_complete_vars_mod, only: NFO_COMPLETE_VARS, fo_complete_index
   use fo_constraint_fields_mod, only: fo_gamma_constraint, fo_momentum_constraint_principal, &
                                       fo_momentum_constraint_full, &
@@ -10,6 +10,7 @@ program test_fo_constraint_fields
   logical :: complete
 
   q = 0.0_dp
+  q(IW) = 1.0_dp
   q(IGXX) = 1.0_dp
   q(IGYY) = 1.0_dp
   q(IGZZ) = 1.0_dp
@@ -19,6 +20,7 @@ program test_fo_constraint_fields
   if (maxval(abs(cg)) > 1.0e-14_dp) error stop 'Gamma constraint cancellation failed'
 
   q = 0.0_dp
+  q(IW) = 1.0_dp
   q(IGXX) = 1.0_dp
   q(IGYY) = 1.0_dp
   q(IGZZ) = 1.0_dp

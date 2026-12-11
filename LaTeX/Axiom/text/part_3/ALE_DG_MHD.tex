@@ -1,0 +1,278 @@
+\chapter{ALE FV/DG MHD}
+{\huge \textbf{ARBITRARY-LAGRANGIAN-EULERIAN locally and globally divergence-free semi-implicit FV/DG scheme for ideal
+magnetohydrodynamics at all Mach and Alfvén numbers}}
+
+\vspace{2em}
+
+``The aim is to use locally divergence-free polynomial
+bases of arbitrary degree in a high-order DG discretization and determine the mesh motion so as to enforce
+continuity of the normal magnetic trace across interfaces. This would couple the local algebraic constraint
+with a geometric treatment of the interface constraint.''
+\section{Notes on papers}
+
+\subsection{Notes on ALE}
+
+In these method the meshes are allowed to move. ALE schemes can reduce the numerical dissipation associated with convective transport and improve the resolution of moving
+discontinuities, contact waves, and material interfaces. At the same time, the freedom
+in the choice of the mesh velocity can be exploited to limit excessive mesh deformation, which represents one of the main difficulties of purely Lagrangian approaches. A
+fundamental requirement of numerical schemes on moving meshes is the satisfaction
+of the Geometric Conservation Law (GCL), which ensures that the evolution of the
+computational geometry is consistently coupled with the discrete governing equations.
+In particular, satisfaction of the GCL is closely related to the preservation of uniform
+flow under arbitrary mesh motion and is essential to avoid errors generated solely by
+the deformation of the computational grid. While the GCL guarantees consistency
+between the numerical solution and the evolving geometry, additional difficulties arise
+when the governing PDE system is subject to differential involutions.
+
+
+
+
+\section{Plan}
+
+\subsection{Peliminary}
+
+First, implement ALE numerical fluxes to the FV and DG numerical fluxes.
+
+Then, update the gloabl divergence constraint
+
+Update the magnetic constrained projection
+
+Incorporate meth evolution into the origional time integrator
+
+Revisit energy conservation.
+
+
+My first problem I will work on is the ALE numerical flux, but this will be complicated by the fact that the current method is a mix of FV, DG, implicit, and explicit methods. So it is not simply subtracting the flux.
+
+
+\section{Working on it}
+\subsection{Working Backwards, notes}
+
+
+\subsubsection*{1. Final Implemented Solver (Outer Time Step)}
+Second-order temporal accuracy is achieved by wrapping a first-order discrete operator $\Phi_{\Delta t}$ in Richardson extrapolation:
+\begin{equation*}
+    \mathbf{q}^{n+1} = 2\,\Phi_{\Delta t/2} \, \left(\Phi_{\Delta t/2}(\mathbf{q}^n)\right) - \Phi_{\Delta t}(\mathbf{q}^n)
+\end{equation*}
+Each call to $\Phi_{\Delta t}$ executes five discrete stages:
+\begin{enumerate}
+    \item Explicit FV convective update $\rightarrow \mathbf{q}^*$ (with $\rho^{n+1} = \rho^*$).
+    \item Pressure predictor for the velocity entering the induction step.
+    \item Implicit linear magnetic wave solve for $\mathbf{B}^{n+1}$ in the constrained DG space.
+    \item Energy-bounded solenoidal limiter ($\theta_c$, Eq.~51) in troubled cells and face neighbors.
+    \item Magnetic momentum/energy update ($\mathbf{m}^{**}, E^{**}$), implicit pressure wave solve for $E^{n+1}$, and final conservative update for $\mathbf{m}^{n+1}$.
+\end{enumerate}
+
+\subsubsection*{2. Spatial Discretization}
+\begin{itemize}
+    \item \textbf{Fluid ($\rho, \mathbf{m}, E$):} Finite Volume (FV) with Rusanov convective flux (Eq.~30):
+    \begin{equation*}
+        \hat{\mathbb{F}}^{\mathrm{c}}_{f,q} = \frac{1}{2}\, \left(\mathbb{F}^{\mathrm{c}}(\mathbf{q}^-_{f,q}) + \mathbb{F}^{\mathrm{c}}(\mathbf{q}^+_{f,q})\right)\mathbf{n}_{cf} - \frac{1}{2}s^{\max}_{f,q}\, \left(\mathbf{q}^+_{f,q} - \mathbf{q}^-_{f,q}\right).
+    \end{equation*}
+    \item \textbf{Magnetic field ($\mathbf{B}$):} 5-coefficient locally divergence-free DG basis per 2D cell ($\nabla \cdot \mathbf{B} = 0$ identically) with normal-trace continuity across cell faces (global divergence-free compatibility, Sec.~4).
+\end{itemize}
+
+\subsubsection*{3. Semi-Discrete Time Splitting (Eqs.~9--15)}
+\begin{enumerate}
+    \item \textbf{Convective sub-system (Explicit, Eq.~9):}
+    \begin{equation*}
+        \mathbf{q}^* = \mathbf{q}^n - \Delta t\,\nabla \cdot \mathbb{F}^{\mathrm{c}}(\mathbf{q}^n).
+    \end{equation*}
+
+    \item \textbf{Magnetic sub-system (Semi-Implicit, Eqs.~10--13):}
+    Let $\mathbb{T}_B = \frac{\mathbf{B}^n \cdot \mathbf{B}^{n+1}}{8\pi}\mathbb{I} - \frac{\mathbf{B}^{n+1} \otimes \mathbf{B}^n}{4\pi}$. From
+    \begin{align*}
+        \mathbf{m}^{**} &= \mathbf{m}^* - \Delta t\,\nabla \cdot \mathbb{T}_B, &
+        \mathbf{B}^{n+1} &= \mathbf{B}^n - \Delta t\,\nabla \cdot \, \left(\mathbf{B}^n \otimes \mathbf{u}^{**} - \mathbf{u}^{**} \otimes \mathbf{B}^n\right),
+    \end{align*}
+    substituting $\mathbf{u}^{**} = \mathbf{m}^{**}/\rho^*$ yields the linear magnetic wave equation (Eq.~11):
+    \begin{equation*}
+        \mathbf{B}^{n+1} - \Delta t^2 \nabla \cdot \, \left(\mathbf{B}^n \otimes \frac{\nabla \cdot \mathbb{T}_B}{\rho^*} - \frac{\nabla \cdot \mathbb{T}_B}{\rho^*} \otimes \mathbf{B}^n\right) = \mathbf{b}^n,
+    \end{equation*}
+    with $\mathbf{b}^n = \mathbf{B}^n - \Delta t\,\nabla \cdot \, \left(\mathbf{B}^n \otimes \frac{\mathbf{m}^*}{\rho^*} - \frac{\mathbf{m}^*}{\rho^*} \otimes \mathbf{B}^n\right)$, followed by the energy update:
+    \begin{equation*}
+        E^{**} = E^* - \Delta t\,\nabla \cdot \, \left(2\,m_B^{n+1}\mathbf{u}^n - \frac{(\mathbf{u}^n \cdot \mathbf{B}^{n+1})\mathbf{B}^{n+1}}{4\pi}\right).
+    \end{equation*}
+
+    \item \textbf{Pressure sub-system (Semi-Implicit, Eqs.~14--15):}
+    From $\mathbf{m}^{n+1} = \mathbf{m}^{**} - \Delta t\,\nabla \cdot (p^{n+1}\mathbb{I})$ and $E^{n+1} = E^{**} - \Delta t\,\nabla \cdot (h^n \mathbf{m}^{n+1})$, substitution yields the pressure wave equation (Eq.~15):
+    \begin{equation*}
+        E^{n+1} - \Delta t^2 \nabla \cdot (h^n \nabla p^{n+1}) = E^{**} - (\rho k)^n - m_B^{n+1} - \Delta t\,\nabla \cdot (h^n \mathbf{m}^{**}),
+    \end{equation*}
+    closed by the ideal-gas EOS $p^{n+1} = p(E^{n+1})$ (Eq.~2).
+\end{enumerate}
+
+\subsubsection*{4. Governing Equations}
+The splitting derives from the 2D ideal MHD conservation laws (Sec.~2) for $\mathbf{q} = (\rho, \mathbf{m}, E, \mathbf{B})^\top$ with $\mathbf{m} = \rho\mathbf{u}$, separating the total flux into an explicit convective flux $\mathbb{F}^{\mathrm{c}}(\mathbf{q})$ and semi-implicit magnetic and pressure fluxes to remove Alfv\'en and acoustic stiffness.
+\subsection{ALE numerical fluxes and complications}
+
+\subsubsection{Notes}
+Make sure the Rusanov or local Lax–Friedrichs flux must use a dissipation parameter based on the new wave speed and not the origional.
+
+I will have to update the mass matrix
+
+The semi-implicit time integration must be redesigned, we must add another time dependent component of the geometry
+\subsubsection{Ideas}
+
+
+Just simply stating that
+
+\[
+F_{new} = F_{original} - U \otimes w
+  \]
+
+  Is sufficient for now, just need to remember to update the time integrator later
+
+  Now, I need to think on how they will be added to individual fluxes and how they combine. I think just both the DG and FV fluxes seprately is right.
+
+  From my notes I will need to remember that
+
+\[
+  \alpha_{new} = \max_k \abs{\lambda_k - w_n}
+  \]
+
+\subsection{Updatable Global Divergence constraint}
+
+I have the constraint
+
+
+\subsection{Moving Mesh Geometry and Discrete Operator}
+
+Let $\tau(t) = {w_c (t)}^{N_c}_{c=1}$ be the conformal 2d unstructured polygonal/triangular mesh with vertices $X(t) = {x_p (t)}^{N_p}_{p=1}$. Where each vertex moves linearly. The geometric conservation law is satisfied indentically in 2d by evaluating face mesh velocities at the midpoint $t^{n + 1/2}$
+
+\[
+\abs{w_n^{n+1}} - \abs{w^n_c} = \Delta t \sum_{f \in F(c)} \abs{f^{n+1/2}} \mathbf{V}^n_f \cdot \mathbf{n}^{n+1/2}_cf
+  \]
+
+  The discrete vertex-centered divergence of cell-averaged magnetic field a every interior vertex
+
+\[
+D_p(\bfB, \bfX) := - \sum_{c \in C(p)} l_{cp} (\bfX) \cdot \bfB_c = 0
+  \]
+
+\subsection{Locally Solenoidal DG Space on Moving Cells}
+
+On each moving cell $\omega_c(t)$ with barycenter $\mathbf{x}_c(t) = (x_c(t), y_c(t))^\top$ and scaling lengths $h_{x,c}(t), h_{y,c}(t)$, define the shifted dimensionless coordinates
+\begin{equation}
+\xi(\mathbf{x}, t) = \frac{x - x_c(t)}{h_{x,c}(t)}, \qquad \eta(\mathbf{x}, t) = \frac{y - y_c(t)}{h_{y,c}(t)}.
+\end{equation}
+Expand the magnetic field $\mathbf{B}_h(\mathbf{x}, t)\big|_{\omega_c(t)} = \sum_{k=1}^{5} a_{c,k}(t)\,\boldsymbol{\phi}_{c,k}(\mathbf{x}, t)$ in the 5-DOF locally divergence-free basis:
+\begin{equation}
+\boldsymbol{\phi}_{c,1} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad
+\boldsymbol{\phi}_{c,2} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad
+\boldsymbol{\phi}_{c,3} = \begin{pmatrix} \eta \\ 0 \end{pmatrix}, \quad
+\boldsymbol{\phi}_{c,4} = \begin{pmatrix} 0 \\ \xi \end{pmatrix}, \quad
+\boldsymbol{\phi}_{c,5} = \begin{pmatrix} h_{x,c}\,\xi \\ -h_{y,c}\,\eta \end{pmatrix}.
+\end{equation}
+By construction, $\nabla \cdot \boldsymbol{\phi}_{c,k} \equiv 0$ pointwise in $\omega_c(t)$ for $k = 1, \dots, 5$, and the cell average is given directly by the first two degrees of freedom:
+\begin{equation}
+\bar{\mathbf{B}}_c(t) = \frac{1}{|\omega_c(t)|} \int_{\omega_c(t)} \mathbf{B}_h(\mathbf{x}, t)\, d\mathbf{x} = \begin{pmatrix} a_{c,1}(t) \\ a_{c,2}(t) \end{pmatrix}.
+\end{equation}
+
+\subsection{Corrected Semi-Implicit ALE Time-Step Algorithm ($t^n \to t^{n+1}$)}
+
+Compute a smooth target interior mesh velocity $\mathbf{V}_{\mathrm{int}}^{\mathrm{target}}$ (e.g., area-weighted fluid velocity $\mathbf{u}_c^n$ with Laplacian or Winslow smoothing) and set the material-only relative CFL time step:
+\begin{equation}
+\Delta t = \mathrm{CFL}\, \frac{\min_c \varrho_c^n}{\max_c |\mathbf{u}_c^n - \mathbf{V}_c^{\mathrm{target}}|}, \qquad \mathrm{CFL} \le \frac{1}{2}.
+\end{equation}
+
+\subsubsection{Outer Picard Loop: Coupled Implicit Magnetic Wave and Constrained Mesh Motion}
+
+Initialize $\mathbf{V}^{(0)} = \mathbf{V}^{\mathrm{target}}$. For $m = 0, 1, \dots, m_{\max}$:
+
+\begin{enumerate}
+\item \textbf{Trial Geometry Update:}
+Set $\mathbf{X}^{(m)} = \mathbf{X}^n + \Delta t\,\mathbf{V}^{(m)}$. Update cell volumes $|\omega_c^{(m)}|$, barycenters $\mathbf{x}_c^{(m)}$, face normals $\mathbf{n}_{cf}^{(m)}$, and basis functions $\boldsymbol{\phi}_{c,k}^{(m)}$.
+
+\item \textbf{Explicit ALE Convective Step (on $\mathbf{X}^{(m)}$):}
+Advance density, convective momentum, and advected total energy explicitly using the ALE convective flux (excluding pressure work and magnetic work):
+\begin{equation}
+\mathbb{F}_c^{\mathrm{ALE}}(\mathbf{q}, \mathbf{V}) = \begin{pmatrix} \rho (\mathbf{u} - \mathbf{V}) \\ \mathbf{m} \otimes (\mathbf{u} - \mathbf{V}) \\ E (\mathbf{u} - \mathbf{V}) \end{pmatrix}.
+\end{equation}
+Update via 2nd-order MUSCL--Hancock with Rusanov wave speed $s_{f,q}^{\max} = \max_{\pm}\left|(\mathbf{u}_{f,q}^{\pm} - \mathbf{V}_{f,q}^{(m)}) \cdot \mathbf{n}_{cf}^{n+1/2}\right|$:
+\begin{equation}
+|\omega_c^{(m)}|\,\mathbf{q}_c^{\mathrm{fluid},*} = |\omega_c^n|\,\mathbf{q}_c^{\mathrm{fluid},n} - \Delta t \sum_{f \in \mathcal{F}(c)} \sum_{q=1}^{N_q} w_{f,q}\,|f^{n+1/2}|\,\widehat{\mathbb{F}}_{f,q}^{c,\mathrm{ALE}}.
+\end{equation}
+Set $\rho_c^{n+1,(m)} = \rho_c^*$ and compute the pressure-predicted momentum:
+\begin{equation}
+\tilde{\mathbf{m}}_c^* = \mathbf{m}_c^* - \frac{\Delta t}{|\omega_c^{(m)}|} \sum_{f \in \mathcal{F}(c)} |f^{(m)}|\,\hat{p}_f^n\,\mathbf{n}_{cf}^{(m)}.
+\end{equation}
+
+\item \textbf{Implicit ALE-DG Magnetic Wave Solve:}
+Define the implicit magnetic momentum update $\mathbf{m}^{**} = \tilde{\mathbf{m}}^* - \Delta t\,\mathbf{g}_B(\mathbf{B}_h^{n+1,(m)})$ and $\mathbf{u}^{**} = \mathbf{m}^{**}/\rho^{n+1,(m)}$, where the linearized discrete Lorentz force operator is
+\begin{equation}
+\mathbf{g}_{B,c}(\mathbf{B}_h^{n+1}) = \frac{1}{|\omega_c^{(m)}|} \sum_{f \in \mathcal{F}(c)} \int_{f^{(m)}} \left( \frac{\mathbf{B}_h^n \cdot \mathbf{B}_h^{n+1}}{8\pi}\,\mathbb{I} - \frac{\mathbf{B}_h^{n+1} \otimes \mathbf{B}_h^n}{4\pi} \right)^{\mathrm{avg}} \mathbf{n}_{cf}^{(m)}\, dS.
+\end{equation}
+Using the exact ALE induction flux
+\begin{equation}
+\mathbb{F}_B^{\mathrm{ALE}}(\mathbf{u}, \mathbf{B}, \mathbf{V}) = \mathbf{B} \otimes (\mathbf{u} - \mathbf{V}) - \mathbf{u} \otimes \mathbf{B},
+\end{equation}
+and the standard induction flux $\mathbb{F}_B(\mathbf{u}, \mathbf{B}) = \mathbf{B} \otimes \mathbf{u} - \mathbf{u} \otimes \mathbf{B}$, the ALE-DG weak form for $k = 1, \dots, 5$ is:
+\begin{align}
+&\int_{\omega_c^{(m)}} \mathbf{B}_h^{n+1,(m)} \cdot \boldsymbol{\phi}_{c,k}^{(m)}\, d\mathbf{x}
+- \int_{\omega_c^n} \mathbf{B}_h^n \cdot \boldsymbol{\phi}_{c,k}^n\, d\mathbf{x}
+- \Delta t \int_{\omega_c^{n+1/2}} \mathbf{B}_h^n \cdot \frac{\partial \boldsymbol{\phi}_{c,k}}{\partial t}\, d\mathbf{x} \nonumber \\
+&- \Delta t \int_{\omega_c^{(m)}} \mathbb{F}_B(\mathbf{u}^{**}, \mathbf{B}_h^n) : \nabla \boldsymbol{\phi}_{c,k}^{(m)}\, d\mathbf{x}
++ \Delta t \sum_{f \in \mathcal{F}(c)} \int_{f^{(m)}} \widehat{\mathbb{F}}_B^{\mathrm{ALE}}(\mathbf{u}^{**}, \mathbf{B}_h^n, \mathbf{V}^{(m)})\,\mathbf{n}_{cf}^{(m)} \cdot \boldsymbol{\phi}_{c,k}^{(m)}\, dS = 0.
+\end{align}
+Here $\widehat{\mathbb{F}}_B^{\mathrm{ALE}}$ uses Rusanov stabilization on $\mathbf{B}_h^{n+1,(m)}$ with dissipation speed
+\begin{equation}
+s_{f,q}^{\mathrm{mag}} = (1 - \sigma)\,s_{f,q}^{\max} + \sigma \max_{\pm}\left(\left|(\mathbf{u}_{f,q}^{\pm} - \mathbf{V}_{f,q}^{(m)}) \cdot \mathbf{n}_{cf}^{(m)}\right| + c_f^{\pm}\right).
+\end{equation}
+Solving this unconstrained linear vector wave system yields $\mathbf{a}^{n+1,(m)}$ and cell averages $\bar{\mathbf{B}}_c^{n+1,(m)} = (a_{c,1}^{n+1,(m)}, a_{c,2}^{n+1,(m)})^\top$.
+
+\item \textbf{Linear Constrained Mesh-Motion Projection:}
+Freeze $\bar{\mathbf{B}}^{n+1,(m)}$ and solve for the updated interior vertex velocities $\mathbf{V}_{\mathrm{int}}^{(m+1)}$ that minimize $\frac{1}{2}(\mathbf{V}_{\mathrm{int}} - \mathbf{V}_{\mathrm{int}}^{\mathrm{target}})^\top \mathbf{W} (\mathbf{V}_{\mathrm{int}} - \mathbf{V}_{\mathrm{int}}^{\mathrm{target}})$ subject to the exact linear constraint
+\begin{equation}
+\mathcal{D}_p(\bar{\mathbf{B}}^{n+1,(m)}, \mathbf{X}^n + \Delta t\,\mathbf{V})
+= \underbrace{-\sum_{c \in \mathcal{C}(p)} \boldsymbol{\ell}_{cp}(\mathbf{X}^n) \cdot \bar{\mathbf{B}}_c^{n+1,(m)}}_{r_p^{(m)}}
+- \underbrace{\frac{\Delta t}{2} \sum_{c \in \mathcal{C}(p)} (\mathbf{V}_{p^+} - \mathbf{V}_{p^-})^\perp \cdot \bar{\mathbf{B}}_c^{n+1,(m)}}_{(\mathbf{L}^{(m)}\mathbf{V}_{\mathrm{int}})_p} = 0.
+\end{equation}
+In matrix form, $\mathbf{L}^{(m)}\mathbf{V}_{\mathrm{int}} = \mathbf{r}^{(m)}$ (with boundary velocity contributions moved to $\mathbf{r}^{(m)}$). The exact KKT solution is obtained via a single sparse symmetric positive-definite (SPD) Schur-complement solve:
+\begin{align}
+\left(\mathbf{L}^{(m)}\mathbf{W}^{-1}(\mathbf{L}^{(m)})^\top\right)\boldsymbol{\lambda} &= \mathbf{L}^{(m)}\mathbf{V}_{\mathrm{int}}^{\mathrm{target}} - \mathbf{r}^{(m)}, \\
+\mathbf{V}_{\mathrm{int}}^{(m+1)} &= \mathbf{V}_{\mathrm{int}}^{\mathrm{target}} - \mathbf{W}^{-1}(\mathbf{L}^{(m)})^\top \boldsymbol{\lambda}.
+\end{align}
+
+\item \textbf{Convergence Check:}
+Terminate when $\vert \mathcal{D}(\bar{\mathbf{B}}^{n+1,(m)}, \mathbf{X}^{(m)})\vert _{\infty} < \mathrm{tol}$ and $\vert \mathbf{V}^{(m+1)} - \mathbf{V}^{(m)}\vert _{\infty} < \mathrm{tol}$ (typically 2--4 iterations). Set $\mathbf{V}^n = \mathbf{V}^{(m+1)}$, $\mathbf{X}^{n+1} = \mathbf{X}^{(m)}$, $\rho^{n+1} = \rho^{n+1,(m)}$, and $\mathbf{a}^{n+1} = \mathbf{a}^{n+1,(m)}$.
+\end{enumerate}
+
+\noindent\textit{Remark (Troubled-Cell Limiting):} If troubled cells are detected, apply local slope limiting to $(a_{c,3}^{n+1}, a_{c,4}^{n+1}, a_{c,5}^{n+1})$ while holding $\bar{\mathbf{B}}_c^{n+1} = (a_{c,1}^{n+1}, a_{c,2}^{n+1})^\top$ fixed so that $\mathcal{D}_p(\bar{\mathbf{B}}^{n+1}, \mathbf{X}^{n+1}) = 0$ remains unaffected.
+
+\subsubsection{Final Stage: Implicit Elliptic Pressure Solve and Conservative Updates (on $\mathbf{X}^{n+1}$)}
+
+\begin{enumerate}
+\item \textbf{Magnetic Momentum Update:}
+\begin{equation}
+\mathbf{m}_c^{**} = \mathbf{m}_c^* - \Delta t\,\mathbf{g}_{B,c}(\mathbf{B}_h^{n+1}).
+\end{equation}
+
+\item \textbf{Implicit Pressure Elliptic Equation:}
+Substitute $\mathbf{m}_c^{n+1} = \mathbf{m}_c^{**} - \Delta t\,\nabla_h p^{n+1}$ into the pressure equation on $\omega_c^{n+1}$:
+\begin{equation}
+\frac{p_c^{n+1}}{\gamma - 1} - \Delta t^2\,\nabla_h \cdot \left(h_c^*\,\nabla_h p^{n+1}\right)
+= \frac{p_c^*}{\gamma - 1} - \Delta t\,\nabla_h \cdot \left(h_c^*\,\mathbf{m}_c^{**}\right),
+\end{equation}
+where $h_c^* = e_c^* + p_c^*/\rho_c^{n+1}$. Solve this SPD elliptic linear system for $p^{n+1}$ via Preconditioned Conjugate Gradient (PCG).
+
+\item \textbf{Final Momentum and Total Energy Updates:}
+\begin{align}
+\mathbf{m}_c^{n+1} &= \mathbf{m}_c^{**} - \frac{\Delta t}{|\omega_c^{n+1}|} \sum_{f \in \mathcal{F}(c)} |f^{n+1}|\,\hat{p}_f^{n+1}\,\mathbf{n}_{cf}^{n+1}, \\
+|\omega_c^{n+1}|\,E_c^{n+1} &= |\omega_c^{n+1}|\,E_c^* - \Delta t \sum_{f \in \mathcal{F}(c)} |f^{n+1}| \left(\hat{p}_f^{n+1}\mathbf{u}_f^{n+1} + \widehat{\mathbf{S}}_{B,f}^{\mathrm{work}}\right) \cdot \mathbf{n}_{cf}^{n+1},
+\end{align}
+where the magnetic work flux is
+\begin{equation}
+\mathbf{S}_B^{\mathrm{work}} = \frac{|\mathbf{B}^{n+1}|^2}{8\pi}\,\mathbf{u}^{**} - \frac{(\mathbf{B}^{n+1} \cdot \mathbf{u}^{**})}{4\pi}\,\mathbf{B}^{n+1},
+\end{equation}
+which combines with the advected $\frac{|\mathbf{B}|^2}{8\pi}\mathbf{u}$ already included in $E^*$ to recover the exact total Poynting flux $\frac{|\mathbf{B}|^2}{4\pi}\mathbf{u} - \frac{(\mathbf{B}\cdot\mathbf{u})}{4\pi}\mathbf{B}$.
+\end{enumerate}
+
+\subsection{Structural Verification Properties}
+
+\begin{itemize}
+\item \textbf{Exact GCL:} For a constant state $(\rho_0, \mathbf{u}_0, p_0, \mathbf{B}_0)$, $\mathbb{F}_B^{\mathrm{ALE}}$ reduces to $-\mathbf{B}_0(\mathbf{V} \cdot \mathbf{n})$, $\partial_t \boldsymbol{\phi}_{c,1} = \partial_t \boldsymbol{\phi}_{c,2} = \mathbf{0}$, and the midpoint-rule swept volume identity preserves the constant state to machine precision.
+\item \textbf{All-Alfv\'en and All-Mach Stability:} No explicit Alfv\'en or acoustic predictor appears anywhere in the algorithm; the outer Picard loop couples only the unconditionally stable implicit magnetic wave solve with the linear geometric projection.
+\item \textbf{Non-Conflicting Solenoidality:} Local $\nabla \cdot \mathbf{B}_h \equiv 0$ is enforced by the 5-DOF basis, global $\mathcal{D}_p(\bar{\mathbf{B}}^{n+1}, \mathbf{X}^{n+1}) = 0$ is enforced by $\mathbf{V}_{\mathrm{int}}^n$, and troubled-cell slope limiting preserves $\bar{\mathbf{B}}_c^{n+1}$ identically.
+\item \textbf{Thermodynamic Consistency:} The pressure elliptic equation contains only acoustic terms, and total energy conservation accounts for pressure work and magnetic Poynting work without double-counting.
+\end{itemize}

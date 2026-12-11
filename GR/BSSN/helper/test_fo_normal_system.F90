@@ -20,7 +20,7 @@ program test_fo_normal_system
   character(len=32) :: clabels(NFO_COMPLETE_VARS)
   logical :: csupported(NFO_COMPLETE_VARS)
   do b=FO_BLOCK_LAPSE,FO_BLOCK_SHIFT
-    call fo_normal_block_eigensystem(b,1.3_dp,0.07_dp,1.7_dp,0.21_dp,n,A,lam,R,L,labels)
+    call fo_normal_block_eigensystem(b,1.3_dp,0.8693582353988058_dp,1.7_dp,0.21_dp,n,A,lam,R,L,labels)
     Ierr=maxval(abs(matmul(L(1:n,1:n),R(1:n,1:n))-identity(n)))
     Derr=maxval(abs(matmul(matmul(L(1:n,1:n),A(1:n,1:n)),R(1:n,1:n))-diag(lam(1:n))))
     if (Ierr > 1.0e-13_dp .or. Derr > 1.0e-13_dp) error stop 'normal eigensystem test failed'
@@ -97,17 +97,17 @@ program test_fo_normal_system
 contains
 
   subroutine check_published()
-    real(dp) :: alpha, phi, gnn, bn, gn
+    real(dp) :: alpha, Wconf, gnn, bn, gn
     real(dp) :: g(FO_NG_NGAUGE), ng(FO_NN_NGAUGE)
     real(dp) :: c_gh, c_f, c_lam
     integer :: i, nbad
 
     nbad = 0
-    alpha = 0.8_dp; phi = -0.15_dp; gnn = 1.3_dp; bn = 0.21_dp
+    alpha = 0.8_dp; Wconf = exp(0.3_dp); gnn = 1.3_dp; bn = 0.21_dp  ! W=exp(-2*phi), phi=-0.15
     gn = sqrt(gnn)
-    c_gh  = (sqrt(3.0_dp)/2.0_dp)*exp(2.0_dp*phi)   ! alpha sqrt(G H)
+    c_gh  = (sqrt(3.0_dp)/2.0_dp)/Wconf           ! alpha sqrt(G H)
     c_f   = sqrt(2.0_dp*alpha)                    ! alpha sqrt(f)
-    c_lam = exp(2.0_dp*phi)                        ! alpha lambda
+    c_lam = 1.0_dp/Wconf                          ! alpha lambda
 
     ! The paper lists 20 independent gauge variables but only 19 characteristic
     ! fields: the trace of beta_i^j is not an independent field, so the two
@@ -127,7 +127,7 @@ contains
       nbad = nbad + 1
     end if
 
-    call fo_published_speeds(alpha, phi, gnn, bn, g, ng)
+    call fo_published_speeds(alpha, Wconf, gnn, bn, g, ng)
 
     ! zero-speed sector
     do i = 1, FO_NG_ZERO
@@ -162,9 +162,9 @@ contains
     end do
 
     ! strong-hyperbolicity condition 4GH != 3f.
-    ! 4GH - 3f = 3 e^{4phi}/alpha^2 - 6/alpha = (3 e^{4phi} - 6 alpha)/alpha^2
-    if (abs(fo_gauge_condition_residual(alpha, phi) &
-            - (3.0_dp*exp(4.0_dp*phi) - 6.0_dp*alpha)/(alpha*alpha)) > 1.0e-10_dp) then
+    ! 4GH - 3f = 3/(W^2 alpha^2) - 6/alpha = (3/W^2 - 6 alpha)/alpha^2
+    if (abs(fo_gauge_condition_residual(alpha, Wconf) &
+            - (3.0_dp/(Wconf*Wconf) - 6.0_dp*alpha)/(alpha*alpha)) > 1.0e-10_dp) then
       write(*,'(A)') ' FAIL: gauge-condition residual mismatch'
       nbad = nbad + 1
     end if
@@ -175,7 +175,7 @@ contains
     write(*,'(A,ES11.3,A,I0,A,I0)') ' published non-gauge +-alpha:', &
          ng(FO_NN_ZERO+1)-bn, '   modes gauge=', FO_NG_NGAUGE, ' nongauge=', FO_NN_NGAUGE
     write(*,'(A,ES11.4)') ' 4GH-3f (hyperbolicity, must be nonzero) = ', &
-         fo_gauge_condition_residual(alpha, phi)
+         fo_gauge_condition_residual(alpha, Wconf)
 
     if (nbad > 0) error stop 'published characteristic spectrum mismatch'
   end subroutine check_published

@@ -2,7 +2,7 @@ program test_momentum_principal
   use kinds_mod, only: dp
   use params_mod, only: Nx, Nz, init_params
   use grid_mod, only: setup_grid, xg, zg
-  use vars_mod, only: NVARS, IK, IPHI, IGXX, IGYY, IGZZ, IAXX, IAXY, IAXZ, IAYY, IAZZ
+  use vars_mod, only: NVARS, IW, IK, IPHI, IGXX, IGYY, IGZZ, IAXX, IAXY, IAXZ, IAYY, IAZZ
   use excision_mod, only: set_excision_background, extrapolate_excised
   use deriv_stencils_mod, only: init_deriv_stencils
   use constraints_mod, only: momentum_constraint
@@ -18,6 +18,7 @@ program test_momentum_principal
   allocate(u(Nx,Nz,NVARS), mout(Nx,Nz,3), mterms(Nx,Nz,3,7))
 
   u = 0.0_dp
+  u(:,:,IW)   = 1.0_dp
   u(:,:,IGXX) = 1.0_dp
   u(:,:,IGYY) = 1.0_dp
   u(:,:,IGZZ) = 1.0_dp

@@ -81,7 +81,7 @@ contains
         Ktrace = sum(gijinv * Kij)
         Aij = exp(-4.0_dp*phi) * (Kij - (gij*Ktrace)/3.0_dp)
 
-        u(i,k,IPHI) = phi
+        u(i,k,IW) = exp(-2.0_dp*phi)
         u(i,k,IGXX) = gtij(1,1); u(i,k,IGXY) = gtij(1,2); u(i,k,IGXZ) = gtij(1,3)
         u(i,k,IGYY) = gtij(2,2); u(i,k,IGYZ) = gtij(2,3); u(i,k,IGZZ) = gtij(3,3)
         u(i,k,IK)   = Ktrace
@@ -125,49 +125,171 @@ contains
     end if
   end function puncture_lapse_shape
 
-  ! Puncture initial data: conformally flat, with Bowen-York extrinsic
-  ! curvature for spin.  psi solved iteratively (Jacobi) for the
-  ! Hamiltonian constraint; for spin=0 reduces to psi = 1 + M/(2r).
-  ! Schwarzschild puncture initial data: conformally flat, psi = 1 + M/(2r).
+  !---------------------------------------------------------------------------
+  ! Puncture initial data (conformally flat, Bowen-York).
+  !
+  ! Conformal factor is regularized as
+  !     psi = psi_s + chi,    psi_s = 1 + M/(2r)
+  ! so that finite differences are taken of the smooth field chi.  For spin=0,
+  ! chi = 0 exactly.  For spin!=0, chi solves the flat-space Hamiltonian
+  ! constraint
+  !     Delta chi + (1/8) (psi_s + chi)^(-7) Abar^2 = 0,    chi -> 0 at infinity,
+  ! with Bowen-York conformal extrinsic curvature (spin S = bh_spin along +z):
+  !     Abar_ij = (6/r^3) n_(i eps_j)kl S^k n^l,   Abar^2 = 18 S^2 x^2 / r^8.
+  ! At y=0 (Cartoon plane) the only nonzero components are
+  !     Abar_xy = 3 S x^2 / r^5,   Abar_yz = 3 S x z / r^5.
+  ! The BSSN conformal traceless extrinsic curvature is Atilde_ij = psi^(-6) Abar_ij.
+  !---------------------------------------------------------------------------
   subroutine set_puncture_id(u)
     real(dp), intent(inout) :: u(:,:,:)
     integer :: i, k
-    real(dp) :: r, psi, phi, alpha
-    real(dp), parameter :: floor_ = 1.0e-8_dp
-    real(dp) :: x, z
+    real(dp) :: r, psi, psi_s, chi_ik, phi, alpha
+    real(dp) :: x, z, Abar_xy, Abar_yz, psi6
+    real(dp), parameter :: rfloor = 1.0e-12_dp
+    real(dp), allocatable :: chi(:,:)
+
+    allocate(chi(Nx, Nz))
+    chi = 0.0_dp
+
+    if (abs(bh_spin) > 0.0_dp) then
+      call solve_puncture_chi(chi)
+    end if
 
     do k = 1, Nz
       do i = 1, Nx
-        r = sqrt((xg(i)-bh_center_x)**2 + (zg(k)-bh_center_z)**2)
-        if (r < floor_) r = floor_
-        psi = 1.0_dp + bh_mass/(2.0_dp*r)
+        x = xg(i) - bh_center_x
+        z = zg(k) - bh_center_z
+        r = sqrt(x*x + z*z)
+
+        psi_s = 1.0_dp + bh_mass / (2.0_dp * max(r, rfloor))
+        chi_ik = chi(i,k)
+        psi = psi_s + chi_ik
+        if (psi <= 0.0_dp) psi = max(psi_s, rfloor)
+
         phi = log(psi)
-        alpha = 1.0_dp/(psi*psi)
+        alpha = 1.0_dp / (psi*psi)
         if (puncture_lapse_mode == 0) alpha = 1.0_dp
 
-        ! Bowen-York conformal A_tilde for spin (approximate psi, no
-        ! iterative solve).  A^xz = 3 S n^x / (r^3 psi^2).
-        x = xg(i)-bh_center_x; z = zg(k)-bh_center_z
-        r = sqrt(x*x+z*z); if (r < floor_) r = floor_
-
-        u(i,k,IPHI) = phi
+        if (r <= rfloor) then
+          u(i,k,IW) = 0.0_dp
+        else
+          u(i,k,IW) = 1.0_dp / (psi*psi)
+        end if
         u(i,k,IGXX) = 1.0_dp; u(i,k,IGXY) = 0.0_dp; u(i,k,IGXZ) = 0.0_dp
         u(i,k,IGYY) = 1.0_dp; u(i,k,IGYZ) = 0.0_dp; u(i,k,IGZZ) = 1.0_dp
         u(i,k,IK)   = 0.0_dp
-        u(i,k,IAXX) = 0.0_dp; u(i,k,IAXY) = 0.0_dp
-        if (abs(bh_spin) > 0.0_dp) then
-          u(i,k,IAXZ) = 3.0_dp*bh_spin*(x/r)/(r*r*r) / (psi*psi)
-        else
-          u(i,k,IAXZ) = 0.0_dp
+
+        ! Bowen-York Atilde_ij = psi^(-6) Abar_ij (flat, conformal).
+        Abar_xy = 0.0_dp; Abar_yz = 0.0_dp
+        if (abs(bh_spin) > 0.0_dp .and. r > rfloor) then
+          Abar_xy = 3.0_dp * bh_spin * x * x / (r**5)
+          Abar_yz = 3.0_dp * bh_spin * x * z / (r**5)
         end if
-        u(i,k,IAYY) = 0.0_dp; u(i,k,IAYZ) = 0.0_dp; u(i,k,IAZZ) = 0.0_dp
+        psi6 = psi**6
+        u(i,k,IAXX) = 0.0_dp
+        u(i,k,IAXY) = Abar_xy / psi6
+        u(i,k,IAXZ) = 0.0_dp
+        u(i,k,IAYY) = 0.0_dp
+        u(i,k,IAYZ) = Abar_yz / psi6
+        u(i,k,IAZZ) = 0.0_dp
+
         u(i,k,IALPHA) = alpha
         u(i,k,IBETAX) = 0.0_dp; u(i,k,IBETAY) = 0.0_dp; u(i,k,IBETAZ) = 0.0_dp
         u(i,k,IGTX) = 0.0_dp; u(i,k,IGTY) = 0.0_dp; u(i,k,IGTZ) = 0.0_dp
         u(i,k,IBX) = 0.0_dp; u(i,k,IBY) = 0.0_dp; u(i,k,IBZ) = 0.0_dp
       end do
     end do
+
+    deallocate(chi)
   end subroutine set_puncture_id
+
+  !---------------------------------------------------------------------------
+  ! Iterative solve for chi = psi - 1 - M/(2r) on the axisymmetric (x,z) grid.
+  !
+  ! Equation:  Delta chi = S(chi),  S = -(1/8)(psi_s+chi)^(-7) Abar^2
+  ! with Abar^2 = 18*S^2*x^2/r^8 (zero at x=0 and at puncture).  Boundary chi=0
+  ! on outer domain boundaries; axis regularity at x=0 (i=1); chi=0 at puncture.
+  ! Simple damped Jacobi/GS sweep with under-relaxation.
+  !---------------------------------------------------------------------------
+  subroutine solve_puncture_chi(chi)
+    real(dp), intent(inout) :: chi(:,:)
+    integer :: i, k, it, ip, kp
+    integer, parameter :: max_it = 50000
+    real(dp), parameter :: omega = 0.8_dp
+    real(dp), parameter :: tol = 1.0e-10_dp
+    real(dp) :: x, z, r, psi_s, psi, A2, src
+    real(dp) :: chi_xx, chi_zz, chi_x_over_x, lap, chi_new, dchi, max_dchi
+    real(dp) :: rfloor
+
+    rfloor = 1.0e-12_dp
+    chi = 0.0_dp
+
+    ! Locate puncture grid index (nearest to bh_center).
+    ip = 1; kp = 1
+    do i = 1, Nx
+      if (abs(xg(i) - bh_center_x) < abs(xg(ip) - bh_center_x)) ip = i
+    end do
+    do k = 1, Nz
+      if (abs(zg(k) - bh_center_z) < abs(zg(kp) - bh_center_z)) kp = k
+    end do
+
+    do it = 1, max_it
+      max_dchi = 0.0_dp
+      do k = 2, Nz-1
+        do i = 1, Nx-1
+          x = xg(i) - bh_center_x
+          z = zg(k) - bh_center_z
+          r = sqrt(x*x + z*z)
+
+          ! Hold puncture and outer boundaries fixed.
+          if (i == ip .and. k == kp) cycle
+          if (i == Nx-1+1) cycle  ! never reached; Nx-1 boundary handled below
+          if (i == Nx) cycle
+
+          psi_s = 1.0_dp + bh_mass / (2.0_dp * max(r, rfloor))
+          psi = psi_s + chi(i,k)
+          if (psi <= 0.1_dp * psi_s) psi = 0.1_dp * psi_s
+
+          if (r < rfloor) then
+            A2 = 0.0_dp
+          else
+            A2 = 18.0_dp * bh_spin * bh_spin * x * x / (r**8)
+          end if
+          src = -0.125_dp * (psi**(-7)) * A2  ! = Delta chi
+
+          ! Axisymmetric flat Laplacian: d2rho + (1/rho)d1rho + d2z, rho=xg.
+          if (i == 1) then
+            ! Axis rho=0: (1/rho)d/d_rho chi -> d2/d_rho2 chi, so Delta = 2*d2rho + d2z.
+            lap = 4.0_dp * chi(2,k) / (dx*dx) + (chi(1,k+1) + chi(1,k-1)) / (dz*dz)
+            chi_new = (lap - src) / (4.0_dp/(dx*dx) + 2.0_dp/(dz*dz))
+          else
+            ! Delta = (chi_ip-2chi+chi_im)/dx^2 + (chi_ip-chi_im)/(2dx*rho)
+            !       + (chi_kp-2chi+chi_km)/dz^2 = src
+            lap = (chi(i+1,k) + chi(i-1,k)) / (dx*dx) &
+                + (chi(i+1,k) - chi(i-1,k)) / (2.0_dp*dx * xg(i)) &
+                + (chi(i,k+1) + chi(i,k-1)) / (dz*dz)
+            chi_new = (lap - src) / (2.0_dp/(dx*dx) + 2.0_dp/(dz*dz))
+          end if
+
+          chi_new = (1.0_dp - omega) * chi(i,k) + omega * chi_new
+          dchi = abs(chi_new - chi(i,k))
+          if (dchi > max_dchi) max_dchi = dchi
+          chi(i,k) = chi_new
+        end do
+      end do
+
+      ! Enforce boundaries: chi=0 at outer boundaries and at puncture.
+      chi(:,1) = 0.0_dp; chi(:,Nz) = 0.0_dp
+      chi(Nx,:) = 0.0_dp
+      chi(ip,kp) = 0.0_dp
+
+      if (max_dchi < tol) exit
+    end do
+    if (max_dchi >= tol) then
+      print '(A,I0,A,ES12.4)', 'WARNING: solve_puncture_chi did not converge in ', &
+        max_it, ' iterations, max_dchi=', max_dchi
+    end if
+  end subroutine solve_puncture_chi
 
 
 
@@ -226,12 +348,16 @@ contains
         ! ---------------------------------------------------------------------
         if (gamma_driver_mode == 1) then
           call sym3_inverse(pack_g(u(i,k,:)), ginv0, det)
-          vp = get_neighbor(u, i, k,  1, 0, 0.0_dp)
-          vm = get_neighbor(u, i, k, -1, 0, 0.0_dp)
-          dphix = (vp(IPHI) - vm(IPHI)) / (2.0_dp*dx)
-          vp = get_neighbor(u, i, k,  0, 1, 0.0_dp)
-          vm = get_neighbor(u, i, k,  0,-1, 0.0_dp)
-          dphiz = (vp(IPHI) - vm(IPHI)) / (2.0_dp*dz)
+          block
+            real(dp) :: W_ik
+            W_ik = max(u(i,k,IW), 1.0e-30_dp)
+            vp = get_neighbor(u, i, k,  1, 0, 0.0_dp)
+            vm = get_neighbor(u, i, k, -1, 0, 0.0_dp)
+            dphix = - (vp(IW) - vm(IW)) / (4.0_dp*dx*W_ik)
+            vp = get_neighbor(u, i, k,  0, 1, 0.0_dp)
+            vm = get_neighbor(u, i, k,  0,-1, 0.0_dp)
+            dphiz = - (vp(IW) - vm(IW)) / (4.0_dp*dz*W_ik)
+          end block
           gbar(1) = Gt(1) + ginv0(1,1)*dphix + ginv0(1,3)*dphiz
           gbar(2) = Gt(2) + ginv0(2,1)*dphix + ginv0(2,3)*dphiz
           gbar(3) = Gt(3) + ginv0(3,1)*dphix + ginv0(3,3)*dphiz

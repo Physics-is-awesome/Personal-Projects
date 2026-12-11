@@ -1,6 +1,6 @@
 module fo_constraint_fields_mod
   use kinds_mod, only: dp
-  use vars_mod, only: NVARS, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, IK, &
+  use vars_mod, only: NVARS, IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, IK, &
                       IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, IGTX, IGTY, IGTZ
   use fo_complete_vars_mod, only: NFO_COMPLETE_VARS, fo_complete_index
   implicit none
@@ -72,16 +72,20 @@ contains
     if (det <= 0.0_dp) error stop 'fo_momentum_constraint: non-positive metric'
     call unpack_a(q, a)
     aup = matmul(gi, matmul(a, gi))
-    do j = 1, 3
-      dK(j) = q(fo_complete_index(IK,j))
-      dphi(j) = q(fo_complete_index(IPHI,j))
-      do k = 1, 3
-        do l = 1, 3
-          dg(j,k,l) = q(fo_complete_index(metric_index(k,l),j))
-          da(j,k,l) = q(fo_complete_index(a_index(k,l),j))
+    block
+      real(dp) :: Wc
+      Wc = max(q(IW), 1.0e-30_dp)
+      do j = 1, 3
+        dK(j) = q(fo_complete_index(IK,j))
+        dphi(j) = -q(fo_complete_index(IW,j)) / (2.0_dp * Wc)
+        do k = 1, 3
+          do l = 1, 3
+            dg(j,k,l) = q(fo_complete_index(metric_index(k,l),j))
+            da(j,k,l) = q(fo_complete_index(a_index(k,l),j))
+          end do
         end do
       end do
-    end do
+    end block
     do j = 1, 3
       do i = 1, 3
         do k = 1, 3
@@ -131,12 +135,12 @@ contains
     if (det <= 0.0_dp) error stop 'fo_momentum_constraint_full: non-positive metric'
     call unpack_a(q, a)
     aup = matmul(gi, matmul(a, gi))
-    phi = q(IPHI)
-    e4m = exp(-4.0_dp*phi)
+    phi = max(q(IW), 1.0e-30_dp)
+    e4m = phi * phi
 
     do j = 1, 3
       dK(j) = q(fo_complete_index(IK,j))
-      dphi(j) = q(fo_complete_index(IPHI,j))
+      dphi(j) = -q(fo_complete_index(IW,j)) / (2.0_dp * phi)
       do k = 1, 3
         do l = 1, 3
           dg(j,k,l) = q(fo_complete_index(metric_index(k,l),j))

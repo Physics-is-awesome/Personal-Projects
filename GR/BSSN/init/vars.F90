@@ -4,7 +4,7 @@ module vars_mod
   implicit none
   private
   public :: NVARS
-  public :: IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ
+  public :: IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ
   public :: IK, IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ
   public :: IGTX, IGTY, IGTZ
   public :: IALPHA, IBETAX, IBETAY, IBETAZ
@@ -14,7 +14,8 @@ module vars_mod
 
   integer, parameter :: NVARS = 24
 
-  integer, parameter :: IPHI   = 1  ! conformal factor
+  integer, parameter :: IW     = 1  ! conformal factor W = exp(-2*phi)
+  integer, parameter :: IPHI   = IW ! backward-compatible alias
   integer, parameter :: IGXX   = 2  ! conformal metric compoenent xx
   integer, parameter :: IGXY   = 3  ! xy
   integer, parameter :: IGXZ   = 4  ! xz

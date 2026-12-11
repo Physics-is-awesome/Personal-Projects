@@ -39,7 +39,7 @@
 ! the physical unit normal in the x-z symmetry plane.
 module fo_production_normal_mod
   use kinds_mod, only: dp
-  use vars_mod, only: NVARS, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
+  use vars_mod, only: NVARS, IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
                       IK, IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, &
                       IGTX, IGTY, IGTZ, IALPHA, IBETAX, IBETAY, IBETAZ, &
                       IBX, IBY, IBZ
@@ -73,7 +73,7 @@ contains
     if (alpha <= 0.0_dp) error stop 'production normal matrix: non-positive lapse'
 
     gnn = sum(gi * spread(n,1,3) * spread(n,2,3))
-    e4m = exp(-4.0_dp*q(IPHI))
+    e4m = max(q(IW), 1.0e-30_dp)**2
 
     C2 = 0.0_dp
     labels = ''
@@ -89,8 +89,7 @@ contains
       do j = i, 3
         v = a_index(i,j)
         C2(v,IALPHA) = e4m*(-n(i)*n(j) + g(i,j)*gnn/3.0_dp)
-        C2(v,IPHI) = e4m*alpha*(-2.0_dp*n(i)*n(j) + &
-                                 (2.0_dp/3.0_dp)*g(i,j)*gnn)
+        C2(v,IW) = max(q(IW),1.0e-30_dp)*alpha*(n(i)*n(j) - (1.0_dp/3.0_dp)*g(i,j)*gnn)
         do k = 1, 3
           do l = k, 3
             w = metric_index(k,l)
@@ -101,7 +100,7 @@ contains
                  (1.0_dp/6.0_dp)*gnn*g(i,j)*metric_multiplicity(k,l)*gi(k,l))
           end do
         end do
-        labels(v) = 'Atilde<-alpha_nn,phi_nn,gt_nn'
+        labels(v) = 'Atilde<-alpha_nn,W_nn,gt_nn'
         supported(v) = .true.
       end do
     end do
@@ -224,7 +223,7 @@ contains
     integer, intent(in) :: v
     character(len=32) :: name
     select case (v)
-    case (IPHI);   name = 'phi'
+    case (IW);     name = 'W'
     case (IGXX);   name = 'gt_xx'
     case (IGXY);   name = 'gt_xy'
     case (IGXZ);   name = 'gt_xz'
@@ -290,13 +289,13 @@ contains
                  q(IGXY), q(IGYY), q(IGYZ), &
                  q(IGXZ), q(IGYZ), q(IGZZ)], [3,3])
 
-    ! phi: -alpha*K/6 + beta^i d_i phi + d_i beta^i/6
-    A1(IPHI, IPHI) = bn
-    A1(IPHI, IBETAX) = n(1) / 6.0_dp
-    A1(IPHI, IBETAY) = n(2) / 6.0_dp
-    A1(IPHI, IBETAZ) = n(3) / 6.0_dp
-    labels(IPHI) = 'a1-derived'
-    supported(IPHI) = .true.
+    ! W = exp(-2*phi): alpha*K*W/3 + beta^i d_i W - W * d_i beta^i / 3
+    A1(IW, IW) = bn
+    A1(IW, IBETAX) = -max(q(IW), 1.0e-30_dp) * n(1) / 3.0_dp
+    A1(IW, IBETAY) = -max(q(IW), 1.0e-30_dp) * n(2) / 3.0_dp
+    A1(IW, IBETAZ) = -max(q(IW), 1.0e-30_dp) * n(3) / 3.0_dp
+    labels(IW) = 'a1-derived'
+    supported(IW) = .true.
 
     ! Conformal metric: -2 alpha A_ij + Lie_beta(gt)_ij
     ! Lie_beta(gt)_ij = beta^k d_k gt_ij + gt_ik d_j beta^k + gt_kj d_i beta^k

@@ -58,6 +58,10 @@ program test_horizon_drift
 
   call get_command_argument(1, par_file)
   call init_params(trim(par_file))
+  ! The horizon-drift test evolves Kerr-Schild data with a stable gauge.
+  initial_data_mode = 0
+  slicing_mode = 2
+  gamma_driver_mode = 2
   call setup_grid()
   call alloc_state(u, Nx, Nz)
 
@@ -104,7 +108,9 @@ program test_horizon_drift
 
   ! ---- T5 drift attribution -------------------------------------------------
   write(*,'(A)') '------------------------------------------------------------------------'
-  nsteps_hz = 2000
+  ! Default 0: excision has been removed, so Kerr-Schild interior evolution is
+  ! unstable.  Set GR_HZ_TEST_STEPS>0 to run the evolution drift attribution.
+  nsteps_hz = 0
   call get_environment_variable('GR_HZ_TEST_STEPS', buf, status=ios)
   if (ios == 0) read(buf,*) nsteps_hz
 

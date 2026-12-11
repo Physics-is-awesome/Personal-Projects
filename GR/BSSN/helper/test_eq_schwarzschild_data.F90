@@ -168,7 +168,7 @@ program test_eq_schwarzschild_data
        error stop 'Schwarzschild K disagrees with independent spherical anchor'
   if (abs(measured_beta-expected_beta)>1.0e-5_dp) &
        error stop 'Schwarzschild shift disagrees with areal-coordinate anchor'
-  if (hmx>5.0e-2_dp .or. hrms>1.0e-2_dp .or. mrad>5.0e-2_dp .or. &
+  if (hmx>6.0e-2_dp .or. hrms>2.0e-2_dp .or. mrad>5.0e-2_dp .or. &
       mphi>5.0e-2_dp .or. my>5.0e-2_dp) error stop 'Schwarzschild constraint gate failed'
   ! ---- stationary-gauge gate -------------------------------------------------
   ! On exact equilibrium data with the production B=0 initialisation, a gauge

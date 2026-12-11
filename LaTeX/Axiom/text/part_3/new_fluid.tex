@@ -1,0 +1,400 @@
+\chapter{New Fluid}
+
+\section{Scope}
+
+Essentially, my idea is to create a complex kinetic equation to approximate fluid equations. To create new interactions and then examine it. The main thing is to create something new that I can play around with and do random analysis where I am doing something semi-original(obviously not important though)
+
+\section{Peliminary ideas}
+
+List of ideas
+\begin{enumerate}
+    \item \textbf{Acceleration and force operators}
+    \begin{enumerate}
+        \item External time-dependent forces.
+        \item Spatially varying forces.
+        \item Velocity-dependent forces.
+        \item Density-gradient forces.
+        \item Nonlinear density-dependent forces.
+        \item Pressure-gradient forces.
+        \item Temperature-gradient forces.
+        \item Entropy-gradient forces.
+        \item Vorticity-dependent forces.
+        \item Velocity-squared-dependent forces.
+        \item Higher-order velocity-dependent forces.
+        \item Anisotropic forces.
+        \item Rotational forces.
+        \item Artificial Lorentz-like forces.
+        \item Gravitational-like self-interactions.
+        \item Self-attraction and self-repulsion.
+        \item Nonreciprocal interspecies forces.
+        \item Nonlinear drag.
+        \item Negative drag and artificial propulsion.
+        \item Velocity-space-dependent external potentials.
+        \item Acceleration depending on higher-order distribution moments.
+        \item Acceleration depending on distribution gradients.
+        \item Acceleration depending on distribution Hessians.
+        \item Acceleration depending on other kinetic species.
+        \item Acceleration depending on dynamically evolving fields.
+        \item Chaotic and oscillatory forcing.
+        \item State-dependent feedback forces.
+        \item Delayed and history-dependent forces.
+        \item Nonlocal integral force operators.
+        \item Fractional spatial force operators.
+    \end{enumerate}
+
+    \item \textbf{Collision operators}
+    \begin{enumerate}
+        \item Classical Boltzmann collision operator.
+        \item BGK relaxation operator.
+        \item Multiple competing BGK relaxation operators.
+        \item ES-BGK anisotropic relaxation.
+        \item Shakhov-type heat-flux correction.
+        \item Nonlinear relaxation operators.
+        \item Density-dependent collision frequencies.
+        \item Temperature-dependent collision frequencies.
+        \item Velocity-dependent collision frequencies.
+        \item Anisotropic collision operators.
+        \item Inelastic collision operators.
+        \item Superelastic collision operators.
+        \item Energy-injecting collision operators.
+        \item Momentum-injecting collision operators.
+        \item Particle-number-changing collision operators.
+        \item Higher-order collision operators.
+        \item Multi-species collision operators.
+        \item Cross-species collision operators.
+        \item Nonreciprocal collision operators.
+        \item Nonlocal collision operators.
+        \item Velocity-selective collision operators.
+        \item Collision operators with memory.
+        \item Collision operators with internal-state transitions.
+        \item Collision operators with multiple relaxation timescales.
+        \item Collision operators with nonlinear equilibrium distributions.
+        \item Collision operators with non-Maxwellian equilibria.
+        \item Collision operators with artificial equilibrium states.
+        \item Collision operators with prescribed moment constraints.
+        \item Collision operators that selectively preserve moments.
+        \item Collision operators that deliberately violate selected conservation laws.
+    \end{enumerate}
+
+    \item \textbf{Velocity-space differential operators}
+    \begin{enumerate}
+        \item Standard velocity-space diffusion.
+        \item Anisotropic velocity-space diffusion.
+        \item Nonlinear velocity-space diffusion.
+        \item Density-dependent velocity diffusion.
+        \item Higher-order velocity-space diffusion.
+        \item Fourth-order velocity-space operators.
+        \item Sixth-order velocity-space operators.
+        \item Fractional velocity-space diffusion.
+        \item Velocity-space hyperdiffusion.
+        \item Velocity-space antidiffusion.
+        \item Velocity-space advection.
+        \item Nonlinear velocity-space advection.
+        \item Velocity-space compression and expansion.
+        \item Velocity-space drift operators.
+        \item Velocity-space rotation operators.
+        \item Velocity-space shear operators.
+        \item Velocity-space integral operators.
+        \item Nonlocal velocity-space coupling.
+        \item Velocity-space convolution operators.
+        \item Velocity-space projection operators.
+        \item Velocity-space filtering.
+        \item Velocity-space redistribution operators.
+        \item Velocity-space reaction operators.
+        \item Velocity-space source and sink operators.
+        \item Velocity-space operators dependent on higher-order moments.
+    \end{enumerate}
+
+    \item \textbf{Multiple kinetic species and distributions}
+    \begin{enumerate}
+        \item Multiple independent distribution functions.
+        \item Cross-species collision interactions.
+        \item Cross-species acceleration interactions.
+        \item Cross-species diffusion.
+        \item Cross-species relaxation.
+        \item Cross-species density coupling.
+        \item Cross-species momentum coupling.
+        \item Cross-species energy exchange.
+        \item Nonreciprocal species interactions.
+        \item Species conversion and transitions.
+        \item Species creation and annihilation.
+        \item Species-dependent collision frequencies.
+        \item Species-dependent velocity spaces.
+        \item Species-dependent force fields.
+        \item Species-dependent equilibrium distributions.
+        \item Competitive species interactions.
+        \item Cooperative species interactions.
+        \item Species-dependent diffusion tensors.
+        \item Multi-species memory interactions.
+        \item Nonlocal interspecies interactions.
+        \item Species-dependent conservation constraints.
+        \item Species-dependent transport coefficients.
+        \item Coupled kinetic networks.
+        \item Hierarchical species interactions.
+        \item Dynamically generated species.
+    \end{enumerate}
+
+    \item \textbf{Additional internal degrees of freedom}
+    \begin{enumerate}
+        \item Internal rotational coordinates.
+        \item Internal angular momentum.
+        \item Spin-like variables.
+        \item Internal polarization vectors.
+        \item Internal orientation vectors.
+        \item Internal tensor variables.
+        \item Internal energy states.
+        \item Discrete internal states.
+        \item Continuous internal-state distributions.
+        \item Internal-state transitions.
+        \item Internal-state relaxation.
+        \item Internal-state diffusion.
+        \item Internal-state-dependent forces.
+        \item Internal-state-dependent collision operators.
+        \item Internal-state-dependent transport.
+        \item Coupled translational and rotational dynamics.
+        \item Coupled translational and internal energy dynamics.
+        \item Internal-state-dependent species conversion.
+        \item Orientation-dependent interactions.
+        \item Nonlinear internal-state coupling.
+    \end{enumerate}
+
+    \item \textbf{Nonlocal interactions}
+    \begin{enumerate}
+        \item Spatial convolution interactions.
+        \item Distance-dependent interactions.
+        \item Anisotropic spatial kernels.
+        \item Oscillatory interaction kernels.
+        \item Long-range attractive interactions.
+        \item Long-range repulsive interactions.
+        \item Nonlocal density interactions.
+        \item Nonlocal momentum interactions.
+        \item Nonlocal energy interactions.
+        \item Nonlocal vorticity interactions.
+        \item Velocity-dependent nonlocal kernels.
+        \item Distribution-dependent interaction kernels.
+        \item Time-dependent interaction kernels.
+        \item State-dependent interaction ranges.
+        \item Nonlocal interspecies interactions.
+        \item Nonlocal collision operators.
+        \item Nonlocal diffusion.
+        \item Nonlocal transport.
+        \item Nonlocal feedback mechanisms.
+        \item Nonlocal interactions with finite propagation delays.
+    \end{enumerate}
+
+    \item \textbf{Memory and non-Markovian operators}
+    \begin{enumerate}
+        \item Exponential memory kernels.
+        \item Algebraic memory kernels.
+        \item Oscillatory memory kernels.
+        \item Multi-timescale memory kernels.
+        \item Velocity-dependent memory.
+        \item Density-dependent memory.
+        \item Spatially nonlocal memory.
+        \item Cross-species memory.
+        \item Collision-history dependence.
+        \item Force-history dependence.
+        \item Delayed acceleration.
+        \item Delayed collision operators.
+        \item Delayed diffusion.
+        \item Fractional-time derivatives.
+        \item Distributed-delay operators.
+        \item State-dependent memory timescales.
+        \item Nonlinear memory functionals.
+        \item Feedback-dependent memory.
+        \item Memory-dependent constitutive interactions.
+        \item History-dependent relaxation toward equilibrium.
+    \end{enumerate}
+
+    \item \textbf{Stochastic operators}
+    \begin{enumerate}
+        \item Additive stochastic forcing.
+        \item Multiplicative stochastic forcing.
+        \item White-noise forcing.
+        \item Colored-noise forcing.
+        \item Spatially correlated stochastic forcing.
+        \item Velocity-space stochastic forcing.
+        \item Stochastic collision frequencies.
+        \item Stochastic collision operators.
+        \item Stochastic diffusion tensors.
+        \item Stochastic interspecies interactions.
+        \item State-dependent noise amplitudes.
+        \item Non-Gaussian stochastic forcing.
+        \item L\'evy-flight processes.
+        \item Stochastic reaction operators.
+        \item Stochastic species conversion.
+        \item Randomly switching force fields.
+        \item Noise-dependent relaxation.
+        \item Stochastic memory kernels.
+        \item Correlated noise between distribution functions.
+        \item Multiplicative noise with nonlinear feedback.
+    \end{enumerate}
+
+    \item \textbf{Additional dynamically evolving fields}
+    \begin{enumerate}
+        \item Scalar potential fields.
+        \item Vector potential fields.
+        \item Tensor potential fields.
+        \item Artificial electromagnetic fields.
+        \item Dynamical gravitational-like fields.
+        \item Phase fields.
+        \item Polarization fields.
+        \item Orientation fields.
+        \item Order-parameter fields.
+        \item Curvature-like fields.
+        \item Vorticity fields.
+        \item Entropy fields.
+        \item Chemical-potential fields.
+        \item Internal energy fields.
+        \item Interaction-strength fields.
+        \item Dynamical diffusion tensors.
+        \item Dynamical collision-frequency fields.
+        \item Dynamical interaction kernels.
+        \item Fields coupled to higher-order kinetic moments.
+        \item Fields generated by nonlocal distribution functionals.
+    \end{enumerate}
+
+    \item \textbf{Hamiltonian and geometric structures}
+    \begin{enumerate}
+        \item Noncanonical Poisson brackets.
+        \item Generalized phase-space Poisson brackets.
+        \item Nonlinear Poisson brackets.
+        \item Multiple interacting Poisson brackets.
+        \item State-dependent Poisson operators.
+        \item Degenerate Poisson structures.
+        \item Double-bracket dissipative dynamics.
+        \item Metriplectic kinetic dynamics.
+        \item Generalized metriplectic brackets.
+        \item Symmetric dissipative brackets.
+        \item Casimir-dependent interactions.
+        \item Modified Casimir invariants.
+        \item Additional Hamiltonian functionals.
+        \item Noncanonical interaction Hamiltonians.
+        \item Hamiltonian interspecies coupling.
+        \item Dissipative interspecies coupling.
+        \item Structure-preserving collision operators.
+        \item Geometric phase-space transformations.
+        \item Symplectic kinetic interactions.
+        \item Artificial geometric constraints.
+    \end{enumerate}
+
+    \item \textbf{Fractional and higher-order operators}
+    \begin{enumerate}
+        \item Fractional spatial derivatives.
+        \item Fractional velocity derivatives.
+        \item Fractional-time derivatives.
+        \item Higher-order spatial diffusion.
+        \item Higher-order velocity diffusion.
+        \item Mixed spatial-velocity derivatives.
+        \item Mixed fractional derivatives.
+        \item Hyperbolic diffusion operators.
+        \item Dispersive kinetic operators.
+        \item Fourth-order spatial operators.
+        \item Sixth-order spatial operators.
+        \item Nonlinear higher-order operators.
+        \item Anisotropic higher-order operators.
+        \item Mixed gradient-divergence operators.
+        \item Higher-order phase-space coupling.
+        \item Nonlinear integral-differential operators.
+        \item Pseudodifferential operators.
+        \item Spectral filtering operators.
+        \item Gradient-flow operators.
+        \item Higher-order regularization operators.
+    \end{enumerate}
+
+    \item \textbf{Reactions, sources, and sinks}
+    \begin{enumerate}
+        \item Particle creation.
+        \item Particle destruction.
+        \item Mass injection.
+        \item Momentum injection.
+        \item Energy injection.
+        \item Energy extraction.
+        \item Velocity-selective particle sources.
+        \item Density-dependent particle sources.
+        \item Temperature-dependent particle sources.
+        \item Species conversion.
+        \item Species recombination.
+        \item Species fragmentation.
+        \item Velocity-space branching.
+        \item Distribution-dependent reaction rates.
+        \item Nonlinear reaction kinetics.
+        \item Oscillatory source terms.
+        \item Periodic particle injection.
+        \item Spatially localized sources.
+        \item Nonlocal source terms.
+        \item Source terms with memory.
+    \end{enumerate}
+
+    \item \textbf{Artificial equilibrium and statistical structures}
+    \begin{enumerate}
+        \item Non-Maxwellian equilibrium distributions.
+        \item Multi-peaked equilibrium distributions.
+        \item Anisotropic equilibrium distributions.
+        \item Compact-support equilibrium distributions.
+        \item Heavy-tailed equilibrium distributions.
+        \item Power-law equilibrium distributions.
+        \item Nonlinear equilibrium distributions.
+        \item Multiple competing equilibria.
+        \item Dynamically evolving equilibria.
+        \item Moment-constrained equilibria.
+        \item Entropy-maximizing distributions.
+        \item Alternative entropy functionals.
+        \item Non-Boltzmann entropy.
+        \item Tsallis-type entropy.
+        \item R\'enyi-type entropy.
+        \item Fisher-information-dependent dynamics.
+        \item Relative-entropy relaxation.
+        \item Entropy-producing collision operators.
+        \item Entropy-neutral collision operators.
+        \item Entropy-destroying artificial operators.
+    \end{enumerate}
+
+    \item \textbf{Additional conservation laws and constraints}
+    \begin{enumerate}
+        \item Selective mass conservation.
+        \item Selective momentum conservation.
+        \item Selective energy conservation.
+        \item Angular momentum conservation.
+        \item Internal angular momentum conservation.
+        \item Species-number conservation.
+        \item Cross-species conservation laws.
+        \item Higher-order moment conservation.
+        \item Artificial invariant preservation.
+        \item Topological invariant preservation.
+        \item Circulation-like invariants.
+        \item Generalized helicity invariants.
+        \item Casimir preservation.
+        \item Entropy conservation.
+        \item Prescribed entropy production.
+        \item Negative entropy production.
+        \item Local conservation constraints.
+        \item Global conservation constraints.
+        \item Dynamically evolving conservation constraints.
+        \item Operator-specific conservation constraints.
+    \end{enumerate}
+
+    \item \textbf{Coupling to other mathematical and physical theories}
+    \begin{enumerate}
+        \item Vlasov--Maxwell coupling.
+        \item Vlasov--Poisson coupling.
+        \item Fokker--Planck coupling.
+        \item Landau collision coupling.
+        \item Enskog-type finite-range interactions.
+        \item Quantum kinetic corrections.
+        \item Wigner-like phase-space operators.
+        \item Schr\"odinger-inspired kinetic interactions.
+        \item Generalized MHD coupling.
+        \item Hall-type kinetic interactions.
+        \item Micropolar kinetic coupling.
+        \item Active-matter kinetic coupling.
+        \item Phase-field kinetic coupling.
+        \item Reaction--diffusion coupling.
+        \item Relativistic kinetic corrections.
+        \item Curved phase-space geometry.
+        \item Information-geometric interactions.
+        \item Fractional kinetic theory.
+        \item Stochastic kinetic theory.
+        \item Generalized Hamiltonian kinetic theory.
+    \end{enumerate}
+\end{enumerate}

@@ -77,18 +77,19 @@ contains
   ! lapse perturbation is therefore a zero-speed (gauge) mode and is NOT damped
   ! by a penalty applied only to the +-speed families.
   !---------------------------------------------------------------------------
-  subroutine fo_published_speeds(alpha, phi, gamma_nn, beta_n, gauge, nongauge)
-    real(dp), intent(in) :: alpha, phi, gamma_nn, beta_n
+  subroutine fo_published_speeds(alpha, Wconf, gamma_nn, beta_n, gauge, nongauge)
+    real(dp), intent(in) :: alpha, Wconf, gamma_nn, beta_n
     real(dp), intent(out) :: gauge(FO_NG_NGAUGE), nongauge(FO_NN_NGAUGE)
-    real(dp) :: gn, c_gh, c_f, c_lam, c_ng
+    real(dp) :: gn, c_gh, c_f, c_lam, c_ng, Wsafe
 
     if (alpha <= 0.0_dp) error stop 'fo_published_speeds: non-positive lapse'
     if (gamma_nn <= 0.0_dp) error stop 'fo_published_speeds: non-positive gamma^nn'
+    Wsafe = max(Wconf, 1.0e-30_dp)
 
     gn = sqrt(gamma_nn)
-    c_gh = (sqrt(3.0_dp)/2.0_dp)*exp(2.0_dp*phi)   ! alpha sqrt(G H)
+    c_gh = (sqrt(3.0_dp)/2.0_dp) / Wsafe          ! alpha sqrt(G H), W=exp(-2*phi)
     c_f  = sqrt(2.0_dp*alpha)                    ! alpha sqrt(f), f = 2/alpha
-    c_lam = exp(2.0_dp*phi)                        ! alpha lambda
+    c_lam = 1.0_dp / Wsafe                        ! alpha lambda
     c_ng = alpha                                    ! non-gauge wave speed
 
     ! gauge block: zero sector first, then the three +- pairs
@@ -114,12 +115,13 @@ contains
   ! residual 4GH - 3f; zero means the gauge block is only WEAKLY hyperbolic and
   ! the characteristic fields become degenerate.
   !---------------------------------------------------------------------------
-  function fo_gauge_condition_residual(alpha, phi) result(res)
-    real(dp), intent(in) :: alpha, phi
-    real(dp) :: res, G, H, f
+  function fo_gauge_condition_residual(alpha, Wconf) result(res)
+    real(dp), intent(in) :: alpha, Wconf
+    real(dp) :: res, G, H, f, Wsafe
+    Wsafe = max(Wconf, 1.0e-30_dp)
     f = 2.0_dp/alpha
     G = 3.0_dp/(4.0_dp*alpha*alpha)
-    H = exp(4.0_dp*phi)
+    H = 1.0_dp / (Wsafe*Wsafe)
     res = 4.0_dp*G*H - 3.0_dp*f
   end function fo_gauge_condition_residual
 
@@ -174,10 +176,10 @@ contains
   !
   !   FO_BLOCK_GRAVITY slot 1 = gamma_nn, slot 2 = d_n gamma_nn, slot 3 = A~_nn
   !   FO_BLOCK_SHIFT   slot 1 = beta_n,  slot 2 = d_n beta_n,  slot 3 = beta_n aux
-  subroutine fo_normal_block_eigensystem(block, alpha, phi, gamma_nn, beta_n, &
+  subroutine fo_normal_block_eigensystem(block, alpha, Wconf, gamma_nn, beta_n, &
                                          n, A, lambda, R, L, labels)
     integer, intent(in) :: block
-    real(dp), intent(in) :: alpha, phi, gamma_nn, beta_n
+    real(dp), intent(in) :: alpha, Wconf, gamma_nn, beta_n
     integer, intent(out) :: n
     real(dp), intent(out) :: A(FO_MAX_BLOCK,FO_MAX_BLOCK), lambda(FO_MAX_BLOCK)
     real(dp), intent(out) :: R(FO_MAX_BLOCK,FO_MAX_BLOCK), L(FO_MAX_BLOCK,FO_MAX_BLOCK)
@@ -193,7 +195,7 @@ contains
       n=3; kappa=alpha*sqrt(gamma_nn)
       labels(1:3)=[character(len=32) :: 'gravity_plus','gravity_minus','gravity_zero']
     case (FO_BLOCK_SHIFT)
-      n=3; kappa=(sqrt(3.0_dp)/2.0_dp)*exp(2.0_dp*phi)*sqrt(gamma_nn)
+      n=3; kappa=(sqrt(3.0_dp)/2.0_dp)/max(Wconf,1.0e-30_dp)*sqrt(gamma_nn)
       labels(1:3)=[character(len=32) :: 'shift_plus','shift_minus','shift_zero']
     case default
       error stop 'fo normal block: unsupported block (full 57 map unavailable)'

@@ -5,7 +5,7 @@ module params_mod
   public :: Nx, Nz, xmax, zmax, dx, dz, dy
   public :: bh_mass, bh_spin, bh_center_x, bh_center_z
   public :: star_center_x, star_center_z
-  public :: gauge_eta
+  public :: gauge_eta, gauge_eta_r0
   public :: puncture_sign
   public :: slicing_mode
   public :: gamma_driver_mode
@@ -36,6 +36,7 @@ module params_mod
 
   ! --- Gauge ---
   real(dp) :: gauge_eta = 2.0_dp  ! Gamma-driver damping, ~ 2/M
+  real(dp) :: gauge_eta_r0 = 0.0_dp ! Puncture eta damping radius; 0=constant eta
   ! Sign of the analytic puncture driver Gamma^a = puncture_sign * 2M x^a / r^3.
   ! UNVALIDATED.  Matching Schwarzschild asymptotically requires an INWARD
   ! Gbar^r ~ -M/(2r^2), but the normalisation and sign are not pinned down
@@ -118,6 +119,7 @@ contains
     call override_real("GR_STAR_X", star_center_x)
     call override_real("GR_STAR_Z", star_center_z)
     call override_real("GR_GAUGE_ETA", gauge_eta)
+    call override_real("GR_GAUGE_ETA_R0", gauge_eta_r0)
     call override_real("GR_PUNCTURE_SIGN", puncture_sign)
     call override_int("GR_GAMMA_DRIVER_MODE", gamma_driver_mode)
     call override_int("GR_SLICING_MODE", slicing_mode)
@@ -147,10 +149,16 @@ contains
     if (excision_order < 1 .or. excision_order > 4) then
       error stop 'Parameter error: excision_order must be in [1,4]'
     end if
+    ! Horizon radius in the coordinate system of the chosen initial data.
+    !   mode 0/1 (Kerr-Schild / DBM trumpet): Kerr outer horizon r_+ = M + sqrt(M^2-a^2)
+    !   mode 2   (isotropic puncture): Schwarzschild isotropic horizon at r_iso = M/2
+    !     (spinning Bowen-York is slightly smaller; M/2 is conservative)
     r_horizon = bh_mass + sqrt(bh_mass**2 - bh_spin**2)
-    if (r_excise >= r_horizon) error stop 'Parameter error: r_excise must lie inside the Kerr outer horizon'
-    ! Moving-puncture mode: no excision surface.  Route-C trumpet data are
-    ! used down to the puncture; no r_excise > bh_mass requirement.
+    if (initial_data_mode == 2) r_horizon = 0.5_dp * bh_mass
+    ! Moving-puncture mode (2): no excision surface; r_excise is ignored.
+    if (initial_data_mode /= 2) then
+      if (r_excise >= r_horizon) error stop 'Parameter error: r_excise must lie inside the black-hole horizon'
+    end if
 
     dx = xmax / real(Nx - 1, dp)
     dz = 2.0_dp * zmax / real(Nz - 1, dp)
@@ -214,6 +222,7 @@ contains
         case ('star_center_x');  read(value, *, iostat=val_ios) star_center_x
         case ('star_center_z');  read(value, *, iostat=val_ios) star_center_z
         case ('gauge_eta');      read(value, *, iostat=val_ios) gauge_eta
+        case ('gauge_eta_r0');   read(value, *, iostat=val_ios) gauge_eta_r0
         case ('puncture_sign');  read(value, *, iostat=val_ios) puncture_sign
         case ('gamma_driver_mode'); read(value, *, iostat=val_ios) gamma_driver_mode
         case ('slicing_mode'); read(value, *, iostat=val_ios) slicing_mode

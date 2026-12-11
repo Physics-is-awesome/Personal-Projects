@@ -9,6 +9,16 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{textcomp}
 \usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{stmaryrd}
+\usepackage{booktabs}
+\usepackage{tikz-cd}
+\usepackage{float}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{tikz}
 % axiom through Axiomthm
 \newtheorem{axiomthm}{Axiom}[chapter]
 % Definition through "definition"
@@ -22,6 +32,7 @@
 \usepackage{xcolor}  % for syntax highlighting colors
 \usepackage{tcolorbox} % A more modern package for frame and background
 \usepackage{graphicx}
+\usepackage{enumitem}
 \usepackage{physics}
 \lstset{
     basicstyle=\ttfamily\small,
@@ -46,7 +57,8 @@
 % Define a specific style for FORTRAN
 \lstdefinestyle{FORTRAN}{
     language=[95]Fortran,        % Use Fortran 95 syntax
-    backgroundcolor=\color{desertbackground},
+    backgroundcolor
+=\color{desertbackground},
     basicstyle=\color{deserttext}\ttfamily\small,
     keywordstyle=\color{desertkeyword}\bfseries,
     commentstyle=\color{desertcomment}\itshape,

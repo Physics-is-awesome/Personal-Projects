@@ -5,8 +5,8 @@ program test_fo_symbol_consistency
   use kinds_mod, only: dp
   use params_mod, only: Nx, Nz, init_params
   use grid_mod, only: setup_grid, xg, zg
-  use vars_mod, only: NVARS, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
-                      IAXX, IALPHA, IBETAX, IBETAY, IBETAZ, IGTX, IGTY, IGTZ
+  use vars_mod, only: NVARS, IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
+                      IAXX, IK, IALPHA, IBETAX, IBETAY, IBETAZ, IGTX, IGTY, IGTZ
   use excision_mod, only: set_excision_background, extrapolate_excised, excision_status
   use deriv_stencils_mod, only: init_deriv_stencils
   use stencil_mod, only: stencil_t, compute_stencil
@@ -28,7 +28,7 @@ program test_fo_symbol_consistency
   character(len=32) :: labels(NFO_COMPLETE_VARS)
   character(len=12) :: response_labels(9)
   logical :: supported(NFO_COMPLETE_VARS)
-  integer :: v, d, ia, iw, ii, kk, c
+  integer :: v, d, ia, iwave, ii, kk, c
   integer, parameter :: response_vars(9) = [IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
                                              IGTX, IGTY, IGTZ]
   integer, parameter :: samples(1) = [IPHI]
@@ -40,21 +40,23 @@ program test_fo_symbol_consistency
   call init_deriv_stencils()
   allocate(u(Nx,Nz,NVARS))
   u = 0.0_dp
+  u(:,:,IW) = 1.0_dp
   u(:,:,IGXX) = 1.0_dp
   u(:,:,IGYY) = 1.0_dp
   u(:,:,IGZZ) = 1.0_dp
   u(:,:,IALPHA) = 1.2_dp
-  u(:,:,IBETAX) = 0.2_dp
+  u(:,:,IBETAX) = 0.0_dp
   u(:,:,IBETAY) = 0.0_dp
   u(:,:,IBETAZ) = 0.13_dp
   call set_excision_background(u)
   call extrapolate_excised(u)
   u = 0.0_dp
+  u(:,:,IW) = 1.0_dp
   u(:,:,IGXX) = 1.0_dp
   u(:,:,IGYY) = 1.0_dp
   u(:,:,IGZZ) = 1.0_dp
   u(:,:,IALPHA) = 1.2_dp
-  u(:,:,IBETAX) = 0.2_dp
+  u(:,:,IBETAX) = 0.0_dp
   u(:,:,IBETAZ) = 0.13_dp
   ii = max(4, Nx-6)
   kk = max(4, Nz/2)
@@ -63,22 +65,22 @@ program test_fo_symbol_consistency
     if (d == 1) normal(1) = 1.0_dp
     if (d == 2) normal(3) = 1.0_dp
     q = 0.0_dp
+    q(IW) = 1.0_dp
     q(IGXX) = 1.0_dp; q(IGYY) = 1.0_dp; q(IGZZ) = 1.0_dp
     q(IALPHA) = 1.2_dp
-    q(IBETAX:IBETAZ) = [0.2_dp, 0.0_dp, 0.13_dp]
+    q(IBETAX:IBETAZ) = [0.0_dp, 0.0_dp, 0.13_dp]
     call fo_complete_normal_matrix(q, normal, A, lambda, labels, supported)
 
     do v = 1, size(samples)
       do ia = 1, size(amplitudes)
         amp = amplitudes(ia)
-        do iw = 1, size(waves)
-          wave = waves(iw)
+        do iwave = 1, size(waves)
+          wave = waves(iwave)
           call perturb_constant(u, samples(v), amp)
           call compute_rhs_point(u, ii, kk, rhs_const)
           call restore_constant(u, samples(v), amp)
           call perturb_state(u, samples(v), d, amp, wave)
           call compute_rhs_point(u, ii, kk, rhs1)
-          call restore_state(u, samples(v), d, amp, wave)
           delta = rhs1-rhs_const
           if (d == 1) then
             phase = wave*xg(ii)
@@ -98,8 +100,10 @@ program test_fo_symbol_consistency
             write(*,'(A,I0,A,ES10.3,A,ES10.3,A,3(1X,ES14.6))') 'FAIL direction=',d, &
               ' amplitude=',amp,' wave=',wave,' measured/predicted/error=', &
               measured, predicted, measured-predicted
+            call restore_state(u, samples(v), d, amp, wave)
             error stop 'production RHS symbol mismatch'
           end if
+          call restore_state(u, samples(v), d, amp, wave)
           write(*,'(A,I0,A,ES10.3,A,ES10.3,A,2(1X,ES11.3))') 'symbol direction=',d, &
             ' amplitude=',amp,' wave=',wave,' measured/predicted=', measured, predicted
         end do

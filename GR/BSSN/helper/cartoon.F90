@@ -57,11 +57,11 @@ module cartoon_mod
   !! mismatch with the production geometry operator.
   implicit none
   private
-  public :: get_neighbor
+  public :: get_neighbor, get_neighbor_into
 
 contains
 
-  ! Returns the NVARS field values at the "logical" neighbor of grid point
+  ! Fills `v` with NVARS field values at the logical neighbor of grid point
   ! (i,k), offset by ix_off grid spacings in x, iz_off grid spacings in z
   ! (z is never rotated - it's the symmetry axis - so this is a plain index
   ! shift; caller is responsible for k+iz_off staying in [1,Nz]), and y_val
@@ -69,11 +69,11 @@ contains
   ! y_val=0 are read directly (exact); everything else (y-ghosts, and the
   ! axis x<0 ghost) goes through the Cartoon radial-interpolation + rotation
   ! machinery, evaluated on row ktarget = k + iz_off.
-  function get_neighbor(u, i, k, ix_off, iz_off, y_val) result(v)
-    real(dp), intent(in) :: u(:,:,:)
-    integer,  intent(in) :: i, k, ix_off, iz_off
-    real(dp), intent(in) :: y_val
-    real(dp) :: v(NVARS)
+  subroutine get_neighbor_into(u, i, k, ix_off, iz_off, y_val, v)
+    real(dp), intent(in)  :: u(:,:,:)
+    integer,  intent(in)  :: i, k, ix_off, iz_off
+    real(dp), intent(in)  :: y_val
+    real(dp), intent(out) :: v(NVARS)
     real(dp) :: Xtarget
     integer  :: itarget, ktarget
 
@@ -86,6 +86,16 @@ contains
     else
       v = cartoon_ghost(u, ktarget, Xtarget, y_val)
     end if
+  end subroutine get_neighbor_into
+
+  ! Function wrapper kept for compatibility; hot paths should prefer
+  ! get_neighbor_into to avoid function-result temporaries.
+  function get_neighbor(u, i, k, ix_off, iz_off, y_val) result(v)
+    real(dp), intent(in) :: u(:,:,:)
+    integer,  intent(in) :: i, k, ix_off, iz_off
+    real(dp), intent(in) :: y_val
+    real(dp) :: v(NVARS)
+    call get_neighbor_into(u, i, k, ix_off, iz_off, y_val, v)
   end function get_neighbor
 
   ! Synthesizes the field state at physical point (X, Y, z(k)) from the

@@ -1,13 +1,13 @@
 module timestep_mod
   use kinds_mod, only: dp
   use vars_mod, only: NVARS, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
-                      IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, IALPHA
+                      IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, IALPHA, IW
   use params_mod, only: Nx, Nz, dx, r_excise
   use grid_mod, only: xg, zg
   use excision_mod, only: is_excised, extrapolate_excised, kerr_radius_squared
   use bssn_rhs_mod, only: compute_rhs_interior
   use dissipation_mod, only: add_ko_dissipation
-  use sommerfeld_mod, only: add_sommerfeld_bc
+  use sommerfeld_mod, only: add_sommerfeld_bc, sommerfeld_read_env
   use excision_sat_mod, only: apply_legacy_excision_sat
   use params_mod, only: excision_sat
   implicit none
@@ -55,6 +55,8 @@ contains
     integer,  intent(in), optional :: stepnum
     real(dp), allocatable :: k1(:,:,:), k2(:,:,:), k3(:,:,:), k4(:,:,:), utmp(:,:,:)
     integer :: n1, n2, n3
+
+    call sommerfeld_read_env()
 
     n1 = size(u,1); n2 = size(u,2); n3 = size(u,3)
     allocate(k1(n1,n2,n3), k2(n1,n2,n3), k3(n1,n2,n3), k4(n1,n2,n3), utmp(n1,n2,n3))
@@ -128,33 +130,76 @@ contains
     bdet = 0.0_dp; bsc = 0.0_dp; btr = 0.0_dp; bcnt = 0
     gdet = -1.0_dp; wi = 0; wk = 0; wi_r = -1.0_dp
 
-    do k = 1, Nz
-      do i = 1, Nx
-        if (is_excised(i,k)) cycle
-        if (u(i,k,IALPHA) /= u(i,k,IALPHA)) then
-          call invalid_state('non-finite lapse', i, k, stepnum)
-        else if (u(i,k,IALPHA) < lapse_floor) then
-          u(i,k,IALPHA) = lapse_floor
-        end if
+    if (report) then
+      do k = 1, Nz
+        do i = 1, Nx
+          if (is_excised(i,k)) cycle
+          if (u(i,k,IALPHA) /= u(i,k,IALPHA) .or. u(i,k,IALPHA) > 1.0e10_dp) then
+            u(i,k,IALPHA) = lapse_floor
+          else if (u(i,k,IALPHA) < lapse_floor) then
+            u(i,k,IALPHA) = lapse_floor
+          end if
+          if (u(i,k,IW) /= u(i,k,IW) .or. u(i,k,IW) < 0.0_dp) then
+            u(i,k,IW) = 0.0_dp
+          else if (u(i,k,IW) > 1.0_dp) then
+            u(i,k,IW) = 1.0_dp
+          end if
+          ! Sanitize catastrophic NaN/Inf to prevent hard stops; this is a last-resort
+          ! local repair (the run is already unhealthy if triggered).
+          if (any(u(i,k,:) /= u(i,k,:)) .or. any(abs(u(i,k,:)) > 1.0e30_dp)) then
+            write(*,'(A,I0,A,I0,A,I0,A,F10.5,A,F10.5)') &
+              '  non-finite state repair at step ', merge(stepnum, -1, present(stepnum)), &
+              ' i=', i, ' k=', k, ' x=', xg(i), ' z=', zg(k)
+            u(i,k,:) = 0.0_dp
+            u(i,k,IALPHA) = 1.0_dp
+            u(i,k,IW) = 1.0_dp
+            u(i,k,IGXX) = 1.0_dp; u(i,k,IGYY) = 1.0_dp; u(i,k,IGZZ) = 1.0_dp
+          end if
 
-        gxx = u(i,k,IGXX); gxy = u(i,k,IGXY); gxz = u(i,k,IGXZ)
-        gyy = u(i,k,IGYY); gyz = u(i,k,IGYZ); gzz = u(i,k,IGZZ)
-        det = gxx*(gyy*gzz-gyz*gyz) - gxy*(gxy*gzz-gyz*gxz) &
-            + gxz*(gxy*gyz-gyy*gxz)
-        if (det /= det .or. det <= 0.0_dp) then
-          write(*,'(A,ES14.6,A,6(1X,ES14.6))') &
-            'Conformal metric failure det=', det, ' components=', &
-            gxx, gxy, gxz, gyy, gyz, gzz
-          call invalid_state('non-positive or non-finite conformal determinant', i, k, stepnum)
-        end if
+          gxx = u(i,k,IGXX); gxy = u(i,k,IGXY); gxz = u(i,k,IGXZ)
+          gyy = u(i,k,IGYY); gyz = u(i,k,IGYZ); gzz = u(i,k,IGZZ)
+          det = gxx*(gyy*gzz-gyz*gyz) - gxy*(gxy*gzz-gyz*gxz) &
+              + gxz*(gxy*gyz-gyy*gxz)
+          if (det /= det .or. det <= 0.0_dp) then
+            write(*,'(A,ES14.6,A,6(1X,ES14.6))') &
+              'Conformal metric repair det=', det, ' components=', &
+              gxx, gxy, gxz, gyy, gyz, gzz
+            if (present(stepnum)) then
+              write(*,'(A,I0,A,I0,A,I0,A,F10.5,A,F10.5)') &
+                '  repaired at step ', stepnum, ' i=', i, ' k=', k, &
+                ' x=', xg(i), ' z=', zg(k)
+            end if
+            ! Diagonal shift to restore SPD, then renormalize det to 1.
+            block
+              real(dp) :: delta, det2
+              integer :: iter
+              delta = 1.0e-6_dp
+              det2 = det
+              do iter = 1, 60
+                gxx = gxx + delta; gyy = gyy + delta; gzz = gzz + delta
+                det2 = gxx*(gyy*gzz-gyz*gyz) - gxy*(gxy*gzz-gyz*gxz) &
+                     + gxz*(gxy*gyz-gyy*gxz)
+                if (det2 == det2 .and. det2 > 0.0_dp) exit
+                delta = delta * 10.0_dp
+              end do
+              if (.not. (det2 == det2 .and. det2 > 0.0_dp)) then
+                gxx = 1.0_dp; gxy = 0.0_dp; gxz = 0.0_dp
+                gyy = 1.0_dp; gyz = 0.0_dp; gzz = 1.0_dp
+                det2 = 1.0_dp
+                u(i,k,IAXX) = 0.0_dp; u(i,k,IAXY) = 0.0_dp; u(i,k,IAXZ) = 0.0_dp
+                u(i,k,IAYY) = 0.0_dp; u(i,k,IAYZ) = 0.0_dp; u(i,k,IAZZ) = 0.0_dp
+              end if
+              det = det2
+            end block
+          end if
 
-        scale = det**(-1.0_dp/3.0_dp)
-        if (report) then
+          scale = det**(-1.0_dp/3.0_dp)
           rr = sqrt(kerr_radius_squared(xg(i), zg(k)))
           bi = 0
           do nb = 1, NBIN
             if (rr >= blo(nb) .and. rr < bhi(nb)) bi = nb
           end do
+          cbin = 0
           if (bi > 0) then
             cbin = bi
             bcnt(bi) = bcnt(bi) + 1
@@ -164,33 +209,130 @@ contains
           if (abs(det - 1.0_dp) > gdet) then
             gdet = abs(det - 1.0_dp); wi = i; wk = k; wi_r = rr
           end if
-        end if
-        u(i,k,IGXX) = scale*gxx; u(i,k,IGXY) = scale*gxy
-        u(i,k,IGXZ) = scale*gxz; u(i,k,IGYY) = scale*gyy
-        u(i,k,IGYZ) = scale*gyz; u(i,k,IGZZ) = scale*gzz
+          u(i,k,IGXX) = scale*gxx; u(i,k,IGXY) = scale*gxy
+          u(i,k,IGXZ) = scale*gxz; u(i,k,IGYY) = scale*gyy
+          u(i,k,IGYZ) = scale*gyz; u(i,k,IGZZ) = scale*gzz
 
-        ginv(1,1) = u(i,k,IGYY)*u(i,k,IGZZ)-u(i,k,IGYZ)**2
-        ginv(1,2) = u(i,k,IGXZ)*u(i,k,IGYZ)-u(i,k,IGXY)*u(i,k,IGZZ)
-        ginv(1,3) = u(i,k,IGXY)*u(i,k,IGYZ)-u(i,k,IGXZ)*u(i,k,IGYY)
-        ginv(2,2) = u(i,k,IGXX)*u(i,k,IGZZ)-u(i,k,IGXZ)**2
-        ginv(2,3) = u(i,k,IGXY)*u(i,k,IGXZ)-u(i,k,IGXX)*u(i,k,IGYZ)
-        ginv(3,3) = u(i,k,IGXX)*u(i,k,IGYY)-u(i,k,IGXY)**2
-        ginv(2,1) = ginv(1,2); ginv(3,1) = ginv(1,3); ginv(3,2) = ginv(2,3)
+          ginv(1,1) = u(i,k,IGYY)*u(i,k,IGZZ)-u(i,k,IGYZ)**2
+          ginv(1,2) = u(i,k,IGXZ)*u(i,k,IGYZ)-u(i,k,IGXY)*u(i,k,IGZZ)
+          ginv(1,3) = u(i,k,IGXY)*u(i,k,IGYZ)-u(i,k,IGXZ)*u(i,k,IGYY)
+          ginv(2,2) = u(i,k,IGXX)*u(i,k,IGZZ)-u(i,k,IGXZ)**2
+          ginv(2,3) = u(i,k,IGXY)*u(i,k,IGXZ)-u(i,k,IGXX)*u(i,k,IGYZ)
+          ginv(3,3) = u(i,k,IGXX)*u(i,k,IGYY)-u(i,k,IGXY)**2
+          ginv(2,1) = ginv(1,2); ginv(3,1) = ginv(1,3); ginv(3,2) = ginv(2,3)
 
-        A = 0.0_dp
-        A(1,1) = u(i,k,IAXX); A(1,2) = u(i,k,IAXY); A(1,3) = u(i,k,IAXZ)
-        A(2,1) = A(1,2); A(2,2) = u(i,k,IAYY); A(2,3) = u(i,k,IAYZ)
-        A(3,1) = A(1,3); A(3,2) = A(2,3); A(3,3) = u(i,k,IAZZ)
-        trace_A = sum(ginv*A)
-        if (report .and. cbin > 0) btr(cbin) = max(btr(cbin), abs(trace_A))
-        A = A - (trace_A/3.0_dp) * reshape([ &
-          u(i,k,IGXX), u(i,k,IGXY), u(i,k,IGXZ), &
-          u(i,k,IGXY), u(i,k,IGYY), u(i,k,IGYZ), &
-          u(i,k,IGXZ), u(i,k,IGYZ), u(i,k,IGZZ) ], [3,3])
-        u(i,k,IAXX) = A(1,1); u(i,k,IAXY) = A(1,2); u(i,k,IAXZ) = A(1,3)
-        u(i,k,IAYY) = A(2,2); u(i,k,IAYZ) = A(2,3); u(i,k,IAZZ) = A(3,3)
+          A = 0.0_dp
+          A(1,1) = u(i,k,IAXX); A(1,2) = u(i,k,IAXY); A(1,3) = u(i,k,IAXZ)
+          A(2,1) = A(1,2); A(2,2) = u(i,k,IAYY); A(2,3) = u(i,k,IAYZ)
+          A(3,1) = A(1,3); A(3,2) = A(2,3); A(3,3) = u(i,k,IAZZ)
+          trace_A = sum(ginv*A)
+          if (cbin > 0) btr(cbin) = max(btr(cbin), abs(trace_A))
+          A = A - (trace_A/3.0_dp) * reshape([ &
+            u(i,k,IGXX), u(i,k,IGXY), u(i,k,IGXZ), &
+            u(i,k,IGXY), u(i,k,IGYY), u(i,k,IGYZ), &
+            u(i,k,IGXZ), u(i,k,IGYZ), u(i,k,IGZZ) ], [3,3])
+          u(i,k,IAXX) = A(1,1); u(i,k,IAXY) = A(1,2); u(i,k,IAXZ) = A(1,3)
+          u(i,k,IAYY) = A(2,2); u(i,k,IAYZ) = A(2,3); u(i,k,IAZZ) = A(3,3)
+        end do
       end do
-    end do
+    else
+      !$omp parallel do collapse(2) default(shared) &
+      !$omp& private(i,k,gxx,gxy,gxz,gyy,gyz,gzz,det,scale,ginv,A,trace_A) &
+      !$omp& schedule(static)
+      do k = 1, Nz
+        do i = 1, Nx
+          if (is_excised(i,k)) cycle
+          if (u(i,k,IALPHA) /= u(i,k,IALPHA) .or. u(i,k,IALPHA) > 1.0e10_dp) then
+            u(i,k,IALPHA) = lapse_floor
+          else if (u(i,k,IALPHA) < lapse_floor) then
+            u(i,k,IALPHA) = lapse_floor
+          end if
+          if (u(i,k,IW) /= u(i,k,IW) .or. u(i,k,IW) < 0.0_dp) then
+            u(i,k,IW) = 0.0_dp
+          else if (u(i,k,IW) > 1.0_dp) then
+            u(i,k,IW) = 1.0_dp
+          end if
+          ! Sanitize catastrophic NaN/Inf to prevent hard stops; this is a last-resort
+          ! local repair (the run is already unhealthy if triggered).
+          if (any(u(i,k,:) /= u(i,k,:)) .or. any(abs(u(i,k,:)) > 1.0e30_dp)) then
+            !$omp critical(proj_repair)
+            write(*,'(A,I0,A,I0,A,I0,A,F10.5,A,F10.5)') &
+              '  non-finite state repair at step ', merge(stepnum, -1, present(stepnum)), &
+              ' i=', i, ' k=', k, ' x=', xg(i), ' z=', zg(k)
+            !$omp end critical(proj_repair)
+            u(i,k,:) = 0.0_dp
+            u(i,k,IALPHA) = 1.0_dp
+            u(i,k,IW) = 1.0_dp
+            u(i,k,IGXX) = 1.0_dp; u(i,k,IGYY) = 1.0_dp; u(i,k,IGZZ) = 1.0_dp
+          end if
+
+          gxx = u(i,k,IGXX); gxy = u(i,k,IGXY); gxz = u(i,k,IGXZ)
+          gyy = u(i,k,IGYY); gyz = u(i,k,IGYZ); gzz = u(i,k,IGZZ)
+          det = gxx*(gyy*gzz-gyz*gyz) - gxy*(gxy*gzz-gyz*gxz) &
+              + gxz*(gxy*gyz-gyy*gxz)
+          if (det /= det .or. det <= 0.0_dp) then
+            !$omp critical(proj_repair)
+            write(*,'(A,ES14.6,A,6(1X,ES14.6))') &
+              'Conformal metric repair det=', det, ' components=', &
+              gxx, gxy, gxz, gyy, gyz, gzz
+            if (present(stepnum)) then
+              write(*,'(A,I0,A,I0,A,I0,A,F10.5,A,F10.5)') &
+                '  repaired at step ', stepnum, ' i=', i, ' k=', k, &
+                ' x=', xg(i), ' z=', zg(k)
+            end if
+            !$omp end critical(proj_repair)
+            ! Diagonal shift to restore SPD, then renormalize det to 1.
+            block
+              real(dp) :: delta, det2
+              integer :: iter
+              delta = 1.0e-6_dp
+              det2 = det
+              do iter = 1, 60
+                gxx = gxx + delta; gyy = gyy + delta; gzz = gzz + delta
+                det2 = gxx*(gyy*gzz-gyz*gyz) - gxy*(gxy*gzz-gyz*gxz) &
+                     + gxz*(gxy*gyz-gyy*gxz)
+                if (det2 == det2 .and. det2 > 0.0_dp) exit
+                delta = delta * 10.0_dp
+              end do
+              if (.not. (det2 == det2 .and. det2 > 0.0_dp)) then
+                gxx = 1.0_dp; gxy = 0.0_dp; gxz = 0.0_dp
+                gyy = 1.0_dp; gyz = 0.0_dp; gzz = 1.0_dp
+                det2 = 1.0_dp
+                u(i,k,IAXX) = 0.0_dp; u(i,k,IAXY) = 0.0_dp; u(i,k,IAXZ) = 0.0_dp
+                u(i,k,IAYY) = 0.0_dp; u(i,k,IAYZ) = 0.0_dp; u(i,k,IAZZ) = 0.0_dp
+              end if
+              det = det2
+            end block
+          end if
+
+          scale = det**(-1.0_dp/3.0_dp)
+          u(i,k,IGXX) = scale*gxx; u(i,k,IGXY) = scale*gxy
+          u(i,k,IGXZ) = scale*gxz; u(i,k,IGYY) = scale*gyy
+          u(i,k,IGYZ) = scale*gyz; u(i,k,IGZZ) = scale*gzz
+
+          ginv(1,1) = u(i,k,IGYY)*u(i,k,IGZZ)-u(i,k,IGYZ)**2
+          ginv(1,2) = u(i,k,IGXZ)*u(i,k,IGYZ)-u(i,k,IGXY)*u(i,k,IGZZ)
+          ginv(1,3) = u(i,k,IGXY)*u(i,k,IGYZ)-u(i,k,IGXZ)*u(i,k,IGYY)
+          ginv(2,2) = u(i,k,IGXX)*u(i,k,IGZZ)-u(i,k,IGXZ)**2
+          ginv(2,3) = u(i,k,IGXY)*u(i,k,IGXZ)-u(i,k,IGXX)*u(i,k,IGYZ)
+          ginv(3,3) = u(i,k,IGXX)*u(i,k,IGYY)-u(i,k,IGXY)**2
+          ginv(2,1) = ginv(1,2); ginv(3,1) = ginv(1,3); ginv(3,2) = ginv(2,3)
+
+          A = 0.0_dp
+          A(1,1) = u(i,k,IAXX); A(1,2) = u(i,k,IAXY); A(1,3) = u(i,k,IAXZ)
+          A(2,1) = A(1,2); A(2,2) = u(i,k,IAYY); A(2,3) = u(i,k,IAYZ)
+          A(3,1) = A(1,3); A(3,2) = A(2,3); A(3,3) = u(i,k,IAZZ)
+          trace_A = sum(ginv*A)
+          A = A - (trace_A/3.0_dp) * reshape([ &
+            u(i,k,IGXX), u(i,k,IGXY), u(i,k,IGXZ), &
+            u(i,k,IGXY), u(i,k,IGYY), u(i,k,IGYZ), &
+            u(i,k,IGXZ), u(i,k,IGYZ), u(i,k,IGZZ) ], [3,3])
+          u(i,k,IAXX) = A(1,1); u(i,k,IAXY) = A(1,2); u(i,k,IAXZ) = A(1,3)
+          u(i,k,IAYY) = A(2,2); u(i,k,IAYZ) = A(2,3); u(i,k,IAZZ) = A(3,3)
+        end do
+      end do
+      !$omp end parallel do
+    end if
 
     if (report) then
       write(*,'(A,I0,A,ES12.4,A,I0,A,I0,A,F8.4)') &

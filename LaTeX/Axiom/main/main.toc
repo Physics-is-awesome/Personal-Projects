@@ -4,298 +4,1388 @@
 \contentsline {chapter}{\numberline {3}Logic}{7}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Introduction}{7}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Defining an Axiom}{8}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Formal Logic}{9}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Classical logic}{9}{subsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.1.1}Propositional logic}{9}{subsubsection.3.3.1.1}%
-\contentsline {subsubsection}{\numberline {3.3.1.2}Truth Tables}{9}{subsubsection.3.3.1.2}%
+\contentsline {section}{\numberline {3.3}***** }{9}{section.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.0.1}Propositional logic}{9}{subsubsection.3.3.0.1}%
+\contentsline {subsubsection}{\numberline {3.3.0.2}Axiom System for the Propositional Calculus}{9}{subsubsection.3.3.0.2}%
+\contentsline {subsubsection}{\numberline {3.3.0.3}Defining Tautologies}{10}{subsubsection.3.3.0.3}%
+\contentsline {subsubsection}{\numberline {3.3.0.4}Truth Tables}{10}{subsubsection.3.3.0.4}%
 \contentsline {chapter}{\numberline {4}Philosophy of Mathematics}{13}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Metaphysics}{15}{chapter.5}%
-\contentsline {chapter}{\numberline {6}*Epistemology}{17}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Philosophy of Science}{19}{chapter.7}%
-\contentsline {chapter}{\numberline {8}Philosophy of Physics}{21}{chapter.8}%
-\contentsline {chapter}{\numberline {9}Foundations of Physics}{23}{chapter.9}%
-\contentsline {chapter}{\numberline {10}Foundations of Mathematics}{25}{chapter.10}%
-\contentsline {chapter}{\numberline {11}Foundation of Computations}{27}{chapter.11}%
-\contentsline {chapter}{\numberline {12}Foundations of Mathematics}{29}{chapter.12}%
-\contentsline {chapter}{\numberline {13}Theology}{31}{chapter.13}%
-\contentsline {chapter}{\numberline {14}Ethics}{33}{chapter.14}%
-\contentsline {chapter}{\numberline {15}Social Philosophy}{35}{chapter.15}%
-\contentsline {chapter}{\numberline {16}Personal Philosophy}{37}{chapter.16}%
-\contentsline {part}{II\hspace {1em}Notes}{39}{part.2}%
-\contentsline {chapter}{\numberline {17}Introduction}{41}{chapter.17}%
-\contentsline {chapter}{\numberline {18}Textbooks}{43}{chapter.18}%
-\contentsline {section}{\numberline {18.1}Introduction}{43}{section.18.1}%
-\contentsline {section}{\numberline {18.2}Theoretical Physics by Georg Joos}{43}{section.18.2}%
-\contentsline {section}{\numberline {18.3}On Sympathetic Reduction in Classical Mechanics}{46}{section.18.3}%
-\contentsline {section}{\numberline {18.4}Magnetic Fields and Magnetic Diagnostics for Tokamak Plasmas by Alan Wooton}{46}{section.18.4}%
-\contentsline {section}{\numberline {18.5}Advanced MHD with Applications to Laboratory and Astrophysical Plasmas by Cambridge }{46}{section.18.5}%
-\contentsline {section}{\numberline {18.6}Hamiltonian description of the ideal Fuid by P.J.Morrison}{47}{section.18.6}%
-\contentsline {section}{\numberline {18.7}Classical Dynamics a Modern Perspective}{47}{section.18.7}%
-\contentsline {subsection}{\numberline {18.7.1}Chapter 6}{47}{subsection.18.7.1}%
-\contentsline {subsection}{\numberline {18.7.2}Chapter 7}{48}{subsection.18.7.2}%
-\contentsline {chapter}{\numberline {19}Video classes}{49}{chapter.19}%
-\contentsline {section}{\numberline {19.1}Differential Geometry - Robert Davie}{49}{section.19.1}%
-\contentsline {subsection}{\numberline {19.1.1}1-forms}{49}{subsection.19.1.1}%
-\contentsline {subsection}{\numberline {19.1.2}2-forms}{49}{subsection.19.1.2}%
-\contentsline {subsection}{\numberline {19.1.3}3-forms}{50}{subsection.19.1.3}%
-\contentsline {subsection}{\numberline {19.1.4}k-form}{50}{subsection.19.1.4}%
-\contentsline {subsection}{\numberline {19.1.5}Introduction to Exterior calculus}{50}{subsection.19.1.5}%
-\contentsline {subsection}{\numberline {19.1.6}Exterior calculus-2}{51}{subsection.19.1.6}%
-\contentsline {subsection}{\numberline {19.1.7}Wedge Product-2}{51}{subsection.19.1.7}%
-\contentsline {subsection}{\numberline {19.1.8}Introduction to the Hodge Star Operation}{52}{subsection.19.1.8}%
-\contentsline {subsection}{\numberline {19.1.9}Hodge star 2}{52}{subsection.19.1.9}%
-\contentsline {subsection}{\numberline {19.1.10}The push forward of vectors on manifolds}{53}{subsection.19.1.10}%
-\contentsline {subsection}{\numberline {19.1.11}Pull-Back in k-forms}{54}{subsection.19.1.11}%
-\contentsline {subsection}{\numberline {19.1.12}Pull-Back of volume forms}{56}{subsection.19.1.12}%
-\contentsline {subsection}{\numberline {19.1.13}Integration on Manifolds Using the Pullback of Volume Forms}{56}{subsection.19.1.13}%
-\contentsline {subsection}{\numberline {19.1.14}Line Integrals on Manifolds}{58}{subsection.19.1.14}%
-\contentsline {subsection}{\numberline {19.1.15}Classical Stokes Thereom in Manifolds}{58}{subsection.19.1.15}%
-\contentsline {section}{\numberline {19.2}Symplectic geometry & classical mechanics}{58}{section.19.2}%
-\contentsline {subsection}{\numberline {19.2.1}Lecture 1}{58}{subsection.19.2.1}%
-\contentsline {subsection}{\numberline {19.2.2}Lecture 2}{59}{subsection.19.2.2}%
-\contentsline {chapter}{\numberline {20}Coding}{61}{chapter.20}%
-\contentsline {section}{\numberline {20.1}*Linux Terminal}{61}{section.20.1}%
-\contentsline {section}{\numberline {20.2}*Github}{61}{section.20.2}%
-\contentsline {section}{\numberline {20.3}*FORTRAN}{61}{section.20.3}%
-\contentsline {section}{\numberline {20.4}*Python}{61}{section.20.4}%
-\contentsline {section}{\numberline {20.5}*Emacs}{61}{section.20.5}%
-\contentsline {section}{\numberline {20.6}*LaTeX}{61}{section.20.6}%
-\contentsline {part}{III\hspace {1em}Research}{63}{part.3}%
-\contentsline {chapter}{\numberline {21}Introduction}{65}{chapter.21}%
-\contentsline {chapter}{\numberline {22}Previous Research}{67}{chapter.22}%
-\contentsline {section}{\numberline {22.1}3D Modeling of Non-Equilibrium Dynamics in Compressed Plasma Using Lattice Boltzmann Method}{67}{section.22.1}%
-\contentsline {subsection}{\numberline {22.1.1}3D Modeling of Non-Equilibrium Dynamics in Compressed Plasma Using Lattice Boltzmann Method Introduction}{68}{subsection.22.1.1}%
-\contentsline {subsection}{\numberline {22.1.2}Physical Model}{69}{subsection.22.1.2}%
-\contentsline {subsection}{\numberline {22.1.3}Density Distribution Function}{70}{subsection.22.1.3}%
-\contentsline {subsection}{\numberline {22.1.4}Potential Energy Distribution}{70}{subsection.22.1.4}%
-\contentsline {subsection}{\numberline {22.1.5}Hyperbolic Maxwell Equations}{70}{subsection.22.1.5}%
-\contentsline {subsection}{\numberline {22.1.6}Kinetic Non-Equilibrium Method}{71}{subsection.22.1.6}%
-\contentsline {subsection}{\numberline {22.1.7}Discussion}{71}{subsection.22.1.7}%
-\contentsline {section}{\numberline {22.2}A Hamiltonian Framework on ICF Implosions Rocket Equation Based on Rayleigh–Taylor Instabilities }{72}{section.22.2}%
-\contentsline {subsection}{\numberline {22.2.1}Background}{72}{subsection.22.2.1}%
-\contentsline {subsection}{\numberline {22.2.2}Problem Statement}{73}{subsection.22.2.2}%
-\contentsline {subsection}{\numberline {22.2.3}Assumptions}{73}{subsection.22.2.3}%
-\contentsline {subsection}{\numberline {22.2.4}Framework}{74}{subsection.22.2.4}%
-\contentsline {subsection}{\numberline {22.2.5}Shell Kinematics}{74}{subsection.22.2.5}%
-\contentsline {subsection}{\numberline {22.2.6}Shell Areal Density}{75}{subsection.22.2.6}%
-\contentsline {subsection}{\numberline {22.2.7}Compressed-Fuel Pressure}{75}{subsection.22.2.7}%
-\contentsline {subsection}{\numberline {22.2.8}Variational Principles}{75}{subsection.22.2.8}%
-\contentsline {subsubsection}{\numberline {22.2.8.1}Phase-Space Lagrangian}{75}{subsubsection.22.2.8.1}%
-\contentsline {subsubsection}{\numberline {22.2.8.2}Conservation Laws}{76}{subsubsection.22.2.8.2}%
-\contentsline {subsection}{\numberline {22.2.9}Conclusion}{76}{subsection.22.2.9}%
-\contentsline {section}{\numberline {22.3}Basic MHD}{77}{section.22.3}%
-\contentsline {subsection}{\numberline {22.3.1}MHD Module}{77}{subsection.22.3.1}%
-\contentsline {subsection}{\numberline {22.3.2}Hamiltonain MHD}{78}{subsection.22.3.2}%
-\contentsline {section}{\numberline {22.4}A Metriplectic Formulation of Reduced Magnetohydrodynamics with Resistivity}{78}{section.22.4}%
-\contentsline {subsection}{\numberline {22.4.1}Introduction}{78}{subsection.22.4.1}%
-\contentsline {subsection}{\numberline {22.4.2}Defining the Hamiltonian}{79}{subsection.22.4.2}%
-\contentsline {subsection}{\numberline {22.4.3}Entropy and Dissipation}{79}{subsection.22.4.3}%
-\contentsline {subsection}{\numberline {22.4.4}Metric Bracket and Metriplectic Structure}{79}{subsection.22.4.4}%
-\contentsline {subsection}{\numberline {22.4.5}Combined Dynamics}{80}{subsection.22.4.5}%
-\contentsline {section}{\numberline {22.5}Death Star}{80}{section.22.5}%
-\contentsline {section}{\numberline {22.6}Interstellar travel}{81}{section.22.6}%
-\contentsline {subsection}{\numberline {22.6.1}Speeds and forces}{81}{subsection.22.6.1}%
-\contentsline {subsection}{\numberline {22.6.2}Magnetic Fusion Plasma Drive}{84}{subsection.22.6.2}%
-\contentsline {subsubsection}{\numberline {22.6.2.1}Theoretical Basis}{84}{subsubsection.22.6.2.1}%
-\contentsline {subsection}{\numberline {22.6.3}*Optimization}{85}{subsection.22.6.3}%
-\contentsline {subsection}{\numberline {22.6.4}*Special Circumstances}{85}{subsection.22.6.4}%
-\contentsline {subsubsection}{\numberline {22.6.4.1}*Strong Magnetic Fields}{85}{subsubsection.22.6.4.1}%
-\contentsline {subsubsection}{\numberline {22.6.4.2}*Gravitational Fields}{85}{subsubsection.22.6.4.2}%
-\contentsline {section}{\numberline {22.7}Kerr Black hole stuff}{85}{section.22.7}%
-\contentsline {subsection}{\numberline {22.7.1}Energy (finish)}{85}{subsection.22.7.1}%
-\contentsline {subsection}{\numberline {22.7.2}*Multiversal Travel}{87}{subsection.22.7.2}%
-\contentsline {subsection}{\numberline {22.7.3}*Other effects}{87}{subsection.22.7.3}%
-\contentsline {section}{\numberline {22.8}*Extreme Theoretical Work}{87}{section.22.8}%
-\contentsline {section}{\numberline {22.9}Astroid Game}{87}{section.22.9}%
-\contentsline {subsection}{\numberline {22.9.1}Introduction}{87}{subsection.22.9.1}%
-\contentsline {subsection}{\numberline {22.9.2}Classical}{87}{subsection.22.9.2}%
-\contentsline {subsection}{\numberline {22.9.3}Newtonian Gravity}{87}{subsection.22.9.3}%
-\contentsline {subsection}{\numberline {22.9.4}Dark Matter}{87}{subsection.22.9.4}%
-\contentsline {subsection}{\numberline {22.9.5}Relativistic}{87}{subsection.22.9.5}%
-\contentsline {chapter}{\numberline {23}The Structure of Motion: A Philosophical Journey Through Hamiltonian Mechanics}{89}{chapter.23}%
-\contentsline {section}{\numberline {23.1}Introduction}{89}{section.23.1}%
-\contentsline {subsection}{\numberline {23.1.1}Physical Reality and Frameworks}{90}{subsection.23.1.1}%
-\contentsline {subsection}{\numberline {23.1.2}Philosophical Context*}{91}{subsection.23.1.2}%
-\contentsline {subsection}{\numberline {23.1.3}Notion of Time, States, and Trajectories}{92}{subsection.23.1.3}%
-\contentsline {subsection}{\numberline {23.1.4}Introduction to Phase Space}{93}{subsection.23.1.4}%
-\contentsline {subsection}{\numberline {23.1.5}Teleology vs Causality}{93}{subsection.23.1.5}%
-\contentsline {subsection}{\numberline {23.1.6}Role of Variational Principles in Mechanics}{94}{subsection.23.1.6}%
-\contentsline {section}{\numberline {23.2}Axiomatic Mechanics}{94}{section.23.2}%
-\contentsline {subsection}{\numberline {23.2.1}Axiomatic Derivation of ... }{94}{subsection.23.2.1}%
-\contentsline {subsubsection}{\numberline {23.2.1.1}Introduction}{94}{subsubsection.23.2.1.1}%
-\contentsline {subsubsection}{\numberline {23.2.1.2}Axiom of Real numbers}{95}{subsubsection.23.2.1.2}%
-\contentsline {subsubsection}{\numberline {23.2.1.3}Axiom of Euclidean Geometry}{95}{subsubsection.23.2.1.3}%
-\contentsline {subsubsection}{\numberline {23.2.1.4}Axiom of Set Theory (Basic)}{96}{subsubsection.23.2.1.4}%
-\contentsline {subsubsection}{\numberline {23.2.1.5}Axiom of Calculus (Differential and Integral Calculus)}{96}{subsubsection.23.2.1.5}%
-\contentsline {subsubsection}{\numberline {23.2.1.6}Axioms of Variational Calculus}{97}{subsubsection.23.2.1.6}%
-\contentsline {subsubsection}{\numberline {23.2.1.7}Axioms of Linear Algebra (Basic)}{98}{subsubsection.23.2.1.7}%
-\contentsline {subsubsection}{\numberline {23.2.1.8}Axioms of Variational Calculus}{98}{subsubsection.23.2.1.8}%
-\contentsline {subsubsection}{\numberline {23.2.1.9}Physical Assumptions (Not Strictly Mathematical Axioms)}{99}{subsubsection.23.2.1.9}%
-\contentsline {subsection}{\numberline {23.2.2}Axiomatic Derivation of Hamiltonian Mechanics}{99}{subsection.23.2.2}%
-\contentsline {subsection}{\numberline {23.2.3}*Hamiltonian Mechanics ad a Geometric Theory}{102}{subsection.23.2.3}%
-\contentsline {subsection}{\numberline {23.2.4}*Poisson Brackets and the Algebra of Dynamics}{102}{subsection.23.2.4}%
-\contentsline {subsection}{\numberline {23.2.5}*Canonical Transformations: Symmetry, Simplicity, an Structure}{102}{subsection.23.2.5}%
-\contentsline {section}{\numberline {23.3}Philosophical Implications*}{102}{section.23.3}%
-\contentsline {subsection}{\numberline {23.3.1}*Time in Essence}{102}{subsection.23.3.1}%
-\contentsline {subsection}{\numberline {23.3.2}*Hamiltonian Constraints and the Problem with Time}{102}{subsection.23.3.2}%
-\contentsline {section}{\numberline {23.4}Modern Hamiltonian}{102}{section.23.4}%
-\contentsline {subsection}{\numberline {23.4.1}Modern Research}{102}{subsection.23.4.1}%
-\contentsline {subsubsection}{\numberline {23.4.1.1}*Hamiltonian Formulation in Plasma Physics}{102}{subsubsection.23.4.1.1}%
-\contentsline {subsubsection}{\numberline {23.4.1.2}*Hamiltonian and Metriplectic Mechanics}{102}{subsubsection.23.4.1.2}%
-\contentsline {subsubsection}{\numberline {23.4.1.3}*Symplectic Integrators: Preserving the Structure of Nature}{102}{subsubsection.23.4.1.3}%
-\contentsline {subsubsection}{\numberline {23.4.1.4}*HNNN(Hamiltonian Neural Networks)}{102}{subsubsection.23.4.1.4}%
-\contentsline {subsection}{\numberline {23.4.2}Fun Mess Around}{102}{subsection.23.4.2}%
-\contentsline {subsubsection}{\numberline {23.4.2.1}Non-Canonical Poisson Brackets}{102}{subsubsection.23.4.2.1}%
-\contentsline {chapter}{\numberline {24}Omega-X}{107}{chapter.24}%
-\contentsline {section}{\numberline {24.1}Pre-planing(part 1)}{107}{section.24.1}%
-\contentsline {subsection}{\numberline {24.1.1}Ideas \& Overarching Plan}{107}{subsection.24.1.1}%
-\contentsline {subsection}{\numberline {24.1.2}Metriplectic 4-bracket algorithm for constructing thermodynamically consistent dynamical systems}{108}{subsection.24.1.2}%
-\contentsline {subsubsection}{\numberline {24.1.2.1}Math}{108}{subsubsection.24.1.2.1}%
-\contentsline {subsection}{\numberline {24.1.3}A thermodynamically consistent discretizations of 1D thermal-fluid models using their metriplectic 4-bracket structure}{109}{subsection.24.1.3}%
-\contentsline {subsubsection}{\numberline {24.1.3.1}Math}{109}{subsubsection.24.1.3.1}%
-\contentsline {subsubsection}{\numberline {24.1.3.2}Coding}{112}{subsubsection.24.1.3.2}%
-\contentsline {subsubsection}{\numberline {24.1.3.3}Future Work}{112}{subsubsection.24.1.3.3}%
-\contentsline {subsection}{\numberline {24.1.4}Metriplectic Framework for Dissipative Magneto-Hydrodynamics}{113}{subsection.24.1.4}%
-\contentsline {subsubsection}{\numberline {24.1.4.1}My Introduction}{113}{subsubsection.24.1.4.1}%
-\contentsline {subsubsection}{\numberline {24.1.4.2}Notes on introduction}{113}{subsubsection.24.1.4.2}%
-\contentsline {subsection}{\numberline {24.1.5}METRIPLECTIC FORMULATION OF VISCO-RESISTIVE MHD}{115}{subsection.24.1.5}%
-\contentsline {subsection}{\numberline {24.1.6}A least Action principle for visco-resistive Hall Magnetohydrodynamic with metriplectic reformulation}{116}{subsection.24.1.6}%
-\contentsline {subsubsection}{\numberline {24.1.6.1}Abstract}{116}{subsubsection.24.1.6.1}%
-\contentsline {subsubsection}{\numberline {24.1.6.2}Metriplectic bracket, Hamiltonian and Entropy for Viscoresistive Hall MHD}{117}{subsubsection.24.1.6.2}%
-\contentsline {subsection}{\numberline {24.1.7}Variational discretizations of viscous and resistive magnetohydrodynamics using structure-preserving finite elements}{117}{subsection.24.1.7}%
-\contentsline {subsubsection}{\numberline {24.1.7.1}Abstract}{117}{subsubsection.24.1.7.1}%
-\contentsline {section}{\numberline {24.2}part 2}{118}{section.24.2}%
-\contentsline {subsection}{\numberline {24.2.1}Coding(1D fluid)}{118}{subsection.24.2.1}%
-\contentsline {paragraph}{\numberline {24.2.1.0.1}Introduction}{118}{paragraph.24.2.1.0.1}%
-\contentsline {paragraph}{\numberline {24.2.1.0.2}mesh\_1d}{118}{paragraph.24.2.1.0.2}%
-\contentsline {paragraph}{\numberline {24.2.1.0.3}states\_1d}{120}{paragraph.24.2.1.0.3}%
-\contentsline {paragraph}{\numberline {24.2.1.0.4}projection\_matrix\_1d}{122}{paragraph.24.2.1.0.4}%
-\contentsline {paragraph}{\numberline {24.2.1.0.5}mass\_1d}{123}{paragraph.24.2.1.0.5}%
-\contentsline {paragraph}{\numberline {24.2.1.0.6}momentum\_1d}{124}{paragraph.24.2.1.0.6}%
-\contentsline {paragraph}{\numberline {24.2.1.0.7}entropy\_1d}{126}{paragraph.24.2.1.0.7}%
-\contentsline {paragraph}{\numberline {24.2.1.0.8}velocity\_1d}{128}{paragraph.24.2.1.0.8}%
-\contentsline {paragraph}{\numberline {24.2.1.0.9}EOS\_1d\_thermal}{129}{paragraph.24.2.1.0.9}%
-\contentsline {paragraph}{\numberline {24.2.1.0.10}time\_integrator\_1d}{130}{paragraph.24.2.1.0.10}%
-\contentsline {paragraph}{\numberline {24.2.1.0.11}io\_1d}{131}{paragraph.24.2.1.0.11}%
-\contentsline {paragraph}{\numberline {24.2.1.0.12}1D\_Thermal\_driver}{133}{paragraph.24.2.1.0.12}%
-\contentsline {subsubsection}{\numberline {24.2.1.1}Plans}{134}{subsubsection.24.2.1.1}%
-\contentsline {section}{\numberline {24.3}part 3}{135}{section.24.3}%
-\contentsline {subsection}{\numberline {24.3.1}Notes}{135}{subsection.24.3.1}%
-\contentsline {subsubsection}{\numberline {24.3.1.1}Notes on module FORTRAN}{135}{subsubsection.24.3.1.1}%
-\contentsline {subsubsection}{\numberline {24.3.1.2}Diminsionaless programing}{135}{subsubsection.24.3.1.2}%
-\contentsline {subsubsection}{\numberline {24.3.1.3}Generalize}{136}{subsubsection.24.3.1.3}%
-\contentsline {subsection}{\numberline {24.3.2}Plan}{136}{subsection.24.3.2}%
-\contentsline {subsection}{\numberline {24.3.3}New Structure}{137}{subsection.24.3.3}%
-\contentsline {chapter}{\numberline {25}Axiom}{139}{chapter.25}%
-\contentsline {section}{\numberline {25.1}*Structure}{139}{section.25.1}%
-\contentsline {section}{\numberline {25.2}LaTeX}{139}{section.25.2}%
-\contentsline {subsection}{\numberline {25.2.1}Division of Structure}{139}{subsection.25.2.1}%
-\contentsline {subsection}{\numberline {25.2.2}Commands}{140}{subsection.25.2.2}%
-\contentsline {chapter}{\numberline {26}Category-Theoretic Metriplectic}{143}{chapter.26}%
-\contentsline {section}{\numberline {26.1}Plans}{143}{section.26.1}%
-\contentsline {section}{\numberline {26.2}Papers}{143}{section.26.2}%
-\contentsline {section}{\numberline {26.3}Review of Metriplectic systems}{144}{section.26.3}%
-\contentsline {section}{\numberline {26.4}Understanding of Category-Theoretic Systems}{144}{section.26.4}%
-\contentsline {section}{\numberline {26.5}My work}{144}{section.26.5}%
-\contentsline {part}{IV\hspace {1em}Essays}{145}{part.4}%
-\contentsline {chapter}{\numberline {27}Introduction}{147}{chapter.27}%
-\contentsline {chapter}{\numberline {28}Self-Development}{149}{chapter.28}%
-\contentsline {section}{\numberline {28.1}Overview}{149}{section.28.1}%
-\contentsline {section}{\numberline {28.2}1/9/2026 Essay: Cultivation in Degregation}{149}{section.28.2}%
-\contentsline {part}{V\hspace {1em}Journaling}{153}{part.5}%
-\contentsline {chapter}{\numberline {29}*Introduction}{155}{chapter.29}%
-\contentsline {chapter}{\numberline {30}Plans}{157}{chapter.30}%
-\contentsline {section}{\numberline {30.1}Now}{157}{section.30.1}%
-\contentsline {subsection}{\numberline {30.1.1}Self-Education}{157}{subsection.30.1.1}%
-\contentsline {subsection}{\numberline {30.1.2}Research}{161}{subsection.30.1.2}%
-\contentsline {subsection}{\numberline {30.1.3}Other activities}{163}{subsection.30.1.3}%
-\contentsline {section}{\numberline {30.2}Pre-University}{164}{section.30.2}%
-\contentsline {subsection}{\numberline {30.2.1}Independent Learning}{164}{subsection.30.2.1}%
-\contentsline {section}{\numberline {30.3}Undergrad}{164}{section.30.3}%
-\contentsline {subsection}{\numberline {30.3.1}Classes}{164}{subsection.30.3.1}%
-\contentsline {subsubsection}{\numberline {30.3.1.1}Requirments}{164}{subsubsection.30.3.1.1}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.1}General}{164}{subsubsubsection.30.3.1.1.1}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.2}Academic Physics Major}{165}{subsubsubsection.30.3.1.1.2}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.3}Applied Maths Major}{166}{subsubsubsection.30.3.1.1.3}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.4}Computer Science Minor}{167}{subsubsubsection.30.3.1.1.4}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.5}Electives}{167}{subsubsubsection.30.3.1.1.5}%
-\contentsline {subsubsubsection}{\numberline {30.3.1.1.6}Total}{168}{subsubsubsection.30.3.1.1.6}%
-\contentsline {subsubsection}{\numberline {30.3.1.2}Schedule}{170}{subsubsection.30.3.1.2}%
-\contentsline {subsubsection}{\numberline {30.3.1.3}First Year}{171}{subsubsection.30.3.1.3}%
-\contentsline {subsubsection}{\numberline {30.3.1.4}Second Year}{171}{subsubsection.30.3.1.4}%
-\contentsline {subsubsection}{\numberline {30.3.1.5}Third year}{172}{subsubsection.30.3.1.5}%
-\contentsline {subsubsection}{\numberline {30.3.1.6}Fourth year}{173}{subsubsection.30.3.1.6}%
-\contentsline {subsubsection}{\numberline {30.3.1.7}Others}{174}{subsubsection.30.3.1.7}%
-\contentsline {subsubsection}{\numberline {30.3.1.8}Possible summer}{174}{subsubsection.30.3.1.8}%
-\contentsline {section}{\numberline {30.4}*Grad}{174}{section.30.4}%
-\contentsline {section}{\numberline {30.5}*Early career}{174}{section.30.5}%
-\contentsline {section}{\numberline {30.6}*Late Career}{174}{section.30.6}%
-\contentsline {chapter}{\numberline {31}Personal-Analysis}{175}{chapter.31}%
-\contentsline {section}{\numberline {31.1}Introduction}{175}{section.31.1}%
-\contentsline {section}{\numberline {31.2}Disgrace and Pride}{175}{section.31.2}%
-\contentsline {section}{\numberline {31.3}On Ayn Rand}{179}{section.31.3}%
-\contentsline {section}{\numberline {31.4}On the Pursuit of Thought}{181}{section.31.4}%
-\contentsline {section}{\numberline {31.5}Nietzsche's Sovereign Man and Morality}{182}{section.31.5}%
-\contentsline {section}{\numberline {31.6}Half-Growth and Half-Death}{185}{section.31.6}%
-\contentsline {section}{\numberline {31.7}Lack of Aesthetic}{188}{section.31.7}%
-\contentsline {section}{\numberline {31.8}Boredom}{189}{section.31.8}%
-\contentsline {section}{\numberline {31.9}Why Physics}{190}{section.31.9}%
-\contentsline {section}{\numberline {31.10}Lack of Resistance}{191}{section.31.10}%
-\contentsline {section}{\numberline {31.11}Am I Misanthropic?*}{192}{section.31.11}%
-\contentsline {section}{\numberline {31.12}Depth of Feeling}{193}{section.31.12}%
-\contentsline {section}{\numberline {31.13}Language Usage*}{193}{section.31.13}%
-\contentsline {section}{\numberline {31.14}Euphesus*}{195}{section.31.14}%
-\contentsline {chapter}{\numberline {32}Journal}{199}{chapter.32}%
-\contentsline {section}{\numberline {32.1}2025-11-27}{199}{section.32.1}%
-\contentsline {section}{\numberline {32.2}Emacs}{199}{section.32.2}%
-\contentsline {section}{\numberline {32.3}2025-11-29}{200}{section.32.3}%
-\contentsline {section}{\numberline {32.4}Axiom}{200}{section.32.4}%
-\contentsline {section}{\numberline {32.5}Emacs}{200}{section.32.5}%
-\contentsline {section}{\numberline {32.6}Media}{201}{section.32.6}%
-\contentsline {subsection}{\numberline {32.6.1}Zettelkasten}{201}{subsection.32.6.1}%
-\contentsline {section}{\numberline {32.7}2025-12-03}{201}{section.32.7}%
-\contentsline {section}{\numberline {32.8}Links to Book Chapters}{201}{section.32.8}%
-\contentsline {section}{\numberline {32.9}Emacs}{201}{section.32.9}%
-\contentsline {subsection}{\numberline {32.9.1}Emacs updates}{201}{subsection.32.9.1}%
-\contentsline {subsection}{\numberline {32.9.2}Emacs vs Vim}{201}{subsection.32.9.2}%
-\contentsline {subsection}{\numberline {32.9.3}Org vs Tex}{202}{subsection.32.9.3}%
-\contentsline {subsection}{\numberline {32.9.4}Future}{202}{subsection.32.9.4}%
-\contentsline {section}{\numberline {32.10}Omega-X}{203}{section.32.10}%
-\contentsline {subsection}{\numberline {32.10.1}Arguments}{203}{subsection.32.10.1}%
-\contentsline {subsection}{\numberline {32.10.2}Updates}{203}{subsection.32.10.2}%
-\contentsline {section}{\numberline {32.11}Future Ideas}{203}{section.32.11}%
-\contentsline {subsection}{\numberline {32.11.1}Categorical Metriplectic}{204}{subsection.32.11.1}%
-\contentsline {subsection}{\numberline {32.11.2}Cason Brackets Dynamics(name pending)}{204}{subsection.32.11.2}%
-\contentsline {subsection}{\numberline {32.11.3}Metriplectic PINN}{204}{subsection.32.11.3}%
-\contentsline {section}{\numberline {32.12}Media}{204}{section.32.12}%
-\contentsline {subsection}{\numberline {32.12.1}Star Trek}{204}{subsection.32.12.1}%
-\contentsline {section}{\numberline {32.13}Self-analysis}{205}{section.32.13}%
-\contentsline {subsection}{\numberline {32.13.1}Stress $\backslash $& TV}{205}{subsection.32.13.1}%
-\contentsline {section}{\numberline {32.14}2025-12-04}{205}{section.32.14}%
-\contentsline {section}{\numberline {32.15}Links to books}{205}{section.32.15}%
-\contentsline {section}{\numberline {32.16}Projects}{205}{section.32.16}%
-\contentsline {subsection}{\numberline {32.16.1}Formal projects}{205}{subsection.32.16.1}%
-\contentsline {subsection}{\numberline {32.16.2}Skills}{206}{subsection.32.16.2}%
-\contentsline {subsection}{\numberline {32.16.3}Plan}{206}{subsection.32.16.3}%
-\contentsline {section}{\numberline {32.17}2025-12-05}{208}{section.32.17}%
-\contentsline {section}{\numberline {32.18}Links to Book Chapters}{208}{section.32.18}%
-\contentsline {section}{\numberline {32.19}Plans for Today:}{208}{section.32.19}%
-\contentsline {subsection}{\numberline {32.19.1}Omega-X Notes}{209}{subsection.32.19.1}%
-\contentsline {subsection}{\numberline {32.19.2}Emacs Build}{210}{subsection.32.19.2}%
-\contentsline {subsection}{\numberline {32.19.3}Categoric Metreplectic}{212}{subsection.32.19.3}%
-\contentsline {section}{\numberline {32.20}2026-01-03}{212}{section.32.20}%
-\contentsline {section}{\numberline {32.21}Links to Book Chapters}{212}{section.32.21}%
-\contentsline {section}{\numberline {32.22}Emacs}{212}{section.32.22}%
-\contentsline {subsection}{\numberline {32.22.1}TABS}{212}{subsection.32.22.1}%
-\contentsline {section}{\numberline {32.23}2026-02-05}{213}{section.32.23}%
-\contentsline {section}{\numberline {32.24}Links to Book Chapters}{213}{section.32.24}%
-\contentsline {section}{\numberline {32.25}Plans}{213}{section.32.25}%
-\contentsline {subsection}{\numberline {32.25.1}9:00 - 11:00}{213}{subsection.32.25.1}%
-\contentsline {subsection}{\numberline {32.25.2}11:00 - 1:00}{213}{subsection.32.25.2}%
-\contentsline {subsection}{\numberline {32.25.3}1:00 - 4:00}{214}{subsection.32.25.3}%
-\contentsline {subsection}{\numberline {32.25.4}4:00 - 5:00}{214}{subsection.32.25.4}%
-\contentsline {subsection}{\numberline {32.25.5}5:00 - 5:45}{214}{subsection.32.25.5}%
-\contentsline {subsection}{\numberline {32.25.6}5:45 - 6:00}{214}{subsection.32.25.6}%
-\contentsline {subsection}{\numberline {32.25.7}6:00 - 7:00}{214}{subsection.32.25.7}%
-\contentsline {subsection}{\numberline {32.25.8}7:30 - 8:30}{214}{subsection.32.25.8}%
-\contentsline {subsection}{\numberline {32.25.9}8:30 - 10:00}{215}{subsection.32.25.9}%
+\contentsline {chapter}{\numberline {5}Fundamental Metaphysics}{15}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Scope}{15}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Reality}{15}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Existence Exists}{15}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}The Entity and Observable reality}{16}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Beyond Observable}{17}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Independence of Reality}{18}{subsection.5.2.4}%
+\contentsline {section}{\numberline {5.3}The Entity and Observations}{18}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Introduction}{18}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Properties}{18}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Abstraction: Math, sets, and Relations}{18}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Matter}{19}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}SpaceTime}{19}{subsection.5.3.5}%
+\contentsline {subsection}{\numberline {5.3.6}Nous}{19}{subsection.5.3.6}%
+\contentsline {subsection}{\numberline {5.3.7}Non-material}{20}{subsection.5.3.7}%
+\contentsline {section}{\numberline {5.4}Assumptions(Axioms)}{20}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Platoism and Realism}{20}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Epistemology}{23}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{23}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Ontology}{23}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Statements}{23}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Events}{24}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Relations}{25}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Verifying Statements}{25}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Deduction}{25}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Induction}{26}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Abduction}{26}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Statement Functions}{26}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Probability Space}{27}{subsection.6.3.5}%
+\contentsline {subsection}{\numberline {6.3.6}Probability Rules}{27}{subsection.6.3.6}%
+\contentsline {subsection}{\numberline {6.3.7}Bayes}{28}{subsection.6.3.7}%
+\contentsline {section}{\numberline {6.4}Information}{28}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Information of Distinction}{29}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Formulisms of Information}{30}{subsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.2.1}Shannon Information}{30}{subsubsection.6.4.2.1}%
+\contentsline {subsubsection}{\numberline {6.4.2.2}Algorithmic Information}{30}{subsubsection.6.4.2.2}%
+\contentsline {subsubsection}{\numberline {6.4.2.3}Semantic Information}{31}{subsubsection.6.4.2.3}%
+\contentsline {subsubsection}{\numberline {6.4.2.4}Programme}{31}{subsubsection.6.4.2.4}%
+\contentsline {section}{\numberline {6.5}Justification}{31}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Belief}{31}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Philosophy of Science}{33}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Philosophy of Physics}{35}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Foundations of Physics}{37}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Foundations of Mathematics}{39}{chapter.10}%
+\contentsline {chapter}{\numberline {11}Foundation of Computations}{41}{chapter.11}%
+\contentsline {chapter}{\numberline {12}Foundations of Mathematics}{43}{chapter.12}%
+\contentsline {chapter}{\numberline {13}Theology}{45}{chapter.13}%
+\contentsline {chapter}{\numberline {14}Ethics}{47}{chapter.14}%
+\contentsline {section}{\numberline {14.1}The Primacy of God}{47}{section.14.1}%
+\contentsline {chapter}{\numberline {15}Social Philosophy}{49}{chapter.15}%
+\contentsline {chapter}{\numberline {16}Personal Philosophy}{51}{chapter.16}%
+\contentsline {part}{II\hspace {1em}Notes}{53}{part.2}%
+\contentsline {chapter}{\numberline {17}Introduction}{55}{chapter.17}%
+\contentsline {chapter}{\numberline {18}Physics}{57}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Introduction}{57}{section.18.1}%
+\contentsline {section}{\numberline {18.2}Theoretical Physics by Georg Joos}{57}{section.18.2}%
+\contentsline {section}{\numberline {18.3}On Sympathetic Reduction in Classical Mechanics}{60}{section.18.3}%
+\contentsline {section}{\numberline {18.4}Magnetic Fields and Magnetic Diagnostics for Tokamak Plasmas by Alan Wooton}{60}{section.18.4}%
+\contentsline {section}{\numberline {18.5}Advanced MHD with Applications to Laboratory and Astrophysical Plasmas by Cambridge }{60}{section.18.5}%
+\contentsline {section}{\numberline {18.6}Hamiltonian description of the ideal Fuid by P.J.Morrison}{61}{section.18.6}%
+\contentsline {section}{\numberline {18.7}Classical Dynamics a Modern Perspective}{61}{section.18.7}%
+\contentsline {subsection}{\numberline {18.7.1}Chapter 6}{61}{subsection.18.7.1}%
+\contentsline {subsection}{\numberline {18.7.2}Chapter 7}{62}{subsection.18.7.2}%
+\contentsline {section}{\numberline {18.8}Differential Geometry - Robert Davie}{62}{section.18.8}%
+\contentsline {subsection}{\numberline {18.8.1}1-forms}{62}{subsection.18.8.1}%
+\contentsline {subsection}{\numberline {18.8.2}2-forms}{63}{subsection.18.8.2}%
+\contentsline {subsection}{\numberline {18.8.3}3-forms}{63}{subsection.18.8.3}%
+\contentsline {subsection}{\numberline {18.8.4}k-form}{63}{subsection.18.8.4}%
+\contentsline {subsection}{\numberline {18.8.5}Introduction to Exterior calculus}{63}{subsection.18.8.5}%
+\contentsline {subsection}{\numberline {18.8.6}Exterior calculus-2}{64}{subsection.18.8.6}%
+\contentsline {subsection}{\numberline {18.8.7}Wedge Product-2}{65}{subsection.18.8.7}%
+\contentsline {subsection}{\numberline {18.8.8}Introduction to the Hodge Star Operation}{65}{subsection.18.8.8}%
+\contentsline {subsection}{\numberline {18.8.9}Hodge star 2}{66}{subsection.18.8.9}%
+\contentsline {subsection}{\numberline {18.8.10}The push forward of vectors on manifolds}{66}{subsection.18.8.10}%
+\contentsline {subsection}{\numberline {18.8.11}Pull-Back in k-forms}{67}{subsection.18.8.11}%
+\contentsline {subsection}{\numberline {18.8.12}Pull-Back of volume forms}{69}{subsection.18.8.12}%
+\contentsline {subsection}{\numberline {18.8.13}Integration on Manifolds Using the Pullback of Volume Forms}{70}{subsection.18.8.13}%
+\contentsline {subsection}{\numberline {18.8.14}Line Integrals on Manifolds}{71}{subsection.18.8.14}%
+\contentsline {subsection}{\numberline {18.8.15}Classical Stokes Thereom in Manifolds}{72}{subsection.18.8.15}%
+\contentsline {section}{\numberline {18.9}Symplectic geometry \& classical mechanics}{72}{section.18.9}%
+\contentsline {subsection}{\numberline {18.9.1}Lecture 1}{72}{subsection.18.9.1}%
+\contentsline {subsection}{\numberline {18.9.2}Lecture 2}{72}{subsection.18.9.2}%
+\contentsline {chapter}{\numberline {19}Calculus of Variations by Gelfand \& Fomin}{73}{chapter.19}%
+\contentsline {subsection}{\numberline {19.0.1}Elements of the Theory}{73}{subsection.19.0.1}%
+\contentsline {section}{\numberline {19.1}MIT 8.323 Relativistic Quantum Field Theory 1}{74}{section.19.1}%
+\contentsline {subsection}{\numberline {19.1.1}Lecture 1: Classical Field Theories and Principle of Locality}{74}{subsection.19.1.1}%
+\contentsline {subsubsection}{\numberline {19.1.1.1}Equations of motion}{75}{subsubsection.19.1.1.1}%
+\contentsline {subsection}{\numberline {19.1.2}Lecture 2: Symmetries and Conservation Laws}{76}{subsection.19.1.2}%
+\contentsline {subsection}{\numberline {19.1.3}Lecture 3: Why Quantum Field Theory}{77}{subsection.19.1.3}%
+\contentsline {subsection}{\numberline {19.1.4}Lecture 4: Canonical Quantization of a Free Scalar Field Theory}{78}{subsection.19.1.4}%
+\contentsline {chapter}{\numberline {20}Numerical Hamiltonian Problems}{79}{chapter.20}%
+\contentsline {subsection}{\numberline {20.0.1}Chapter 1: Hamiltonian Systems}{79}{subsection.20.0.1}%
+\contentsline {subsection}{\numberline {20.0.2}Chapter 2: Symplecticness}{80}{subsection.20.0.2}%
+\contentsline {section}{\numberline {20.1}Chapter 2: Numerical Methods}{80}{section.20.1}%
+\contentsline {subsection}{\numberline {20.1.1}Chapter 4: Order Condition}{80}{subsection.20.1.1}%
+\contentsline {subsection}{\numberline {20.1.2}Chapter 5: Implementation}{81}{subsection.20.1.2}%
+\contentsline {subsection}{\numberline {20.1.3}Chapter 6: Symplectic Integration}{81}{subsection.20.1.3}%
+\contentsline {subsection}{\numberline {20.1.4}Chapter 7: Symplectic Order Conditions}{81}{subsection.20.1.4}%
+\contentsline {subsection}{\numberline {20.1.5}Chapter 8: Numerical Experimentations}{81}{subsection.20.1.5}%
+\contentsline {subsection}{\numberline {20.1.6}Chapter 10: Properties of Symplectic Integrators}{81}{subsection.20.1.6}%
+\contentsline {subsubsection}{\numberline {20.1.6.1}Backward error analysis}{81}{subsubsection.20.1.6.1}%
+\contentsline {subsubsection}{\numberline {20.1.6.2}Alternative Approach}{82}{subsubsection.20.1.6.2}%
+\contentsline {subsubsection}{\numberline {20.1.6.3}Conserved Energy and Quantities}{82}{subsubsection.20.1.6.3}%
+\contentsline {subsubsection}{\numberline {20.1.6.4}KAM}{82}{subsubsection.20.1.6.4}%
+\contentsline {subsection}{\numberline {20.1.7}Chapter 11: Generating Functions}{82}{subsection.20.1.7}%
+\contentsline {subsubsection}{\numberline {20.1.7.1}First kind}{83}{subsubsection.20.1.7.1}%
+\contentsline {subsubsection}{\numberline {20.1.7.2}Third kind}{83}{subsubsection.20.1.7.2}%
+\contentsline {subsubsection}{\numberline {20.1.7.3}All kinds}{83}{subsubsection.20.1.7.3}%
+\contentsline {subsubsection}{\numberline {20.1.7.4}Hamiltonian-Jacobi}{84}{subsubsection.20.1.7.4}%
+\contentsline {subsubsection}{\numberline {20.1.7.5}Symplectic Integrators on Generating Functions}{84}{subsubsection.20.1.7.5}%
+\contentsline {subsection}{\numberline {20.1.8}Chapter 12: Lie Formulism}{84}{subsection.20.1.8}%
+\contentsline {subsubsection}{\numberline {20.1.8.1}Lie Operators \& series}{85}{subsubsection.20.1.8.1}%
+\contentsline {subsubsection}{\numberline {20.1.8.2}Multiplication of exponentials}{85}{subsubsection.20.1.8.2}%
+\contentsline {subsubsection}{\numberline {20.1.8.3}Baker-Campbell-Hausdorff formula}{85}{subsubsection.20.1.8.3}%
+\contentsline {subsubsection}{\numberline {20.1.8.4}Fractional-Step Method}{86}{subsubsection.20.1.8.4}%
+\contentsline {subsection}{\numberline {20.1.9}Chapter 13: Higher Order Methods}{86}{subsection.20.1.9}%
+\contentsline {chapter}{\numberline {21}General Relativity by Robert M. Wald}{87}{chapter.21}%
+\contentsline {subsection}{\numberline {21.0.1}Manifolds and Tensor Fields}{87}{subsection.21.0.1}%
+\contentsline {subsubsection}{\numberline {21.0.1.1}Manifolds}{87}{subsubsection.21.0.1.1}%
+\contentsline {subsubsection}{\numberline {21.0.1.2}Vectors}{88}{subsubsection.21.0.1.2}%
+\contentsline {subsection}{\numberline {21.0.2}Tensors; the Metric Tensor}{88}{subsection.21.0.2}%
+\contentsline {subsubsection}{\numberline {21.0.2.1}Abstract Index Notation}{91}{subsubsection.21.0.2.1}%
+\contentsline {subsection}{\numberline {21.0.3}Curvature}{91}{subsection.21.0.3}%
+\contentsline {subsubsection}{\numberline {21.0.3.1}Derivative Operators and Parallel Transport}{91}{subsubsection.21.0.3.1}%
+\contentsline {subsubsection}{\numberline {21.0.3.2}Curvature}{93}{subsubsection.21.0.3.2}%
+\contentsline {subsubsection}{\numberline {21.0.3.3}Geodesics}{95}{subsubsection.21.0.3.3}%
+\contentsline {subsubsection}{\numberline {21.0.3.4}Methods of Computing Curvature}{98}{subsubsection.21.0.3.4}%
+\contentsline {subsubsection}{\numberline {21.0.3.5}Orthonormal Basis (Tetrad) Methods}{99}{subsubsection.21.0.3.5}%
+\contentsline {subsubsection}{\numberline {21.0.3.6}Einstein's Equations}{100}{subsubsection.21.0.3.6}%
+\contentsline {subsubsubsection}{\numberline {21.0.3.6.1}Special}{100}{subsubsubsection.21.0.3.6.1}%
+\contentsline {subsubsection}{\numberline {21.0.3.7}General}{101}{subsubsection.21.0.3.7}%
+\contentsline {subsubsection}{\numberline {21.0.3.8}Linearized Gravity}{101}{subsubsection.21.0.3.8}%
+\contentsline {section}{\numberline {21.1}Homogeneous, Isotropic Cosmology}{102}{section.21.1}%
+\contentsline {section}{\numberline {21.2}The Schwarzschild Solution}{102}{section.21.2}%
+\contentsline {subsection}{\numberline {21.2.1}Derivation}{102}{subsection.21.2.1}%
+\contentsline {subsection}{\numberline {21.2.2}Interior Solutions}{103}{subsection.21.2.2}%
+\contentsline {subsection}{\numberline {21.2.3}Geodesics}{104}{subsection.21.2.3}%
+\contentsline {subsection}{\numberline {21.2.4}Kruskal Extention}{104}{subsection.21.2.4}%
+\contentsline {section}{\numberline {21.3}Methods for Solving Einstein's Equation}{104}{section.21.3}%
+\contentsline {subsection}{\numberline {21.3.1}Stationary, Axisymmetric Solutions}{104}{subsection.21.3.1}%
+\contentsline {chapter}{\numberline {22}The Geometry of Kerr Black Holes by Barrett O'Neil}{105}{chapter.22}%
+\contentsline {section}{\numberline {22.1}Beginning Kerr Spacetime*}{105}{section.22.1}%
+\contentsline {section}{\numberline {22.2}Maximal Extention}{105}{section.22.2}%
+\contentsline {chapter}{\numberline {23}Assumptions of Physics}{107}{chapter.23}%
+\contentsline {subsection}{\numberline {23.0.1}Overview}{107}{subsection.23.0.1}%
+\contentsline {subsection}{\numberline {23.0.2}Reverse Physics}{107}{subsection.23.0.2}%
+\contentsline {subsection}{\numberline {23.0.3}Physical Mathematics}{108}{subsection.23.0.3}%
+\contentsline {chapter}{\numberline {24}A Concise Introduction to Geometric Numerical Integration}{109}{chapter.24}%
+\contentsline {section}{\numberline {24.1}Variational Integrator}{109}{section.24.1}%
+\contentsline {section}{\numberline {24.2}Volume-Preserving Methods}{110}{section.24.2}%
+\contentsline {section}{\numberline {24.3}Lie Group Method}{110}{section.24.3}%
+\contentsline {section}{\numberline {24.4}Time-Splitting PDE}{111}{section.24.4}%
+\contentsline {chapter}{\numberline {25}Geometric Numerical Integration}{113}{chapter.25}%
+\contentsline {section}{\numberline {25.1}Symplectic Integrators of Hamiltonian systems}{113}{section.25.1}%
+\contentsline {subsection}{\numberline {25.1.1}Variational Integrators}{113}{subsection.25.1.1}%
+\contentsline {subsubsection}{\numberline {25.1.1.1}Hamilton's Principle}{113}{subsubsection.25.1.1.1}%
+\contentsline {subsubsection}{\numberline {25.1.1.2}Discretization of Hamilton's principle}{114}{subsubsection.25.1.1.2}%
+\contentsline {subsubsection}{\numberline {25.1.1.3}Noether's theorem}{114}{subsubsection.25.1.1.3}%
+\contentsline {subsection}{\numberline {25.1.2}Characterization of Symplectic Methods}{114}{subsection.25.1.2}%
+\contentsline {section}{\numberline {25.2}Non-Canonical Hamiltonian}{114}{section.25.2}%
+\contentsline {subsection}{\numberline {25.2.1}Constrained Mechanical Systems}{114}{subsection.25.2.1}%
+\contentsline {subsection}{\numberline {25.2.2}Poisson System}{114}{subsection.25.2.2}%
+\contentsline {subsubsection}{\numberline {25.2.2.1}Poisson Integrators}{114}{subsubsection.25.2.2.1}%
+\contentsline {chapter}{\numberline {26}Introduction to Mechanics and Symmetry}{115}{chapter.26}%
+\contentsline {section}{\numberline {26.1}Hamiltonian Systems on Linear Symplectic Spaces}{115}{section.26.1}%
+\contentsline {subsection}{\numberline {26.1.1}Introduction}{115}{subsection.26.1.1}%
+\contentsline {chapter}{\numberline {27}The Relativistic Boltzmann Equation}{117}{chapter.27}%
+\contentsline {section}{\numberline {27.1}Special Relativity}{117}{section.27.1}%
+\contentsline {subsection}{\numberline {27.1.1}Minkowski Force}{118}{subsection.27.1.1}%
+\contentsline {subsection}{\numberline {27.1.2}Electrodynamics in free space}{118}{subsection.27.1.2}%
+\contentsline {subsubsection}{\numberline {27.1.2.1}Maxwell Equations}{118}{subsubsection.27.1.2.1}%
+\contentsline {section}{\numberline {27.2}Relativistic Boltzmann Equation}{119}{section.27.2}%
+\contentsline {subsection}{\numberline {27.2.1}Single Non-degenerate Gas}{119}{subsection.27.2.1}%
+\contentsline {section}{\numberline {27.3}Vlasov}{120}{section.27.3}%
+\contentsline {subsection}{\numberline {27.3.1}The Vlasov-Maxwell system}{120}{subsection.27.3.1}%
+\contentsline {subsection}{\numberline {27.3.2}The Threshold of Black hole formation}{121}{subsection.27.3.2}%
+\contentsline {chapter}{\numberline {28}Kinetic Theory: Classical, Relativistic, and Quantum}{123}{chapter.28}%
+\contentsline {section}{\numberline {28.1}Math}{123}{section.28.1}%
+\contentsline {subsection}{\numberline {28.1.1}Eigenfunction expansion and resolvent}{123}{subsection.28.1.1}%
+\contentsline {subsection}{\numberline {28.1.2}Distribution Functions}{124}{subsection.28.1.2}%
+\contentsline {subsection}{\numberline {28.1.3}Markov Process}{124}{subsection.28.1.3}%
+\contentsline {subsection}{\numberline {28.1.4}Central Limit Theorem}{126}{subsection.28.1.4}%
+\contentsline {section}{\numberline {28.2}Analyses of the Liouville Equation}{127}{section.28.2}%
+\contentsline {subsection}{\numberline {28.2.1}BBKGY Hierarchy}{127}{subsection.28.2.1}%
+\contentsline {subsection}{\numberline {28.2.2}Correlation Extrapolation: Vlasov limit}{127}{subsection.28.2.2}%
+\contentsline {subsection}{\numberline {28.2.3}Diagrams: Prigogine Analysis}{127}{subsection.28.2.3}%
+\contentsline {subsection}{\numberline {28.2.4}Bogoliubov Hypothesis}{129}{subsection.28.2.4}%
+\contentsline {subsection}{\numberline {28.2.5}Klimontovich Picture}{129}{subsection.28.2.5}%
+\contentsline {subsection}{\numberline {28.2.6}Grad's Analysis}{130}{subsection.28.2.6}%
+\contentsline {section}{\numberline {28.3}The Boltzmann Equation, Fluid Dynamics, and Irreversibility}{130}{section.28.3}%
+\contentsline {subsection}{\numberline {28.3.1}Fluid Dynamic Equations and the Boltzmann H Theorem}{130}{subsection.28.3.1}%
+\contentsline {subsection}{\numberline {28.3.2}Transport Coefficients}{130}{subsection.28.3.2}%
+\contentsline {subsection}{\numberline {28.3.3}The Chapman–Enskog Expansion}{131}{subsection.28.3.3}%
+\contentsline {subsection}{\numberline {28.3.4}The Druyvesteyn Distribution}{132}{subsection.28.3.4}%
+\contentsline {section}{\numberline {28.4}Plasma}{133}{section.28.4}%
+\contentsline {section}{\numberline {28.5}Quantum}{133}{section.28.5}%
+\contentsline {chapter}{\numberline {29}Introduction to 3+1 Numerical Relativity}{135}{chapter.29}%
+\contentsline {section}{\numberline {29.1}3+1 formulism}{135}{section.29.1}%
+\contentsline {subsection}{\numberline {29.1.1}3+1 split}{135}{subsection.29.1.1}%
+\contentsline {subsection}{\numberline {29.1.2}Extrinsic Curvature}{136}{subsection.29.1.2}%
+\contentsline {subsection}{\numberline {29.1.3}The ADM evolution Equation}{137}{subsection.29.1.3}%
+\contentsline {subsection}{\numberline {29.1.4}BSSNOK formulation}{137}{subsection.29.1.4}%
+\contentsline {section}{\numberline {29.2}Gravitational Waves}{139}{section.29.2}%
+\contentsline {subsection}{\numberline {29.2.1}Gauge invariant Perturbations of Schwarzchild}{139}{subsection.29.2.1}%
+\contentsline {subsection}{\numberline {29.2.2}Gravitational Radiation in the TT Gauge}{140}{subsection.29.2.2}%
+\contentsline {subsection}{\numberline {29.2.3}Energy and Momentum of GRW}{140}{subsection.29.2.3}%
+\contentsline {chapter}{\numberline {30}Applications of Lie Groups to Difference Equations}{141}{chapter.30}%
+\contentsline {section}{\numberline {30.1}Finite Differences and Transformation Groups in Space of Discrete Variables}{141}{section.30.1}%
+\contentsline {chapter}{\numberline {31}Topological Methods in Hydrodynamics}{143}{chapter.31}%
+\contentsline {section}{\numberline {31.1}Group and Hamiltonian Structures}{143}{section.31.1}%
+\contentsline {chapter}{\numberline {32}Chaos and Structure in Nonlinear Plasma}{145}{chapter.32}%
+\contentsline {section}{\numberline {32.1}Nonlinear Oscillations}{145}{section.32.1}%
+\contentsline {subsection}{\numberline {32.1.1}Harmonic Generations in Small Amplitude Oscillations}{145}{subsection.32.1.1}%
+\contentsline {section}{\numberline {32.2}Hamiltonian Dynamics}{145}{section.32.2}%
+\contentsline {subsection}{\numberline {32.2.1}Poincare Surface of Section}{146}{subsection.32.2.1}%
+\contentsline {subsection}{\numberline {32.2.2}Fixed Points and Invariant Curves}{146}{subsection.32.2.2}%
+\contentsline {subsection}{\numberline {32.2.3}KAM Theory}{146}{subsection.32.2.3}%
+\contentsline {subsection}{\numberline {32.2.4}KAM Torii}{146}{subsection.32.2.4}%
+\contentsline {subsubsection}{\numberline {32.2.4.1}Ergodic Theorem}{146}{subsubsection.32.2.4.1}%
+\contentsline {subsection}{\numberline {32.2.5}KAM theory in Labrotory Plasmas}{147}{subsection.32.2.5}%
+\contentsline {subsection}{\numberline {32.2.6}Visualization of the Magnetic Flux surfaces by Electron beam mapping}{147}{subsection.32.2.6}%
+\contentsline {subsection}{\numberline {32.2.7}Magnetic Islands and the Unstable-Chaotic Trajectories of Field Lines in Tokamaks}{148}{subsection.32.2.7}%
+\contentsline {chapter}{\numberline {33}Papers}{149}{chapter.33}%
+\contentsline {section}{\numberline {33.1}Operator Splitting Methods: Numerical Solutions of Ordinary Differential Equations via Separation of Variables}{149}{section.33.1}%
+\contentsline {subsection}{\numberline {33.1.1}General Idea}{149}{subsection.33.1.1}%
+\contentsline {subsection}{\numberline {33.1.2}Notes On Introduction}{149}{subsection.33.1.2}%
+\contentsline {subsection}{\numberline {33.1.3}Strongly Continuous and bi-continuous semigroups}{150}{subsection.33.1.3}%
+\contentsline {section}{\numberline {33.2}Splitting methods for differential equations}{150}{section.33.2}%
+\contentsline {subsection}{\numberline {33.2.1}Notes on introduction and Abstract}{150}{subsection.33.2.1}%
+\contentsline {subsection}{\numberline {33.2.2}Higher Order Splitting and Composition}{151}{subsection.33.2.2}%
+\contentsline {section}{\numberline {33.3}Core Collapse Supernova Modeling: The Next Ten Years}{151}{section.33.3}%
+\contentsline {section}{\numberline {33.4}Physical, numerical, and computational challenges of modeling neutrino transport in core-collapse supernovae}{151}{section.33.4}%
+\contentsline {subsection}{\numberline {33.4.1}Structure Preserving}{151}{subsection.33.4.1}%
+\contentsline {section}{\numberline {33.5}Discontinuous Galerkin Methods}{151}{section.33.5}%
+\contentsline {section}{\numberline {33.6}Energy conserving and well-balanced discontinuous Galerkin methods for the Euler–Poisson equations in spherical symmetry}{151}{section.33.6}%
+\contentsline {subsection}{\numberline {33.6.1}Numerical Methods}{151}{subsection.33.6.1}%
+\contentsline {chapter}{\numberline {34}Colloquia: UTK}{153}{chapter.34}%
+\contentsline {section}{\numberline {34.1}August 24: Controlling Topological Quantum Phases through Epitaxy}{153}{section.34.1}%
+\contentsline {subsection}{\numberline {34.1.1}Main notes}{153}{subsection.34.1.1}%
+\contentsline {subsubsection}{\numberline {34.1.1.1}Phase and strain control}{153}{subsubsection.34.1.1.1}%
+\contentsline {subsubsection}{\numberline {34.1.1.2}Strain-controlled phase stabilization}{154}{subsubsection.34.1.1.2}%
+\contentsline {subsubsection}{\numberline {34.1.1.3}Quantum Oscillation in strained a-Sn}{154}{subsubsection.34.1.1.3}%
+\contentsline {subsubsection}{\numberline {34.1.1.4}Dimensioality Control}{154}{subsubsection.34.1.1.4}%
+\contentsline {subsubsection}{\numberline {34.1.1.5}Geometry and Interfaces}{154}{subsubsection.34.1.1.5}%
+\contentsline {subsubsection}{\numberline {34.1.1.6}Emerging}{154}{subsubsection.34.1.1.6}%
+\contentsline {subsection}{\numberline {34.1.2}Connections}{155}{subsection.34.1.2}%
+\contentsline {subsection}{\numberline {34.1.3}Summary}{155}{subsection.34.1.3}%
+\contentsline {subsection}{\numberline {34.1.4}Questions}{155}{subsection.34.1.4}%
+\contentsline {section}{\numberline {34.2}August 31 - Electron Pairing and Fractionalization in age of AI and Quantum Computing}{155}{section.34.2}%
+\contentsline {subsection}{\numberline {34.2.1}Main notes}{155}{subsection.34.2.1}%
+\contentsline {subsubsection}{\numberline {34.2.1.1}Introduction}{155}{subsubsection.34.2.1.1}%
+\contentsline {subsection}{\numberline {34.2.2}Concepts}{156}{subsection.34.2.2}%
+\contentsline {subsection}{\numberline {34.2.3}Learning Hamiltonians}{156}{subsection.34.2.3}%
+\contentsline {subsection}{\numberline {34.2.4}Kinetic Magnetism}{157}{subsection.34.2.4}%
+\contentsline {subsection}{\numberline {34.2.5}Quantum Computing}{157}{subsection.34.2.5}%
+\contentsline {subsection}{\numberline {34.2.6}Connections}{157}{subsection.34.2.6}%
+\contentsline {subsection}{\numberline {34.2.7}Summary}{157}{subsection.34.2.7}%
+\contentsline {subsection}{\numberline {34.2.8}Questions}{158}{subsection.34.2.8}%
+\contentsline {section}{\numberline {34.3}Curiosity and Perseverance: Martian Surface}{158}{section.34.3}%
+\contentsline {subsection}{\numberline {34.3.1}Main notes}{158}{subsection.34.3.1}%
+\contentsline {subsection}{\numberline {34.3.2}Connections}{159}{subsection.34.3.2}%
+\contentsline {subsection}{\numberline {34.3.3}Summary}{159}{subsection.34.3.3}%
+\contentsline {subsection}{\numberline {34.3.4}Questions}{159}{subsection.34.3.4}%
+\contentsline {section}{\numberline {34.4}Weighing the Earth: The Quest to Measure the Gravitational Constant}{159}{section.34.4}%
+\contentsline {subsection}{\numberline {34.4.1}Main notes}{159}{subsection.34.4.1}%
+\contentsline {subsection}{\numberline {34.4.2}Connections}{159}{subsection.34.4.2}%
+\contentsline {subsection}{\numberline {34.4.3}Summary}{160}{subsection.34.4.3}%
+\contentsline {subsection}{\numberline {34.4.4}Questions}{160}{subsection.34.4.4}%
+\contentsline {section}{\numberline {34.5}Direct Observation of the Superallowed $\alpha $-Decay of 104 Te}{160}{section.34.5}%
+\contentsline {subsection}{\numberline {34.5.1}Main notes}{160}{subsection.34.5.1}%
+\contentsline {subsection}{\numberline {34.5.2}Connections}{161}{subsection.34.5.2}%
+\contentsline {subsection}{\numberline {34.5.3}Summary}{161}{subsection.34.5.3}%
+\contentsline {subsection}{\numberline {34.5.4}Questions}{161}{subsection.34.5.4}%
+\contentsline {section}{\numberline {34.6}Photonics quantum Computing}{161}{section.34.6}%
+\contentsline {subsection}{\numberline {34.6.1}Main notes}{161}{subsection.34.6.1}%
+\contentsline {subsection}{\numberline {34.6.2}Connections}{162}{subsection.34.6.2}%
+\contentsline {subsection}{\numberline {34.6.3}Summary}{162}{subsection.34.6.3}%
+\contentsline {subsection}{\numberline {34.6.4}Questions}{162}{subsection.34.6.4}%
+\contentsline {section}{\numberline {34.7}Inferometry Imaging}{162}{section.34.7}%
+\contentsline {subsection}{\numberline {34.7.1}Main notes}{162}{subsection.34.7.1}%
+\contentsline {subsection}{\numberline {34.7.2}Connections}{163}{subsection.34.7.2}%
+\contentsline {subsection}{\numberline {34.7.3}Summary}{163}{subsection.34.7.3}%
+\contentsline {subsection}{\numberline {34.7.4}Questions}{163}{subsection.34.7.4}%
+\contentsline {section}{\numberline {34.8}Neutrinoless Double Decay and the Nature of Massive Neutrinos}{163}{section.34.8}%
+\contentsline {subsection}{\numberline {34.8.1}Main notes}{163}{subsection.34.8.1}%
+\contentsline {subsection}{\numberline {34.8.2}Connections}{164}{subsection.34.8.2}%
+\contentsline {subsection}{\numberline {34.8.3}Summary}{164}{subsection.34.8.3}%
+\contentsline {subsection}{\numberline {34.8.4}Questions}{164}{subsection.34.8.4}%
+\contentsline {chapter}{\numberline {35}Coding}{165}{chapter.35}%
+\contentsline {section}{\numberline {35.1}*Linux Terminal}{165}{section.35.1}%
+\contentsline {section}{\numberline {35.2}*Github}{165}{section.35.2}%
+\contentsline {section}{\numberline {35.3}*FORTRAN}{165}{section.35.3}%
+\contentsline {section}{\numberline {35.4}*Python}{165}{section.35.4}%
+\contentsline {section}{\numberline {35.5}*Emacs}{165}{section.35.5}%
+\contentsline {section}{\numberline {35.6}*LaTeX}{165}{section.35.6}%
+\contentsline {chapter}{\numberline {36}Bible Reading}{167}{chapter.36}%
+\contentsline {section}{\numberline {36.1}2026-16-02}{167}{section.36.1}%
+\contentsline {subsection}{\numberline {36.1.1}Genesis 41:17-42:17}{167}{subsection.36.1.1}%
+\contentsline {subsection}{\numberline {36.1.2}Matthew 13:24-46}{167}{subsection.36.1.2}%
+\contentsline {subsection}{\numberline {36.1.3}Psalm 18:1-15}{168}{subsection.36.1.3}%
+\contentsline {subsection}{\numberline {36.1.4}Proverbs 4:1-6}{168}{subsection.36.1.4}%
+\contentsline {section}{\numberline {36.2}2026-17-02}{168}{section.36.2}%
+\contentsline {subsection}{\numberline {36.2.1}Old testament}{168}{subsection.36.2.1}%
+\contentsline {subsection}{\numberline {36.2.2}New Testament}{168}{subsection.36.2.2}%
+\contentsline {subsection}{\numberline {36.2.3}Psalm}{168}{subsection.36.2.3}%
+\contentsline {subsection}{\numberline {36.2.4}Proverbs}{168}{subsection.36.2.4}%
+\contentsline {section}{\numberline {36.3}2026-24-03}{169}{section.36.3}%
+\contentsline {subsection}{\numberline {36.3.1}Genesis 46:1-47:31}{169}{subsection.36.3.1}%
+\contentsline {subsection}{\numberline {36.3.2}Matthew 15:1-28}{169}{subsection.36.3.2}%
+\contentsline {subsection}{\numberline {36.3.3}Psalm 19:1-14}{169}{subsection.36.3.3}%
+\contentsline {subsection}{\numberline {36.3.4}Proverbs 4:14-19}{169}{subsection.36.3.4}%
+\contentsline {section}{\numberline {36.4}03/25/26}{170}{section.36.4}%
+\contentsline {subsection}{\numberline {36.4.1}Genesis 48:1-49:33}{170}{subsection.36.4.1}%
+\contentsline {subsection}{\numberline {36.4.2}Matthew 15:29-16:12}{170}{subsection.36.4.2}%
+\contentsline {subsection}{\numberline {36.4.3}Psalm 20:1-9}{171}{subsection.36.4.3}%
+\contentsline {subsection}{\numberline {36.4.4}Proverbs 4:20-22}{171}{subsection.36.4.4}%
+\contentsline {subsection}{\numberline {36.4.5}Take-away}{171}{subsection.36.4.5}%
+\contentsline {section}{\numberline {36.5}4/24/26}{172}{section.36.5}%
+\contentsline {subsection}{\numberline {36.5.1}Exodus}{172}{subsection.36.5.1}%
+\contentsline {subsection}{\numberline {36.5.2}Matthew}{172}{subsection.36.5.2}%
+\contentsline {subsection}{\numberline {36.5.3}Psalm}{172}{subsection.36.5.3}%
+\contentsline {subsection}{\numberline {36.5.4}Proverbs}{173}{subsection.36.5.4}%
+\contentsline {section}{\numberline {36.6}4/25/26}{173}{section.36.6}%
+\contentsline {subsection}{\numberline {36.6.1}Exodus}{173}{subsection.36.6.1}%
+\contentsline {subsection}{\numberline {36.6.2}Matthew}{174}{subsection.36.6.2}%
+\contentsline {subsection}{\numberline {36.6.3}Psalm}{174}{subsection.36.6.3}%
+\contentsline {subsection}{\numberline {36.6.4}Proverbs}{174}{subsection.36.6.4}%
+\contentsline {section}{\numberline {36.7}4/29/26}{174}{section.36.7}%
+\contentsline {subsection}{\numberline {36.7.1}Exodus}{174}{subsection.36.7.1}%
+\contentsline {subsection}{\numberline {36.7.2}Matthew}{175}{subsection.36.7.2}%
+\contentsline {subsection}{\numberline {36.7.3}Psalms}{176}{subsection.36.7.3}%
+\contentsline {subsection}{\numberline {36.7.4}Proverbs}{176}{subsection.36.7.4}%
+\contentsline {section}{\numberline {36.8}5/24/26}{176}{section.36.8}%
+\contentsline {subsection}{\numberline {36.8.1}Exodus}{176}{subsection.36.8.1}%
+\contentsline {subsection}{\numberline {36.8.2}Matthew}{177}{subsection.36.8.2}%
+\contentsline {subsection}{\numberline {36.8.3}Psalm}{177}{subsection.36.8.3}%
+\contentsline {subsection}{\numberline {36.8.4}Proverbs}{177}{subsection.36.8.4}%
+\contentsline {section}{\numberline {36.9}5/26/26}{177}{section.36.9}%
+\contentsline {subsection}{\numberline {36.9.1}Matthew}{177}{subsection.36.9.1}%
+\contentsline {section}{\numberline {36.10}6/8/26}{178}{section.36.10}%
+\contentsline {subsection}{\numberline {36.10.1}Exodus}{178}{subsection.36.10.1}%
+\contentsline {subsection}{\numberline {36.10.2}Matthew}{178}{subsection.36.10.2}%
+\contentsline {subsection}{\numberline {36.10.3}Proverbs}{178}{subsection.36.10.3}%
+\contentsline {section}{\numberline {36.11}6/16/26}{178}{section.36.11}%
+\contentsline {subsection}{\numberline {36.11.1}Exodus}{178}{subsection.36.11.1}%
+\contentsline {subsection}{\numberline {36.11.2}Matthew}{179}{subsection.36.11.2}%
+\contentsline {subsection}{\numberline {36.11.3}Psalms}{179}{subsection.36.11.3}%
+\contentsline {subsection}{\numberline {36.11.4}Proverbs}{179}{subsection.36.11.4}%
+\contentsline {section}{\numberline {36.12}6/23/26}{179}{section.36.12}%
+\contentsline {subsection}{\numberline {36.12.1}Exodus}{179}{subsection.36.12.1}%
+\contentsline {subsection}{\numberline {36.12.2}Matthew}{180}{subsection.36.12.2}%
+\contentsline {subsection}{\numberline {36.12.3}Psalms}{180}{subsection.36.12.3}%
+\contentsline {subsection}{\numberline {36.12.4}Proverbs}{180}{subsection.36.12.4}%
+\contentsline {section}{\numberline {36.13}Meeting}{181}{section.36.13}%
+\contentsline {subsection}{\numberline {36.13.1}Order of events}{181}{subsection.36.13.1}%
+\contentsline {subsection}{\numberline {36.13.2}Things I have noticed}{181}{subsection.36.13.2}%
+\contentsline {subsection}{\numberline {36.13.3}Diccusion Questions}{182}{subsection.36.13.3}%
+\contentsline {section}{\numberline {36.14}6/24/26}{183}{section.36.14}%
+\contentsline {subsection}{\numberline {36.14.1}Exodus}{183}{subsection.36.14.1}%
+\contentsline {subsection}{\numberline {36.14.2}Matthew}{184}{subsection.36.14.2}%
+\contentsline {subsection}{\numberline {36.14.3}Psalms}{184}{subsection.36.14.3}%
+\contentsline {subsection}{\numberline {36.14.4}Proverbs}{184}{subsection.36.14.4}%
+\contentsline {section}{\numberline {36.15}7/27/26}{184}{section.36.15}%
+\contentsline {subsection}{\numberline {36.15.1}Exodus}{184}{subsection.36.15.1}%
+\contentsline {subsection}{\numberline {36.15.2}Matthew}{185}{subsection.36.15.2}%
+\contentsline {subsubsection}{\numberline {36.15.2.1}Psalm}{185}{subsubsection.36.15.2.1}%
+\contentsline {subsubsection}{\numberline {36.15.2.2}Proverbs}{185}{subsubsection.36.15.2.2}%
+\contentsline {section}{\numberline {36.16}8/12/26}{185}{section.36.16}%
+\contentsline {subsection}{\numberline {36.16.1}Exodus}{185}{subsection.36.16.1}%
+\contentsline {subsection}{\numberline {36.16.2}Matthew}{185}{subsection.36.16.2}%
+\contentsline {chapter}{\numberline {37}Philosophy}{187}{chapter.37}%
+\contentsline {section}{\numberline {37.1}Scope}{187}{section.37.1}%
+\contentsline {section}{\numberline {37.2}Nicomachean Ethics}{187}{section.37.2}%
+\contentsline {subsection}{\numberline {37.2.1}3/26/26}{187}{subsection.37.2.1}%
+\contentsline {chapter}{\numberline {38}Random readings}{189}{chapter.38}%
+\contentsline {section}{\numberline {38.1}Plan}{189}{section.38.1}%
+\contentsline {section}{\numberline {38.2}Doing it}{190}{section.38.2}%
+\contentsline {subsection}{\numberline {38.2.1}Sept 23, 2026}{190}{subsection.38.2.1}%
+\contentsline {part}{III\hspace {1em}Projects}{191}{part.3}%
+\contentsline {chapter}{\numberline {39}Introduction}{193}{chapter.39}%
+\contentsline {chapter}{\numberline {40}Previous Research}{195}{chapter.40}%
+\contentsline {section}{\numberline {40.1}3D Modeling of Non-Equilibrium Dynamics in Compressed Plasma Using Lattice Boltzmann Method}{195}{section.40.1}%
+\contentsline {subsection}{\numberline {40.1.1}3D Modeling of Non-Equilibrium Dynamics in Compressed Plasma Using Lattice Boltzmann Method Introduction}{196}{subsection.40.1.1}%
+\contentsline {subsection}{\numberline {40.1.2}Physical Model}{197}{subsection.40.1.2}%
+\contentsline {subsection}{\numberline {40.1.3}Density Distribution Function}{198}{subsection.40.1.3}%
+\contentsline {subsection}{\numberline {40.1.4}Potential Energy Distribution}{198}{subsection.40.1.4}%
+\contentsline {subsection}{\numberline {40.1.5}Hyperbolic Maxwell Equations}{198}{subsection.40.1.5}%
+\contentsline {subsection}{\numberline {40.1.6}Kinetic Non-Equilibrium Method}{199}{subsection.40.1.6}%
+\contentsline {subsection}{\numberline {40.1.7}Discussion}{199}{subsection.40.1.7}%
+\contentsline {section}{\numberline {40.2}A Hamiltonian Framework on ICF Implosions Rocket Equation Based on Rayleigh–Taylor Instabilities }{200}{section.40.2}%
+\contentsline {subsection}{\numberline {40.2.1}Background}{200}{subsection.40.2.1}%
+\contentsline {subsection}{\numberline {40.2.2}Problem Statement}{201}{subsection.40.2.2}%
+\contentsline {subsection}{\numberline {40.2.3}Assumptions}{201}{subsection.40.2.3}%
+\contentsline {subsection}{\numberline {40.2.4}Framework}{202}{subsection.40.2.4}%
+\contentsline {subsection}{\numberline {40.2.5}Shell Kinematics}{202}{subsection.40.2.5}%
+\contentsline {subsection}{\numberline {40.2.6}Shell Areal Density}{203}{subsection.40.2.6}%
+\contentsline {subsection}{\numberline {40.2.7}Compressed-Fuel Pressure}{203}{subsection.40.2.7}%
+\contentsline {subsection}{\numberline {40.2.8}Variational Principles}{203}{subsection.40.2.8}%
+\contentsline {subsubsection}{\numberline {40.2.8.1}Phase-Space Lagrangian}{203}{subsubsection.40.2.8.1}%
+\contentsline {subsubsection}{\numberline {40.2.8.2}Conservation Laws}{204}{subsubsection.40.2.8.2}%
+\contentsline {subsection}{\numberline {40.2.9}Conclusion}{204}{subsection.40.2.9}%
+\contentsline {section}{\numberline {40.3}Basic MHD}{205}{section.40.3}%
+\contentsline {subsection}{\numberline {40.3.1}MHD Module}{205}{subsection.40.3.1}%
+\contentsline {subsection}{\numberline {40.3.2}Hamiltonain MHD}{206}{subsection.40.3.2}%
+\contentsline {section}{\numberline {40.4}A Metriplectic Formulation of Reduced Magnetohydrodynamics with Resistivity}{206}{section.40.4}%
+\contentsline {subsection}{\numberline {40.4.1}Introduction}{206}{subsection.40.4.1}%
+\contentsline {subsection}{\numberline {40.4.2}Defining the Hamiltonian}{207}{subsection.40.4.2}%
+\contentsline {subsection}{\numberline {40.4.3}Entropy and Dissipation}{207}{subsection.40.4.3}%
+\contentsline {subsection}{\numberline {40.4.4}Metric Bracket and Metriplectic Structure}{207}{subsection.40.4.4}%
+\contentsline {subsection}{\numberline {40.4.5}Combined Dynamics}{208}{subsection.40.4.5}%
+\contentsline {section}{\numberline {40.5}Death Star}{208}{section.40.5}%
+\contentsline {section}{\numberline {40.6}Interstellar travel}{209}{section.40.6}%
+\contentsline {subsection}{\numberline {40.6.1}Speeds and forces}{209}{subsection.40.6.1}%
+\contentsline {subsection}{\numberline {40.6.2}Magnetic Fusion Plasma Drive}{212}{subsection.40.6.2}%
+\contentsline {subsubsection}{\numberline {40.6.2.1}Theoretical Basis}{212}{subsubsection.40.6.2.1}%
+\contentsline {subsection}{\numberline {40.6.3}*Optimization}{213}{subsection.40.6.3}%
+\contentsline {subsection}{\numberline {40.6.4}*Special Circumstances}{213}{subsection.40.6.4}%
+\contentsline {subsubsection}{\numberline {40.6.4.1}*Strong Magnetic Fields}{213}{subsubsection.40.6.4.1}%
+\contentsline {subsubsection}{\numberline {40.6.4.2}*Gravitational Fields}{213}{subsubsection.40.6.4.2}%
+\contentsline {section}{\numberline {40.7}Kerr Black hole stuff}{213}{section.40.7}%
+\contentsline {subsection}{\numberline {40.7.1}Energy (finish)}{213}{subsection.40.7.1}%
+\contentsline {subsection}{\numberline {40.7.2}*Multiversal Travel}{215}{subsection.40.7.2}%
+\contentsline {subsection}{\numberline {40.7.3}*Other effects}{215}{subsection.40.7.3}%
+\contentsline {section}{\numberline {40.8}*Extreme Theoretical Work}{215}{section.40.8}%
+\contentsline {section}{\numberline {40.9}Astroid Game}{215}{section.40.9}%
+\contentsline {subsection}{\numberline {40.9.1}Introduction}{215}{subsection.40.9.1}%
+\contentsline {subsection}{\numberline {40.9.2}Classical}{215}{subsection.40.9.2}%
+\contentsline {subsection}{\numberline {40.9.3}Newtonian Gravity}{215}{subsection.40.9.3}%
+\contentsline {subsection}{\numberline {40.9.4}Dark Matter}{215}{subsection.40.9.4}%
+\contentsline {subsection}{\numberline {40.9.5}Relativistic}{215}{subsection.40.9.5}%
+\contentsline {chapter}{\numberline {41}Omega-X}{217}{chapter.41}%
+\contentsline {section}{\numberline {41.1}Pre-planing(part 1)}{217}{section.41.1}%
+\contentsline {subsection}{\numberline {41.1.1}Ideas \& Overarching Plan}{217}{subsection.41.1.1}%
+\contentsline {subsection}{\numberline {41.1.2}Metriplectic 4-bracket algorithm for constructing thermodynamically consistent dynamical systems}{218}{subsection.41.1.2}%
+\contentsline {subsubsection}{\numberline {41.1.2.1}Math}{218}{subsubsection.41.1.2.1}%
+\contentsline {subsection}{\numberline {41.1.3}A thermodynamically consistent discretizations of 1D thermal-fluid models using their metriplectic 4-bracket structure}{219}{subsection.41.1.3}%
+\contentsline {subsubsection}{\numberline {41.1.3.1}Math}{219}{subsubsection.41.1.3.1}%
+\contentsline {subsubsection}{\numberline {41.1.3.2}Coding}{222}{subsubsection.41.1.3.2}%
+\contentsline {subsubsection}{\numberline {41.1.3.3}Future Work}{222}{subsubsection.41.1.3.3}%
+\contentsline {subsection}{\numberline {41.1.4}Metriplectic Framework for Dissipative Magneto-Hydrodynamics}{223}{subsection.41.1.4}%
+\contentsline {subsubsection}{\numberline {41.1.4.1}My Introduction}{223}{subsubsection.41.1.4.1}%
+\contentsline {subsubsection}{\numberline {41.1.4.2}Notes on introduction}{223}{subsubsection.41.1.4.2}%
+\contentsline {subsection}{\numberline {41.1.5}METRIPLECTIC FORMULATION OF VISCO-RESISTIVE MHD}{225}{subsection.41.1.5}%
+\contentsline {subsection}{\numberline {41.1.6}A least Action principle for visco-resistive Hall Magnetohydrodynamic with metriplectic reformulation}{226}{subsection.41.1.6}%
+\contentsline {subsubsection}{\numberline {41.1.6.1}Abstract}{226}{subsubsection.41.1.6.1}%
+\contentsline {subsubsection}{\numberline {41.1.6.2}Metriplectic bracket, Hamiltonian and Entropy for Viscoresistive Hall MHD}{227}{subsubsection.41.1.6.2}%
+\contentsline {subsection}{\numberline {41.1.7}Variational discretizations of viscous and resistive magnetohydrodynamics using structure-preserving finite elements}{227}{subsection.41.1.7}%
+\contentsline {subsubsection}{\numberline {41.1.7.1}Abstract}{227}{subsubsection.41.1.7.1}%
+\contentsline {section}{\numberline {41.2}part 2}{228}{section.41.2}%
+\contentsline {subsection}{\numberline {41.2.1}Coding(1D fluid)}{228}{subsection.41.2.1}%
+\contentsline {paragraph}{\numberline {41.2.1.0.1}Introduction}{228}{paragraph.41.2.1.0.1}%
+\contentsline {paragraph}{\numberline {41.2.1.0.2}mesh\_1d}{228}{paragraph.41.2.1.0.2}%
+\contentsline {paragraph}{\numberline {41.2.1.0.3}states\_1d}{230}{paragraph.41.2.1.0.3}%
+\contentsline {paragraph}{\numberline {41.2.1.0.4}projection\_matrix\_1d}{232}{paragraph.41.2.1.0.4}%
+\contentsline {paragraph}{\numberline {41.2.1.0.5}mass\_1d}{233}{paragraph.41.2.1.0.5}%
+\contentsline {paragraph}{\numberline {41.2.1.0.6}momentum\_1d}{234}{paragraph.41.2.1.0.6}%
+\contentsline {paragraph}{\numberline {41.2.1.0.7}entropy\_1d}{236}{paragraph.41.2.1.0.7}%
+\contentsline {paragraph}{\numberline {41.2.1.0.8}velocity\_1d}{238}{paragraph.41.2.1.0.8}%
+\contentsline {paragraph}{\numberline {41.2.1.0.9}EOS\_1d\_thermal}{239}{paragraph.41.2.1.0.9}%
+\contentsline {paragraph}{\numberline {41.2.1.0.10}time\_integrator\_1d}{240}{paragraph.41.2.1.0.10}%
+\contentsline {paragraph}{\numberline {41.2.1.0.11}io\_1d}{241}{paragraph.41.2.1.0.11}%
+\contentsline {paragraph}{\numberline {41.2.1.0.12}1D\_Thermal\_driver}{243}{paragraph.41.2.1.0.12}%
+\contentsline {subsubsection}{\numberline {41.2.1.1}Plans}{244}{subsubsection.41.2.1.1}%
+\contentsline {section}{\numberline {41.3}part 3}{245}{section.41.3}%
+\contentsline {subsection}{\numberline {41.3.1}Notes}{245}{subsection.41.3.1}%
+\contentsline {subsubsection}{\numberline {41.3.1.1}Notes on module FORTRAN}{245}{subsubsection.41.3.1.1}%
+\contentsline {subsubsection}{\numberline {41.3.1.2}Diminsionaless programing}{245}{subsubsection.41.3.1.2}%
+\contentsline {subsubsection}{\numberline {41.3.1.3}Generalize}{246}{subsubsection.41.3.1.3}%
+\contentsline {subsection}{\numberline {41.3.2}Plan}{246}{subsection.41.3.2}%
+\contentsline {subsection}{\numberline {41.3.3}New Structure}{247}{subsection.41.3.3}%
+\contentsline {section}{\numberline {41.4}Part 4}{247}{section.41.4}%
+\contentsline {subsection}{\numberline {41.4.1}Summary On the Past}{248}{subsection.41.4.1}%
+\contentsline {subsection}{\numberline {41.4.2}AI Attempt}{248}{subsection.41.4.2}%
+\contentsline {subsubsection}{\numberline {41.4.2.1}AI Analysis}{248}{subsubsection.41.4.2.1}%
+\contentsline {subsubsection}{\numberline {41.4.2.2}Code}{248}{subsubsection.41.4.2.2}%
+\contentsline {subsubsection}{\numberline {41.4.2.3}My Analysis}{248}{subsubsection.41.4.2.3}%
+\contentsline {chapter}{\numberline {42}Axiom}{249}{chapter.42}%
+\contentsline {section}{\numberline {42.1}*Structure}{249}{section.42.1}%
+\contentsline {section}{\numberline {42.2}LaTeX}{249}{section.42.2}%
+\contentsline {subsection}{\numberline {42.2.1}Division of Structure}{249}{subsection.42.2.1}%
+\contentsline {subsection}{\numberline {42.2.2}Commands}{250}{subsection.42.2.2}%
+\contentsline {chapter}{\numberline {43}Linux \& Customizing my Computer}{253}{chapter.43}%
+\contentsline {section}{\numberline {43.1}Introductory Plans}{253}{section.43.1}%
+\contentsline {section}{\numberline {43.2}Package Manegment}{253}{section.43.2}%
+\contentsline {section}{\numberline {43.3}Terminal Emulator}{254}{section.43.3}%
+\contentsline {section}{\numberline {43.4}Editor}{254}{section.43.4}%
+\contentsline {section}{\numberline {43.5}AI summary}{254}{section.43.5}%
+\contentsline {subsection}{\numberline {43.5.1}Core System Setup}{254}{subsection.43.5.1}%
+\contentsline {subsubsection}{\numberline {43.5.1.1}Installation}{254}{subsubsection.43.5.1.1}%
+\contentsline {subsubsection}{\numberline {43.5.1.2}Purpose}{254}{subsubsection.43.5.1.2}%
+\contentsline {subsection}{\numberline {43.5.2}Compilers}{255}{subsection.43.5.2}%
+\contentsline {subsubsection}{\numberline {43.5.2.1}Installation}{255}{subsubsection.43.5.2.1}%
+\contentsline {subsubsection}{\numberline {43.5.2.2}Why Multiple Compilers?}{255}{subsubsection.43.5.2.2}%
+\contentsline {subsubsection}{\numberline {43.5.2.3}Usage Example}{255}{subsubsection.43.5.2.3}%
+\contentsline {subsection}{\numberline {43.5.3}Scientific Libraries}{255}{subsection.43.5.3}%
+\contentsline {subsubsection}{\numberline {43.5.3.1}Installation}{255}{subsubsection.43.5.3.1}%
+\contentsline {subsubsection}{\numberline {43.5.3.2}Mathematical Role}{256}{subsubsection.43.5.3.2}%
+\contentsline {subsubsection}{\numberline {43.5.3.3}MPI Example}{256}{subsubsection.43.5.3.3}%
+\contentsline {subsection}{\numberline {43.5.4}Python Scientific Environment}{256}{subsection.43.5.4}%
+\contentsline {subsubsection}{\numberline {43.5.4.1}Installation (Conda)}{256}{subsubsection.43.5.4.1}%
+\contentsline {subsubsection}{\numberline {43.5.4.2}Role in Workflow}{256}{subsubsection.43.5.4.2}%
+\contentsline {subsubsection}{\numberline {43.5.4.3}Example}{257}{subsubsection.43.5.4.3}%
+\contentsline {subsection}{\numberline {43.5.5}Fortran Development}{257}{subsection.43.5.5}%
+\contentsline {subsubsection}{\numberline {43.5.5.1}Tools}{257}{subsubsection.43.5.5.1}%
+\contentsline {subsubsection}{\numberline {43.5.5.2}Why Fortran?}{257}{subsubsection.43.5.5.2}%
+\contentsline {subsection}{\numberline {43.5.6}Visualization}{257}{subsection.43.5.6}%
+\contentsline {subsubsection}{\numberline {43.5.6.1}Installation}{257}{subsubsection.43.5.6.1}%
+\contentsline {subsubsection}{\numberline {43.5.6.2}Purpose}{257}{subsubsection.43.5.6.2}%
+\contentsline {subsection}{\numberline {43.5.7}LaTeX Environment}{258}{subsection.43.5.7}%
+\contentsline {subsubsection}{\numberline {43.5.7.1}Installation}{258}{subsubsection.43.5.7.1}%
+\contentsline {subsubsection}{\numberline {43.5.7.2}Purpose}{258}{subsubsection.43.5.7.2}%
+\contentsline {subsection}{\numberline {43.5.8}Editors}{258}{subsection.43.5.8}%
+\contentsline {subsubsection}{\numberline {43.5.8.1}Installation}{258}{subsubsection.43.5.8.1}%
+\contentsline {subsubsection}{\numberline {43.5.8.2}Usage Philosophy}{258}{subsubsection.43.5.8.2}%
+\contentsline {subsection}{\numberline {43.5.9}Containers and Reproducibility}{258}{subsection.43.5.9}%
+\contentsline {subsubsection}{\numberline {43.5.9.1}Installation}{258}{subsubsection.43.5.9.1}%
+\contentsline {subsubsection}{\numberline {43.5.9.2}Purpose}{259}{subsubsection.43.5.9.2}%
+\contentsline {subsection}{\numberline {43.5.10}Workflow Architecture}{259}{subsection.43.5.10}%
+\contentsline {subsubsection}{\numberline {43.5.10.1}Full Pipeline}{259}{subsubsection.43.5.10.1}%
+\contentsline {subsection}{\numberline {43.5.11}Directory Structure}{259}{subsection.43.5.11}%
+\contentsline {subsection}{\numberline {43.5.12}Advanced Topics}{260}{subsection.43.5.12}%
+\contentsline {subsection}{\numberline {43.5.13}Performance Optimization}{260}{subsection.43.5.13}%
+\contentsline {subsubsection}{\numberline {43.5.13.1}Parallel Scaling}{260}{subsubsection.43.5.13.1}%
+\contentsline {subsubsection}{\numberline {43.5.13.2}Reproducibility Strategy}{260}{subsubsection.43.5.13.2}%
+\contentsline {section}{\numberline {43.6}3/20/26}{260}{section.43.6}%
+\contentsline {chapter}{\numberline {44}Emacs}{261}{chapter.44}%
+\contentsline {chapter}{\numberline {45}manim}{263}{chapter.45}%
+\contentsline {section}{\numberline {45.1}Notes from making WHCKL}{263}{section.45.1}%
+\contentsline {chapter}{\numberline {46}Website}{265}{chapter.46}%
+\contentsline {section}{\numberline {46.1}Brainstorm}{265}{section.46.1}%
+\contentsline {section}{\numberline {46.2}2/16/2026}{265}{section.46.2}%
+\contentsline {chapter}{\numberline {47}Category-Theoretic Metriplectic}{267}{chapter.47}%
+\contentsline {section}{\numberline {47.1}Plans}{267}{section.47.1}%
+\contentsline {section}{\numberline {47.2}Papers}{267}{section.47.2}%
+\contentsline {section}{\numberline {47.3}Review of Metriplectic systems}{268}{section.47.3}%
+\contentsline {section}{\numberline {47.4}Understanding of Category-Theoretic Systems}{268}{section.47.4}%
+\contentsline {section}{\numberline {47.5}My work}{268}{section.47.5}%
+\contentsline {chapter}{\numberline {48}Gravitational Memory study}{269}{chapter.48}%
+\contentsline {section}{\numberline {48.1}First meeting}{269}{section.48.1}%
+\contentsline {subsection}{\numberline {48.1.1}First go: Detecting Gravitational Wave Memory in the Next Galactic Core-Collapse Supernova}{270}{subsection.48.1.1}%
+\contentsline {subsubsection}{\numberline {48.1.1.1}Action Notes}{270}{subsubsection.48.1.1.1}%
+\contentsline {subsubsection}{\numberline {48.1.1.2}Code}{270}{subsubsection.48.1.1.2}%
+\contentsline {subsubsection}{\numberline {48.1.1.3}General Readings/Videos}{270}{subsubsection.48.1.1.3}%
+\contentsline {section}{\numberline {48.2}September 10}{271}{section.48.2}%
+\contentsline {subsection}{\numberline {48.2.1}Code}{271}{subsection.48.2.1}%
+\contentsline {subsection}{\numberline {48.2.2}Quadrupoles}{271}{subsection.48.2.2}%
+\contentsline {section}{\numberline {48.3}September 24}{272}{section.48.3}%
+\contentsline {subsection}{\numberline {48.3.1}Meeting overview}{272}{subsection.48.3.1}%
+\contentsline {section}{\numberline {48.4}October 1}{272}{section.48.4}%
+\contentsline {section}{\numberline {48.5}October 15}{272}{section.48.5}%
+\contentsline {section}{\numberline {48.6}Early runs}{273}{section.48.6}%
+\contentsline {chapter}{\numberline {49}Website}{275}{chapter.49}%
+\contentsline {section}{\numberline {49.1}Brainstorm}{275}{section.49.1}%
+\contentsline {section}{\numberline {49.2}2/16/2026}{275}{section.49.2}%
+\contentsline {chapter}{\numberline {50}YouTube}{277}{chapter.50}%
+\contentsline {section}{\numberline {50.1}Scope and Goals}{277}{section.50.1}%
+\contentsline {section}{\numberline {50.2}Getting Started}{277}{section.50.2}%
+\contentsline {subsection}{\numberline {50.2.1}Ideas}{277}{subsection.50.2.1}%
+\contentsline {section}{\numberline {50.3}Introduction to Symplectic Integrators}{282}{section.50.3}%
+\contentsline {subsection}{\numberline {50.3.1}General overview of direction}{282}{subsection.50.3.1}%
+\contentsline {subsection}{\numberline {50.3.2}Opening}{282}{subsection.50.3.2}%
+\contentsline {subsection}{\numberline {50.3.3}Motivation}{282}{subsection.50.3.3}%
+\contentsline {subsection}{\numberline {50.3.4}Hamiltonian Mechanics Review}{283}{subsection.50.3.4}%
+\contentsline {subsection}{\numberline {50.3.5}Why standard models fail}{285}{subsection.50.3.5}%
+\contentsline {subsection}{\numberline {50.3.6}Symplectic Integrators}{286}{subsection.50.3.6}%
+\contentsline {subsection}{\numberline {50.3.7}Symplectic Euler's method}{287}{subsection.50.3.7}%
+\contentsline {subsection}{\numberline {50.3.8}The LeapFrog/Verlet Method}{288}{subsection.50.3.8}%
+\contentsline {subsection}{\numberline {50.3.9}Splitting Method}{289}{subsection.50.3.9}%
+\contentsline {subsection}{\numberline {50.3.10}Beyond the Basics}{290}{subsection.50.3.10}%
+\contentsline {section}{\numberline {50.4}Physical Interpretations of Hamiltonian Dynamics and Byond}{290}{section.50.4}%
+\contentsline {subsection}{\numberline {50.4.1}Planning}{290}{subsection.50.4.1}%
+\contentsline {subsection}{\numberline {50.4.2}Opening}{291}{subsection.50.4.2}%
+\contentsline {subsection}{\numberline {50.4.3}What is the Hamiltonian?}{291}{subsection.50.4.3}%
+\contentsline {subsection}{\numberline {50.4.4}What is Phase Space?}{292}{subsection.50.4.4}%
+\contentsline {subsection}{\numberline {50.4.5}Is Momentum more Fundamental than Velocity}{293}{subsection.50.4.5}%
+\contentsline {subsection}{\numberline {50.4.6}Hamiltonian Mechanics and Teleology}{294}{subsection.50.4.6}%
+\contentsline {subsection}{\numberline {50.4.7}Noether's Theorem}{294}{subsection.50.4.7}%
+\contentsline {subsection}{\numberline {50.4.8}Canonical Transformations}{294}{subsection.50.4.8}%
+\contentsline {subsection}{\numberline {50.4.9}The Question of Dualism}{294}{subsection.50.4.9}%
+\contentsline {subsection}{\numberline {50.4.10}Hamiltonian Branch offs}{294}{subsection.50.4.10}%
+\contentsline {subsection}{\numberline {50.4.11}Hamiltonian and Dissipation}{294}{subsection.50.4.11}%
+\contentsline {subsubsection}{\numberline {50.4.11.1}Metriplectic and Others}{294}{subsubsection.50.4.11.1}%
+\contentsline {subsection}{\numberline {50.4.12}Structural Realism}{294}{subsection.50.4.12}%
+\contentsline {section}{\numberline {50.5}Variational Integrator for RMHD}{294}{section.50.5}%
+\contentsline {subsection}{\numberline {50.5.1}Planning}{294}{subsection.50.5.1}%
+\contentsline {subsection}{\numberline {50.5.2}Opening}{295}{subsection.50.5.2}%
+\contentsline {subsection}{\numberline {50.5.3}Introduction}{295}{subsection.50.5.3}%
+\contentsline {subsection}{\numberline {50.5.4}Variational Integrators}{296}{subsection.50.5.4}%
+\contentsline {subsection}{\numberline {50.5.5}RMHD}{297}{subsection.50.5.5}%
+\contentsline {subsection}{\numberline {50.5.6}Formal Lagrandian}{298}{subsection.50.5.6}%
+\contentsline {subsection}{\numberline {50.5.7}Conservation Laws}{299}{subsection.50.5.7}%
+\contentsline {subsection}{\numberline {50.5.8}Electron Inertia}{300}{subsection.50.5.8}%
+\contentsline {subsection}{\numberline {50.5.9}Symmetrisation}{300}{subsection.50.5.9}%
+\contentsline {subsection}{\numberline {50.5.10}Discrete Action Principle}{301}{subsection.50.5.10}%
+\contentsline {subsection}{\numberline {50.5.11}Discrete Conservation Laws}{303}{subsection.50.5.11}%
+\contentsline {subsection}{\numberline {50.5.12}Numerical Methods}{304}{subsection.50.5.12}%
+\contentsline {subsection}{\numberline {50.5.13}Validation}{305}{subsection.50.5.13}%
+\contentsline {subsection}{\numberline {50.5.14}Random Test}{305}{subsection.50.5.14}%
+\contentsline {section}{\numberline {50.6}Why: Developing Physics}{305}{section.50.6}%
+\contentsline {subsection}{\numberline {50.6.1}Planing}{305}{subsection.50.6.1}%
+\contentsline {subsection}{\numberline {50.6.2}Introduction}{305}{subsection.50.6.2}%
+\contentsline {section}{\numberline {50.7}Can you Destroy a Universe with a Force?}{306}{section.50.7}%
+\contentsline {subsection}{\numberline {50.7.1}Introduction}{306}{subsection.50.7.1}%
+\contentsline {subsection}{\numberline {50.7.2}Planck Force}{306}{subsection.50.7.2}%
+\contentsline {subsection}{\numberline {50.7.3}Striking the Earth with a Planck Force}{307}{subsection.50.7.3}%
+\contentsline {subsection}{\numberline {50.7.4}Assumptions about a Universe}{308}{subsection.50.7.4}%
+\contentsline {subsection}{\numberline {50.7.5}Modeling a Universe}{309}{subsection.50.7.5}%
+\contentsline {subsection}{\numberline {50.7.6}Results}{311}{subsection.50.7.6}%
+\contentsline {subsection}{\numberline {50.7.7}Interprating the Results}{311}{subsection.50.7.7}%
+\contentsline {subsection}{\numberline {50.7.8}General Questions}{313}{subsection.50.7.8}%
+\contentsline {section}{\numberline {50.8}Over Engineering Celestial Mechanics: WHCKL model}{313}{section.50.8}%
+\contentsline {subsection}{\numberline {50.8.1}Planning}{313}{subsection.50.8.1}%
+\contentsline {subsection}{\numberline {50.8.2}Introduction}{314}{subsection.50.8.2}%
+\contentsline {subsection}{\numberline {50.8.3}Scope}{314}{subsection.50.8.3}%
+\contentsline {subsection}{\numberline {50.8.4}Deriving WH}{314}{subsection.50.8.4}%
+\contentsline {subsection}{\numberline {50.8.5}WH Maping}{317}{subsection.50.8.5}%
+\contentsline {subsection}{\numberline {50.8.6}Symplectic Correctors}{319}{subsection.50.8.6}%
+\contentsline {subsection}{\numberline {50.8.7}Building the Code}{320}{subsection.50.8.7}%
+\contentsline {subsection}{\numberline {50.8.8}Results}{320}{subsection.50.8.8}%
+\contentsline {subsection}{\numberline {50.8.9}Watching it}{321}{subsection.50.8.9}%
+\contentsline {section}{\numberline {50.9}Lie Operator Splitting: One of the ten Pillars}{321}{section.50.9}%
+\contentsline {subsection}{\numberline {50.9.1}Introduction}{321}{subsection.50.9.1}%
+\contentsline {subsection}{\numberline {50.9.2}Scope}{321}{subsection.50.9.2}%
+\contentsline {subsection}{\numberline {50.9.3}Motivating Operator Splitting}{322}{subsection.50.9.3}%
+\contentsline {subsection}{\numberline {50.9.4}Deriving Strang Splitting}{323}{subsection.50.9.4}%
+\contentsline {subsection}{\numberline {50.9.5}Adjoint formulism}{325}{subsection.50.9.5}%
+\contentsline {subsection}{\numberline {50.9.6}Higher Order Splitting and Composition}{325}{subsection.50.9.6}%
+\contentsline {section}{\numberline {50.10}Discontinuous Galerkin Method: Self Gravitating Euler Equations}{326}{section.50.10}%
+\contentsline {subsection}{\numberline {50.10.1}Planning}{326}{subsection.50.10.1}%
+\contentsline {subsection}{\numberline {50.10.2}Introduction}{327}{subsection.50.10.2}%
+\contentsline {subsection}{\numberline {50.10.3}Scope}{327}{subsection.50.10.3}%
+\contentsline {subsection}{\numberline {50.10.4}Introduction to DG}{327}{subsection.50.10.4}%
+\contentsline {subsection}{\numberline {50.10.5}Physical Model}{330}{subsection.50.10.5}%
+\contentsline {subsection}{\numberline {50.10.6}Mesh and Projection}{330}{subsection.50.10.6}%
+\contentsline {subsection}{\numberline {50.10.7}Flux}{331}{subsection.50.10.7}%
+\contentsline {subsection}{\numberline {50.10.8}Scheme}{332}{subsection.50.10.8}%
+\contentsline {subsubsection}{\numberline {50.10.8.1}Why local DG, specifically}{333}{subsubsection.50.10.8.1}%
+\contentsline {subsection}{\numberline {50.10.9}Standard LDG}{333}{subsection.50.10.9}%
+\contentsline {subsubsection}{\numberline {50.10.9.1}Fluxes for the elliptic part}{335}{subsubsection.50.10.9.1}%
+\contentsline {subsection}{\numberline {50.10.10}Structure preserving DG}{337}{subsection.50.10.10}%
+\contentsline {subsubsection}{\numberline {50.10.10.1}Fix one: splitting the potential for well-balancedness}{339}{subsubsection.50.10.10.1}%
+\contentsline {paragraph}{\numberline {50.10.10.1.1}The modified HLLC flux.}{339}{paragraph.50.10.10.1.1}%
+\contentsline {paragraph}{\numberline {50.10.10.1.2}The well-balanced source term.}{340}{paragraph.50.10.10.1.2}%
+\contentsline {subsubsection}{\numberline {50.10.10.2}Fix two: a conservative form for total energy}{342}{subsubsection.50.10.10.2}%
+\contentsline {subsection}{\numberline {50.10.11}Time Discretization}{345}{subsection.50.10.11}%
+\contentsline {subsection}{\numberline {50.10.12}Ossilation Elimination}{347}{subsection.50.10.12}%
+\contentsline {subsection}{\numberline {50.10.13}Structure Preserving Properties}{349}{subsection.50.10.13}%
+\contentsline {subsubsection}{\numberline {50.10.13.1}Theorem: well-balancedness}{349}{subsubsection.50.10.13.1}%
+\contentsline {subsubsection}{\numberline {50.10.13.2}Theorem: total energy conservation}{350}{subsubsection.50.10.13.2}%
+\contentsline {subsection}{\numberline {50.10.14}The Code itself (Flowchart)}{352}{subsection.50.10.14}%
+\contentsline {subsection}{\numberline {50.10.15}Results}{353}{subsection.50.10.15}%
+\contentsline {section}{\numberline {50.11}What is Velocity(joke video)}{353}{section.50.11}%
+\contentsline {subsection}{\numberline {50.11.1}Introduction}{355}{subsection.50.11.1}%
+\contentsline {subsection}{\numberline {50.11.2}Basic}{358}{subsection.50.11.2}%
+\contentsline {subsection}{\numberline {50.11.3}Newtonian}{358}{subsection.50.11.3}%
+\contentsline {subsection}{\numberline {50.11.4}Special Relativity}{359}{subsection.50.11.4}%
+\contentsline {subsection}{\numberline {50.11.5}GR}{360}{subsection.50.11.5}%
+\contentsline {subsection}{\numberline {50.11.6}Dynamics}{361}{subsection.50.11.6}%
+\contentsline {subsection}{\numberline {50.11.7}Other}{362}{subsection.50.11.7}%
+\contentsline {section}{\numberline {50.12}Developing Numerical General Relativity: Part 1, Vacuum Kerr Black Whole}{363}{section.50.12}%
+\contentsline {subsection}{\numberline {50.12.1}Planning}{363}{subsection.50.12.1}%
+\contentsline {subsection}{\numberline {50.12.2}Introduction}{364}{subsection.50.12.2}%
+\contentsline {subsection}{\numberline {50.12.3}Scope}{364}{subsection.50.12.3}%
+\contentsline {subsection}{\numberline {50.12.4}Kerr SpaceTime}{365}{subsection.50.12.4}%
+\contentsline {subsection}{\numberline {50.12.5}3+1 Split}{367}{subsection.50.12.5}%
+\contentsline {subsection}{\numberline {50.12.6}ADM Formulism}{368}{subsection.50.12.6}%
+\contentsline {subsection}{\numberline {50.12.7}BSSN formalism}{370}{subsection.50.12.7}%
+\contentsline {subsection}{\numberline {50.12.8}Guage Conditions}{371}{subsection.50.12.8}%
+\contentsline {subsection}{\numberline {50.12.9}Initial Data}{372}{subsection.50.12.9}%
+\contentsline {subsection}{\numberline {50.12.10}Cartoon Method}{373}{subsection.50.12.10}%
+\contentsline {subsection}{\numberline {50.12.11}Excision}{374}{subsection.50.12.11}%
+\contentsline {subsection}{\numberline {50.12.12}Method of lines + RK4}{376}{subsection.50.12.12}%
+\contentsline {subsection}{\numberline {50.12.13}Boundary Conditions}{377}{subsection.50.12.13}%
+\contentsline {subsection}{\numberline {50.12.14}Code}{378}{subsection.50.12.14}%
+\contentsline {subsection}{\numberline {50.12.15}Validation}{378}{subsection.50.12.15}%
+\contentsline {subsection}{\numberline {50.12.16}Next Steps}{378}{subsection.50.12.16}%
+\contentsline {subsection}{\numberline {50.12.17}Results}{379}{subsection.50.12.17}%
+\contentsline {section}{\numberline {50.13}Metriplectic Part 1: Why Can't Ordinary Hamiltonians be Dissipative}{379}{section.50.13}%
+\contentsline {subsection}{\numberline {50.13.1}Introduction}{379}{subsection.50.13.1}%
+\contentsline {subsection}{\numberline {50.13.2}Example}{380}{subsection.50.13.2}%
+\contentsline {subsection}{\numberline {50.13.3}Why?}{381}{subsection.50.13.3}%
+\contentsline {subsection}{\numberline {50.13.4}What a Hamiltonian System Actually Is}{381}{subsection.50.13.4}%
+\contentsline {subsection}{\numberline {50.13.5}Why This Disallows Dissipation}{382}{subsection.50.13.5}%
+\contentsline {subsubsection}{\numberline {50.13.5.1}Loophole 1: Hide the Dissipation in Time}{383}{subsubsection.50.13.5.1}%
+\contentsline {subsubsection}{\numberline {50.13.5.2}Loophole 2: Give Up the Canonical Structure}{384}{subsubsection.50.13.5.2}%
+\contentsline {subsection}{\numberline {50.13.6}Reversibility}{385}{subsection.50.13.6}%
+\contentsline {subsection}{\numberline {50.13.7}Entropy}{385}{subsection.50.13.7}%
+\contentsline {subsection}{\numberline {50.13.8}Metriplectic Dynamics}{387}{subsection.50.13.8}%
+\contentsline {subsection}{\numberline {50.13.9}Conclusion and a Look Ahead}{389}{subsection.50.13.9}%
+\contentsline {section}{\numberline {50.14}Numerically Simulating Navier-Stokes Singularity}{390}{section.50.14}%
+\contentsline {subsection}{\numberline {50.14.1}Introduction}{390}{subsection.50.14.1}%
+\contentsline {subsection}{\numberline {50.14.2}Why Simulate}{391}{subsection.50.14.2}%
+\contentsline {subsection}{\numberline {50.14.3}The Problem}{391}{subsection.50.14.3}%
+\contentsline {subsection}{\numberline {50.14.4}The Flow}{392}{subsection.50.14.4}%
+\contentsline {subsection}{\numberline {50.14.5}Model}{394}{subsection.50.14.5}%
+\contentsline {subsection}{\numberline {50.14.6}Conditions and Numerics}{395}{subsection.50.14.6}%
+\contentsline {subsection}{\numberline {50.14.7}Validation}{395}{subsection.50.14.7}%
+\contentsline {subsection}{\numberline {50.14.8}Results}{396}{subsection.50.14.8}%
+\contentsline {subsection}{\numberline {50.14.9}Limits}{398}{subsection.50.14.9}%
+\contentsline {section}{\numberline {50.15}Developing Numerical Relativity: Simulating a Star with TOV}{398}{section.50.15}%
+\contentsline {section}{\numberline {50.16}Hamiltonian, Boltzmann, to Navier stokes}{399}{section.50.16}%
+\contentsline {subsection}{\numberline {50.16.1}Introduction}{400}{subsection.50.16.1}%
+\contentsline {subsection}{\numberline {50.16.2}Scope}{400}{subsection.50.16.2}%
+\contentsline {subsection}{\numberline {50.16.3}Brief Overview}{400}{subsection.50.16.3}%
+\contentsline {subsection}{\numberline {50.16.4}From Liouville to BBGKY}{402}{subsection.50.16.4}%
+\contentsline {subsection}{\numberline {50.16.5}The BBGKY Hierarchy}{405}{subsection.50.16.5}%
+\contentsline {subsection}{\numberline {50.16.6}Motivating the Boltzmann Equation}{407}{subsection.50.16.6}%
+\contentsline {subsection}{\numberline {50.16.7}H-Theorem}{410}{subsection.50.16.7}%
+\contentsline {subsection}{\numberline {50.16.8}Conservation Laws from the Boltzmann Equation}{413}{subsection.50.16.8}%
+\contentsline {subsection}{\numberline {50.16.9}Local Equilibrium and the Euler Equations}{415}{subsection.50.16.9}%
+\contentsline {subsection}{\numberline {50.16.10}From Boltzmann to Navier--Stokes: Chapman--Enskog}{417}{subsection.50.16.10}%
+\contentsline {subsection}{\numberline {50.16.11}When to Use Which Description}{421}{subsection.50.16.11}%
+\contentsline {section}{\numberline {50.17}Metriplectic 4-bracket: Metriplectic 2}{423}{section.50.17}%
+\contentsline {subsection}{\numberline {50.17.1}Introduction}{423}{subsection.50.17.1}%
+\contentsline {subsection}{\numberline {50.17.2}Scope}{424}{subsection.50.17.2}%
+\contentsline {subsection}{\numberline {50.17.3}Review of Metriplectic}{424}{subsection.50.17.3}%
+\contentsline {subsection}{\numberline {50.17.4}Motivating Metriplectic 4-bracket}{425}{subsection.50.17.4}%
+\contentsline {subsection}{\numberline {50.17.5}Minimal Metriplectic}{426}{subsection.50.17.5}%
+\contentsline {subsection}{\numberline {50.17.6}Dissipative Dynamics}{429}{subsection.50.17.6}%
+\contentsline {subsection}{\numberline {50.17.7}Lie-Metriplectic Manifold}{430}{subsection.50.17.7}%
+\contentsline {subsection}{\numberline {50.17.8}Kulkarni-Nomizu construction}{431}{subsection.50.17.8}%
+\contentsline {subsection}{\numberline {50.17.9}Unified Thermodynamics Algorithm}{432}{subsection.50.17.9}%
+\contentsline {subsection}{\numberline {50.17.10}Conclusion and Next steps}{433}{subsection.50.17.10}%
+\contentsline {subsection}{\numberline {50.17.11}Description}{434}{subsection.50.17.11}%
+\contentsline {section}{\numberline {50.18}Metriplectic Numerics: Metriplectic 3}{434}{section.50.18}%
+\contentsline {subsection}{\numberline {50.18.1}Pre-notes}{434}{subsection.50.18.1}%
+\contentsline {subsection}{\numberline {50.18.2}Introduction}{435}{subsection.50.18.2}%
+\contentsline {subsection}{\numberline {50.18.3}Scope}{436}{subsection.50.18.3}%
+\contentsline {subsection}{\numberline {50.18.4}Review Metriplectic}{436}{subsection.50.18.4}%
+\contentsline {subsection}{\numberline {50.18.5}General Theory}{438}{subsection.50.18.5}%
+\contentsline {subsection}{\numberline {50.18.6}Setting up the Problem}{440}{subsection.50.18.6}%
+\contentsline {subsection}{\numberline {50.18.7}Spacial Discretization}{442}{subsection.50.18.7}%
+\contentsline {subsection}{\numberline {50.18.8}Temporal Discretization}{447}{subsection.50.18.8}%
+\contentsline {subsection}{\numberline {50.18.9}Numerical Experimentation}{448}{subsection.50.18.9}%
+\contentsline {section}{\numberline {50.19}Long-Term Black Hole Evolution: BSSN 2}{449}{section.50.19}%
+\contentsline {section}{\numberline {50.20}Introduction to Geometric ElectroMagnetic Particle in Cell methods(GEMPIC): Vlasov-Maxwell}{449}{section.50.20}%
+\contentsline {subsection}{\numberline {50.20.1}Introduction}{449}{subsection.50.20.1}%
+\contentsline {subsection}{\numberline {50.20.2}Scope and roadmap}{450}{subsection.50.20.2}%
+\contentsline {subsection}{\numberline {50.20.3}Vlasov--Maxwell Review}{451}{subsection.50.20.3}%
+\contentsline {subsubsection}{\numberline {50.20.3.1}Charge conservation and constraint propagation}{452}{subsubsection.50.20.3.1}%
+\contentsline {subsubsection}{\numberline {50.20.3.2}The problem for numerical methods}{453}{subsubsection.50.20.3.2}%
+\contentsline {subsection}{\numberline {50.20.4}Motivation: Why a Geometric Approach?}{454}{subsection.50.20.4}%
+\contentsline {subsection}{\numberline {50.20.5}Hamiltonian Structure of Vlasov--Maxwell}{455}{subsection.50.20.5}%
+\contentsline {subsubsection}{\numberline {50.20.5.1}What is a noncanonical Poisson bracket?}{455}{subsubsection.50.20.5.1}%
+\contentsline {subsubsection}{\numberline {50.20.5.2}The Hamiltonian and the equations of motion}{456}{subsubsection.50.20.5.2}%
+\contentsline {subsection}{\numberline {50.20.6}Casimir invariants}{457}{subsection.50.20.6}%
+\contentsline {subsection}{\numberline {50.20.7}Finite Element Exterior Calculus}{458}{subsection.50.20.7}%
+\contentsline {subsubsection}{\numberline {50.20.7.1}Differential forms: what lives where}{459}{subsubsection.50.20.7.1}%
+\contentsline {subsubsection}{\numberline {50.20.7.2}The de~Rham complex}{460}{subsubsection.50.20.7.2}%
+\contentsline {subsubsection}{\numberline {50.20.7.3}The discrete complex and the commuting diagram}{460}{subsubsection.50.20.7.3}%
+\contentsline {subsubsection}{\numberline {50.20.7.4}Discrete Maxwell by projection}{461}{subsubsection.50.20.7.4}%
+\contentsline {subsubsection}{\numberline {50.20.7.5}Weak forms for Amp\`ere's law and Gauss's law}{462}{subsubsection.50.20.7.5}%
+\contentsline {subsubsection}{\numberline {50.20.7.6}Bases, degrees of freedom, and the matrices $\mathbb {G}$, $\mathbb {C}$, $\mathbb {D}$}{463}{subsubsection.50.20.7.6}%
+\contentsline {subsection}{\numberline {50.20.8}The matrix form of Maxwell's equations}{465}{subsection.50.20.8}%
+\contentsline {subsection}{\numberline {50.20.9}Discretizing the Hamiltonian Structure}{466}{subsection.50.20.9}%
+\contentsline {subsubsection}{\numberline {50.20.9.1}Functional derivatives with respect to the fields}{467}{subsubsection.50.20.9.1}%
+\contentsline {subsubsection}{\numberline {50.20.9.2}Functional derivatives with respect to the particles}{468}{subsubsection.50.20.9.2}%
+\contentsline {subsubsection}{\numberline {50.20.9.3}The discrete Poisson bracket}{469}{subsubsection.50.20.9.3}%
+\contentsline {subsection}{\numberline {50.20.10}The Jacobi identity}{471}{subsection.50.20.10}%
+\contentsline {subsection}{\numberline {50.20.11}The discrete Hamiltonian and equations of motion}{472}{subsection.50.20.11}%
+\contentsline {subsubsection}{\numberline {50.20.11.1}Gauss's law and the continuity equation}{473}{subsubsection.50.20.11.1}%
+\contentsline {subsubsection}{\numberline {50.20.11.2}Discrete Casimir invariants}{474}{subsubsection.50.20.11.2}%
+\contentsline {section}{\numberline {50.21}Time Integration by Hamiltonian Splitting}{475}{section.50.21}%
+\contentsline {subsubsection}{\numberline {50.21.0.1}Solving the subsystems}{476}{subsubsection.50.21.0.1}%
+\contentsline {subsubsection}{\numberline {50.21.0.2}Composing the sub-flows}{477}{subsubsection.50.21.0.2}%
+\contentsline {subsubsection}{\numberline {50.21.0.3}Backward error analysis: what energy is conserved?}{479}{subsubsection.50.21.0.3}%
+\contentsline {subsection}{\numberline {50.21.1}Example: Vlasov--Maxwell in 1D2V}{479}{subsection.50.21.1}%
+\contentsline {subsubsection}{\numberline {50.21.1.1}The reduced bracket and why it is legitimate}{480}{subsubsection.50.21.1.1}%
+\contentsline {subsubsection}{\numberline {50.21.1.2}The discrete de~Rham complex in one dimension}{481}{subsubsection.50.21.1.2}%
+\contentsline {subsubsection}{\numberline {50.21.1.3}The discrete bracket and equations of motion}{481}{subsubsection.50.21.1.3}%
+\contentsline {subsubsection}{\numberline {50.21.1.4}The splitting in 1D2V}{482}{subsubsection.50.21.1.4}%
+\contentsline {section}{\numberline {50.22}Implementation: Building the Code}{483}{section.50.22}%
+\contentsline {subsection}{\numberline {50.22.1}Layer 1: B-splines as exact piecewise polynomials}{484}{subsection.50.22.1}%
+\contentsline {subsection}{\numberline {50.22.2}Layer 2: the discrete de~Rham complex in 1D}{486}{subsection.50.22.2}%
+\contentsline {subsection}{\numberline {50.22.3}Layer 3: the solver}{488}{subsection.50.22.3}%
+\contentsline {subsection}{\numberline {50.22.4}Layer 4: the time step}{490}{subsection.50.22.4}%
+\contentsline {section}{\numberline {50.23}Introduction to 3+1 Einstein-Vlasov Systems: Derivation and Numerics}{491}{section.50.23}%
+\contentsline {section}{\numberline {50.24}Introduction to 3+1 Einstein--Vlasov Systems: Derivation and Numerics}{492}{section.50.24}%
+\contentsline {subsection}{\numberline {50.24.1}Introduction}{492}{subsection.50.24.1}%
+\contentsline {subsection}{\numberline {50.24.2}Scope}{493}{subsection.50.24.2}%
+\contentsline {subsection}{\numberline {50.24.3}Notation}{494}{subsection.50.24.3}%
+\contentsline {subsection}{\numberline {50.24.4}Spacetime in Phase-Space}{495}{subsection.50.24.4}%
+\contentsline {subsection}{\numberline {50.24.5}Liouville Vector Field}{497}{subsection.50.24.5}%
+\contentsline {subsection}{\numberline {50.24.6}Vlasov Equation}{499}{subsection.50.24.6}%
+\contentsline {subsection}{\numberline {50.24.7}The Stress-Energy Tensor}{501}{subsection.50.24.7}%
+\contentsline {subsection}{\numberline {50.24.8}Complete Einstein--Vlasov system}{503}{subsection.50.24.8}%
+\contentsline {subsection}{\numberline {50.24.9}Symmetry Reduction}{505}{subsection.50.24.9}%
+\contentsline {subsection}{\numberline {50.24.10}Numerical Strategy}{506}{subsection.50.24.10}%
+\contentsline {subsection}{\numberline {50.24.11}Numerical problem}{507}{subsection.50.24.11}%
+\contentsline {section}{\numberline {50.25}Expanding Scovel--Weinstein decorated-particle model Structure Preserving Methods}{508}{section.50.25}%
+\contentsline {subsection}{\numberline {50.25.1}Introduction}{508}{subsection.50.25.1}%
+\contentsline {subsection}{\numberline {50.25.2}Scope}{509}{subsection.50.25.2}%
+\contentsline {subsection}{\numberline {50.25.3}Overview of Decorated Particle Model}{509}{subsection.50.25.3}%
+\contentsline {subsubsection}{\numberline {50.25.3.1}Reading the $k=3$ ansatz}{519}{subsubsection.50.25.3.1}%
+\contentsline {paragraph}{\numberline {50.25.3.1.1}What does a derivative of a delta function do?}{520}{paragraph.50.25.3.1.1}%
+\contentsline {paragraph}{\numberline {50.25.3.1.2}The particle average.}{521}{paragraph.50.25.3.1.2}%
+\contentsline {paragraph}{\numberline {50.25.3.1.3}A better set of names.}{522}{paragraph.50.25.3.1.3}%
+\contentsline {paragraph}{\numberline {50.25.3.1.4}A concrete example.}{522}{paragraph.50.25.3.1.4}%
+\contentsline {subsection}{\numberline {50.25.4}Scovel--Weinstein phase space moment model}{523}{subsection.50.25.4}%
+\contentsline {subsubsection}{\numberline {50.25.4.1}What has to be computed}{524}{subsubsection.50.25.4.1}%
+\contentsline {paragraph}{\numberline {50.25.4.1.1}Step 0: it is enough to check linear functionals.}{524}{paragraph.50.25.4.1.1}%
+\contentsline {paragraph}{\numberline {50.25.4.1.2}Step 1: what the gradient of the particle average looks like.}{525}{paragraph.50.25.4.1.2}%
+\contentsline {paragraph}{\numberline {50.25.4.1.3}Step 2: what the moments must do.}{525}{paragraph.50.25.4.1.3}%
+\contentsline {paragraph}{\numberline {50.25.4.1.4}Step 3: read off the matrix.}{526}{paragraph.50.25.4.1.4}%
+\contentsline {paragraph}{\numberline {50.25.4.1.5}The result.}{527}{paragraph.50.25.4.1.5}%
+\contentsline {paragraph}{\numberline {50.25.4.1.6}Does the Jacobi identity hold?}{527}{paragraph.50.25.4.1.6}%
+\contentsline {subsubsection}{\numberline {50.25.4.2}What the bracket is made of}{528}{subsubsection.50.25.4.2}%
+\contentsline {subsubsection}{\numberline {50.25.4.3}The general-$k$ bracket, and why $k=4$ and $k=5$ are no harder}{529}{subsubsection.50.25.4.3}%
+\contentsline {subsubsection}{\numberline {50.25.4.4}Conserved quantities: the Casimirs}{530}{subsubsection.50.25.4.4}%
+\contentsline {subsection}{\numberline {50.25.5}Equations of motion}{531}{subsection.50.25.5}%
+\contentsline {subsubsection}{\numberline {50.25.5.1}The reduced Hamiltonian}{531}{subsubsection.50.25.5.1}%
+\contentsline {subsubsection}{\numberline {50.25.5.2}Equations of motion, by two routes}{532}{subsubsection.50.25.5.2}%
+\contentsline {paragraph}{\numberline {50.25.5.2.1}Example: free streaming.}{534}{paragraph.50.25.5.2.1}%
+\contentsline {paragraph}{\numberline {50.25.5.2.2}Example: the harmonic oscillator.}{535}{paragraph.50.25.5.2.2}%
+\contentsline {subsubsection}{\numberline {50.25.5.3}Levels $2n-1$ and $2n$: a theorem, not an accident}{536}{subsubsection.50.25.5.3}%
+\contentsline {subsection}{\numberline {50.25.6}Initialization via Particle Moment Expansion}{537}{subsection.50.25.6}%
+\contentsline {paragraph}{\numberline {50.25.6.0.1}Shape of the cells.}{538}{paragraph.50.25.6.0.1}%
+\contentsline {subsection}{\numberline {50.25.7}Discretization in space and time}{538}{subsection.50.25.7}%
+\contentsline {subsubsection}{\numberline {50.25.7.1}Space: the field}{538}{subsubsection.50.25.7.1}%
+\contentsline {subsubsection}{\numberline {50.25.7.2}Time}{539}{subsubsection.50.25.7.2}%
+\contentsline {subsubsection}{\numberline {50.25.7.3}The reference}{540}{subsubsection.50.25.7.3}%
+\contentsline {subsection}{\numberline {50.25.8}Comparing Degrees of Freedom}{541}{subsection.50.25.8}%
+\contentsline {subsubsection}{\numberline {50.25.8.1}Model problem}{541}{subsubsection.50.25.8.1}%
+\contentsline {subsubsection}{\numberline {50.25.8.2}Code}{541}{subsubsection.50.25.8.2}%
+\contentsline {subsubsection}{\numberline {50.25.8.3}DOF--Accuracy}{542}{subsubsection.50.25.8.3}%
+\contentsline {subsubsection}{\numberline {50.25.8.4}DOF--Computational cost}{545}{subsubsection.50.25.8.4}%
+\contentsline {subsubsection}{\numberline {50.25.8.5}Conclusion}{546}{subsubsection.50.25.8.5}%
+\contentsline {section}{\numberline {50.26}Positive Mass Warp Drives and their Critiques}{547}{section.50.26}%
+\contentsline {subsection}{\numberline {50.26.1}Introduction}{548}{subsection.50.26.1}%
+\contentsline {subsection}{\numberline {50.26.2}Scope}{548}{subsection.50.26.2}%
+\contentsline {subsection}{\numberline {50.26.3}Lentz Warp Drive}{549}{subsection.50.26.3}%
+\contentsline {subsubsection}{\numberline {50.26.3.1}The Warp Drive Hyperbolic Differential Equation}{550}{subsubsection.50.26.3.1}%
+\contentsline {subsubsection}{\numberline {50.26.3.2}Lentz's Rhomboidal Source}{551}{subsubsection.50.26.3.2}%
+\contentsline {subsubsection}{\numberline {50.26.3.3}Lentz's Potential and the Energy Density Discrepancy}{555}{subsubsection.50.26.3.3}%
+\contentsline {subsection}{\numberline {50.26.4}Violations of the Weak Energy Condition for Lentz Warp Drives}{559}{subsection.50.26.4}%
+\contentsline {subsubsection}{\numberline {50.26.4.1}Properties of Hyperbolic Potential Warp Drives}{559}{subsubsection.50.26.4.1}%
+\contentsline {subsection}{\numberline {50.26.5}Generalizing Superluminal Warp Drives}{560}{subsection.50.26.5}%
+\contentsline {subsection}{\numberline {50.26.6}Subluminal Warp Drives}{561}{subsection.50.26.6}%
+\contentsline {section}{\numberline {50.27}ALE locally and globally divergence-free semi-implicit FV/DG scheme for ideal magnetohydrodynamics at all Mach and Alfvén numbers}{563}{section.50.27}%
+\contentsline {section}{\numberline {50.28}Scope}{565}{section.50.28}%
+\contentsline {section}{\numberline {50.29}Semi-Implicit FV/DG}{566}{section.50.29}%
+\contentsline {subsection}{\numberline {50.29.1}Governing Equations and Three-Way Flux Splitting}{566}{subsection.50.29.1}%
+\contentsline {subsection}{\numberline {50.29.2}Hybrid Spatial Discretization}{568}{subsection.50.29.2}%
+\contentsline {subsection}{\numberline {50.29.3}Temporal Discretization and Five-Stage Operator Splitting}{569}{subsection.50.29.3}%
+\contentsline {section}{\numberline {50.30}Arbitrary Lagrangian Eulerian}{571}{section.50.30}%
+\contentsline {subsection}{\numberline {50.30.1}Moving Mesh Kinematics and Exact Discrete GCL}{571}{subsection.50.30.1}%
+\contentsline {subsection}{\numberline {50.30.2}Why Naive Flux Subtraction Fails in a Hybrid Semi-Implicit Solver}{572}{subsection.50.30.2}%
+\contentsline {subsection}{\numberline {50.30.3}Geometric Formulation of the Global Divergence Constraint}{574}{subsection.50.30.3}%
+\contentsline {section}{\numberline {50.31}Putting It Together}{575}{section.50.31}%
+\contentsline {subsection}{\numberline {50.31.1}Target Mesh Velocity and Material-Only Relative CFL}{576}{subsection.50.31.1}%
+\contentsline {subsection}{\numberline {50.31.2}Moving Locally Solenoidal DG Basis and Exact Basis Time Derivatives}{576}{subsection.50.31.2}%
+\contentsline {subsection}{\numberline {50.31.3}Outer Picard Loop: Coupled Magnetic Wave and Constrained Mesh Motion}{578}{subsection.50.31.3}%
+\contentsline {subsection}{\numberline {50.31.4}Final Acoustic Stage and Exact Poynting Energy Balance}{582}{subsection.50.31.4}%
+\contentsline {subsection}{\numberline {50.31.5}Synchronized Moving-Mesh Richardson Extrapolation}{584}{subsection.50.31.5}%
+\contentsline {section}{\numberline {50.32}Results}{585}{section.50.32}%
+\contentsline {subsection}{\numberline {50.32.1}Analytical and Structural Verification Properties}{585}{subsection.50.32.1}%
+\contentsline {subsection}{\numberline {50.32.2}Validation Benchmark Suite and Quantitative Diagnostics}{586}{subsection.50.32.2}%
+\contentsline {section}{\numberline {50.33}Examing Time-Adaptive Isospectral Integration of Zeitlin-Euler Model}{588}{section.50.33}%
+\contentsline {chapter}{\numberline {51}GHMDH: Kerr black hole inside of Star}{589}{chapter.51}%
+\contentsline {section}{\numberline {51.1}Scope}{589}{section.51.1}%
+\contentsline {section}{\numberline {51.2}Stage 1: Vacuum Kerr Black Hole}{589}{section.51.2}%
+\contentsline {subsection}{\numberline {51.2.1}Initializing Values}{589}{subsection.51.2.1}%
+\contentsline {subsection}{\numberline {51.2.2}Hamiltonian Constraints}{590}{subsection.51.2.2}%
+\contentsline {subsection}{\numberline {51.2.3}Integration}{590}{subsection.51.2.3}%
+\contentsline {subsubsection}{\numberline {51.2.3.1}RK4}{590}{subsubsection.51.2.3.1}%
+\contentsline {subsubsection}{\numberline {51.2.3.2}RHS}{590}{subsubsection.51.2.3.2}%
+\contentsline {section}{\numberline {51.3}Theorizing about Hydrodynamics}{591}{section.51.3}%
+\contentsline {subsection}{\numberline {51.3.1}Initialization}{591}{subsection.51.3.1}%
+\contentsline {section}{\numberline {51.4}Orientation}{592}{section.51.4}%
+\contentsline {subsection}{\numberline {51.4.1}What this code is}{592}{subsection.51.4.1}%
+\contentsline {subsection}{\numberline {51.4.2}Why the design is shaped this way}{592}{subsection.51.4.2}%
+\contentsline {subsection}{\numberline {51.4.3}Quick start}{593}{subsection.51.4.3}%
+\contentsline {subsection}{\numberline {51.4.4}Repository map}{594}{subsection.51.4.4}%
+\contentsline {subsubsection}{\numberline {51.4.4.1}Core evolution path}{594}{subsubsection.51.4.4.1}%
+\contentsline {subsubsection}{\numberline {51.4.4.2}Not on the production path}{596}{subsubsection.51.4.4.2}%
+\contentsline {subsubsection}{\numberline {51.4.4.3}Tests and diagnostics}{597}{subsubsection.51.4.4.3}%
+\contentsline {section}{\numberline {51.5}The Physics}{597}{section.51.5}%
+\contentsline {subsection}{\numberline {51.5.1}From ADM to BSSN}{597}{subsection.51.5.1}%
+\contentsline {subsubsection}{\numberline {51.5.1.1}ADM}{597}{subsubsection.51.5.1.1}%
+\contentsline {subsubsection}{\numberline {51.5.1.2}The conformal split}{598}{subsubsection.51.5.1.2}%
+\contentsline {subsection}{\numberline {51.5.2}Constraints}{599}{subsection.51.5.2}%
+\contentsline {subsection}{\numberline {51.5.3}Gauge}{600}{subsection.51.5.3}%
+\contentsline {section}{\numberline {51.6}The Discretisation}{601}{section.51.6}%
+\contentsline {subsection}{\numberline {51.6.1}The grid}{601}{subsection.51.6.1}%
+\contentsline {subsection}{\numberline {51.6.2}The Cartoon method in full}{601}{subsection.51.6.2}%
+\contentsline {subsubsection}{\numberline {51.6.2.1}What is stored}{601}{subsubsection.51.6.2.1}%
+\contentsline {subsubsection}{\numberline {51.6.2.2}The radial interpolation}{602}{subsubsection.51.6.2.2}%
+\contentsline {subsubsection}{\numberline {51.6.2.3}Rotation}{602}{subsubsection.51.6.2.3}%
+\contentsline {subsection}{\numberline {51.6.3}Finite differences and the fallback cascade}{603}{subsection.51.6.3}%
+\contentsline {subsubsection}{\numberline {51.6.3.1}Every stencil in the code}{603}{subsubsection.51.6.3.1}%
+\contentsline {subsubsection}{\numberline {51.6.3.2}The fallback logic}{604}{subsubsection.51.6.3.2}%
+\contentsline {subsubsection}{\numberline {51.6.3.3}The variable mask contract}{605}{subsubsection.51.6.3.3}%
+\contentsline {section}{\numberline {51.7}Boundaries}{605}{section.51.7}%
+\contentsline {subsection}{\numberline {51.7.1}Inner: excision}{605}{subsection.51.7.1}%
+\contentsline {subsubsection}{\numberline {51.7.1.1}The mask}{605}{subsubsection.51.7.1.1}%
+\contentsline {subsubsection}{\numberline {51.7.1.2}The ghost fill}{606}{subsubsection.51.7.1.2}%
+\contentsline {subsubsection}{\numberline {51.7.1.3}Onion-peeling and the frozen snapshot}{607}{subsubsection.51.7.1.3}%
+\contentsline {subsubsection}{\numberline {51.7.1.4}Positivity enforcement}{608}{subsubsection.51.7.1.4}%
+\contentsline {subsubsection}{\numberline {51.7.1.5}The characteristic SAT}{608}{subsubsection.51.7.1.5}%
+\contentsline {subsection}{\numberline {51.7.2}Outer: Sommerfeld}{609}{subsection.51.7.2}%
+\contentsline {subsection}{\numberline {51.7.3}Time integration}{609}{subsection.51.7.3}%
+\contentsline {subsubsection}{\numberline {51.7.3.1}The timestep}{610}{subsubsection.51.7.3.1}%
+\contentsline {subsubsection}{\numberline {51.7.3.2}The algebraic projection}{610}{subsubsection.51.7.3.2}%
+\contentsline {section}{\numberline {51.8}Initial Data}{611}{section.51.8}%
+\contentsline {subsubsection}{\numberline {51.8.0.1}The conformal connection}{611}{subsubsection.51.8.0.1}%
+\contentsline {section}{\numberline {51.9}Constraints and Diagnostics}{612}{section.51.9}%
+\contentsline {subsection}{\numberline {51.9.1}The margin trap}{612}{subsection.51.9.1}%
+\contentsline {subsection}{\numberline {51.9.2}The near-mask band}{613}{subsection.51.9.2}%
+\contentsline {subsection}{\numberline {51.9.3}The diagnostic programs}{614}{subsection.51.9.3}%
+\contentsline {subsubsection}{\numberline {51.9.3.1}diagnose-ghost-accuracy}{614}{subsubsection.51.9.3.1}%
+\contentsline {subsubsection}{\numberline {51.9.3.2}diagnose-momentum-point}{615}{subsubsection.51.9.3.2}%
+\contentsline {subsubsection}{\numberline {51.9.3.3}diagnose-inner-boundary}{615}{subsubsection.51.9.3.3}%
+\contentsline {subsubsection}{\numberline {51.9.3.4}A methodological warning}{615}{subsubsection.51.9.3.4}%
+\contentsline {section}{\numberline {51.10}Build and Test}{616}{section.51.10}%
+\contentsline {subsection}{\numberline {51.10.1}The parity gate}{616}{subsection.51.10.1}%
+\contentsline {subsection}{\numberline {51.10.2}Sources must be listed in dependency order}{617}{subsection.51.10.2}%
+\contentsline {subsection}{\numberline {51.10.3}Environment overrides}{617}{subsection.51.10.3}%
+\contentsline {section}{\numberline {51.11}A Tour of Every File}{618}{section.51.11}%
+\contentsline {subsubsection}{\numberline {51.11.0.1}The first-order track}{620}{subsubsection.51.11.0.1}%
+\contentsline {subsection}{\numberline {51.11.1}SBP-SAT: why it is not finished}{621}{subsection.51.11.1}%
+\contentsline {section}{\numberline {51.12}Findings}{621}{section.51.12}%
+\contentsline {subsection}{\numberline {51.12.1}The failure}{621}{subsection.51.12.1}%
+\contentsline {subsection}{\numberline {51.12.2}What was established}{622}{subsection.51.12.2}%
+\contentsline {subsubsection}{\numberline {51.12.2.1}Negative results, all measured}{622}{subsubsection.51.12.2.1}%
+\contentsline {subsubsection}{\numberline {51.12.2.2}The live picture}{623}{subsubsection.51.12.2.2}%
+\contentsline {subsection}{\numberline {51.12.3}Excision order: a trade-off, not a win}{623}{subsection.51.12.3}%
+\contentsline {subsection}{\numberline {51.12.4}How this investigation went wrong, repeatedly}{624}{subsection.51.12.4}%
+\contentsline {section}{\numberline {51.13}Writing Your Own}{625}{section.51.13}%
+\contentsline {subsection}{\numberline {51.13.1}Where to start}{625}{subsection.51.13.1}%
+\contentsline {subsection}{\numberline {51.13.2}Design lessons worth stealing}{626}{subsection.51.13.2}%
+\contentsline {subsection}{\numberline {51.13.3}Where the physics is genuinely unfinished}{627}{subsection.51.13.3}%
+\contentsline {section}{\numberline {51.14}Deriving BSSN, and Why It Exists}{628}{section.51.14}%
+\contentsline {subsection}{\numberline {51.14.1}The failure of ADM in practice}{628}{subsection.51.14.1}%
+\contentsline {subsection}{\numberline {51.14.2}What the constraint propagation mechanism needs}{628}{subsection.51.14.2}%
+\contentsline {subsection}{\numberline {51.14.3}Where each BSSN piece comes from}{629}{subsection.51.14.3}%
+\contentsline {subsection}{\numberline {51.14.4}Why the code writes $\tilde {R}$ in connection form}{631}{subsection.51.14.4}%
+\contentsline {section}{\numberline {51.15}A Worked Example: the Cartoon Method}{632}{section.51.15}%
+\contentsline {subsection}{\numberline {51.15.1}The problem}{632}{subsection.51.15.1}%
+\contentsline {subsection}{\numberline {51.15.2}Step 1: establish the symmetry correctly}{632}{subsection.51.15.2}%
+\contentsline {subsection}{\numberline {51.15.3}Step 2: reduce to radius and interpolate}{633}{subsection.51.15.3}%
+\contentsline {subsection}{\numberline {51.15.4}Step 3: rotate by rank}{633}{subsection.51.15.4}%
+\contentsline {subsection}{\numberline {51.15.5}Step 4: validate, in this order}{634}{subsection.51.15.5}%
+\contentsline {section}{\numberline {51.16}Debugging Numerical Relativity Code}{634}{section.51.16}%
+\contentsline {subsection}{\numberline {51.16.1}Rule 1: verify the instrument before interpreting it}{635}{subsection.51.16.1}%
+\contentsline {subsection}{\numberline {51.16.2}Rule 2: cross-check against an independent truth}{635}{subsection.51.16.2}%
+\contentsline {subsection}{\numberline {51.16.3}Rule 3: check the order of accuracy you claim}{636}{subsection.51.16.3}%
+\contentsline {subsection}{\numberline {51.16.4}Rule 4: know which knobs are inert}{636}{subsection.51.16.4}%
+\contentsline {subsection}{\numberline {51.16.5}Rule 5: gates must be able to fail}{637}{subsection.51.16.5}%
+\contentsline {subsection}{\numberline {51.16.6}Rule 6: keep a dated findings log, including retractions}{637}{subsection.51.16.6}%
+\contentsline {subsection}{\numberline {51.16.7}Rule 7: restate the baseline whenever anything moves}{638}{subsection.51.16.7}%
+\contentsline {section}{\numberline {51.17}Where the Numbers Come From}{638}{section.51.17}%
+\contentsline {subsection}{\numberline {51.17.1}The baseline of record}{638}{subsection.51.17.1}%
+\contentsline {subsection}{\numberline {51.17.2}Lifetimes}{639}{subsection.51.17.2}%
+\contentsline {subsection}{\numberline {51.17.3}Near-mask measurements}{639}{subsection.51.17.3}%
+\contentsline {subsection}{\numberline {51.17.4}Driver worst-point locations, corrected filter}{639}{subsection.51.17.4}%
+\contentsline {section}{\numberline {51.18}Traps, Collected}{640}{section.51.18}%
+\contentsline {section}{\numberline {51.19}Environment Overrides and Reproduction}{641}{section.51.19}%
+\contentsline {paragraph}{\numberline {51.19.0.0.1}Environment.}{642}{paragraph.51.19.0.0.1}%
+\contentsline {chapter}{\numberline {52}ALE FV/DG MHD}{643}{chapter.52}%
+\contentsline {section}{\numberline {52.1}Notes on papers}{644}{section.52.1}%
+\contentsline {subsection}{\numberline {52.1.1}Notes on ALE}{644}{subsection.52.1.1}%
+\contentsline {section}{\numberline {52.2}Plan}{644}{section.52.2}%
+\contentsline {subsection}{\numberline {52.2.1}Peliminary}{644}{subsection.52.2.1}%
+\contentsline {section}{\numberline {52.3}Working on it}{645}{section.52.3}%
+\contentsline {subsection}{\numberline {52.3.1}Working Backwards, notes}{645}{subsection.52.3.1}%
+\contentsline {subsection}{\numberline {52.3.2}ALE numerical fluxes and complications}{647}{subsection.52.3.2}%
+\contentsline {subsubsection}{\numberline {52.3.2.1}Notes}{647}{subsubsection.52.3.2.1}%
+\contentsline {subsubsection}{\numberline {52.3.2.2}Ideas}{647}{subsubsection.52.3.2.2}%
+\contentsline {subsection}{\numberline {52.3.3}Updatable Global Divergence constraint}{648}{subsection.52.3.3}%
+\contentsline {subsection}{\numberline {52.3.4}Moving Mesh Geometry and Discrete Operator}{648}{subsection.52.3.4}%
+\contentsline {subsection}{\numberline {52.3.5}Locally Solenoidal DG Space on Moving Cells}{649}{subsection.52.3.5}%
+\contentsline {subsection}{\numberline {52.3.6}Corrected Semi-Implicit ALE Time-Step Algorithm ($t^n \to t^{n+1}$)}{649}{subsection.52.3.6}%
+\contentsline {subsubsection}{\numberline {52.3.6.1}Outer Picard Loop: Coupled Implicit Magnetic Wave and Constrained Mesh Motion}{650}{subsubsection.52.3.6.1}%
+\contentsline {subsubsection}{\numberline {52.3.6.2}Final Stage: Implicit Elliptic Pressure Solve and Conservative Updates (on $\mathbf {X}^{n+1}$)}{652}{subsubsection.52.3.6.2}%
+\contentsline {subsection}{\numberline {52.3.7}Structural Verification Properties}{653}{subsection.52.3.7}%
+\contentsline {section}{\numberline {52.4}Different Numerical Methods for Metriplectic Simulations}{654}{section.52.4}%
+\contentsline {chapter}{\numberline {53}DG CCSN}{655}{chapter.53}%
+\contentsline {section}{\numberline {53.1}Scope and goal}{655}{section.53.1}%
+\contentsline {section}{\numberline {53.2}Mathematical Model}{655}{section.53.2}%
+\contentsline {section}{\numberline {53.3}General DG}{656}{section.53.3}%
+\contentsline {section}{\numberline {53.4}My DG}{656}{section.53.4}%
+\contentsline {subsection}{\numberline {53.4.1}AI overview}{657}{subsection.53.4.1}%
+\contentsline {section}{\numberline {53.5}General Notes}{658}{section.53.5}%
+\contentsline {section}{\numberline {53.6}Results}{658}{section.53.6}%
+\contentsline {chapter}{\numberline {54}WarpDrive Collision}{659}{chapter.54}%
+\contentsline {section}{\numberline {54.1}Scope}{659}{section.54.1}%
+\contentsline {chapter}{\numberline {55}Projects for YouTube}{661}{chapter.55}%
+\contentsline {section}{\numberline {55.1}Planck Force on Earth}{661}{section.55.1}%
+\contentsline {section}{\numberline {55.2}Collapsing Universe}{661}{section.55.2}%
+\contentsline {section}{\numberline {55.3}Post-Newtonian Simulations}{661}{section.55.3}%
+\contentsline {subsection}{\numberline {55.3.1}General idea}{661}{subsection.55.3.1}%
+\contentsline {subsection}{\numberline {55.3.2}Notes on Brans-Dicke}{662}{subsection.55.3.2}%
+\contentsline {section}{\numberline {55.4}CCSN via DG}{662}{section.55.4}%
+\contentsline {chapter}{\numberline {56}The Eudaimonia Society}{663}{chapter.56}%
+\contentsline {section}{\numberline {56.1}Initial Exploration}{663}{section.56.1}%
+\contentsline {subsection}{\numberline {56.1.1}General Thoughts \& Scope}{663}{subsection.56.1.1}%
+\contentsline {subsubsection}{\numberline {56.1.1.1}Moral Development}{664}{subsubsection.56.1.1.1}%
+\contentsline {subsubsection}{\numberline {56.1.1.2}Intellectual Development}{664}{subsubsection.56.1.1.2}%
+\contentsline {subsubsection}{\numberline {56.1.1.3}Social Cohesion}{665}{subsubsection.56.1.1.3}%
+\contentsline {subsubsection}{\numberline {56.1.1.4}Social Impact}{665}{subsubsection.56.1.1.4}%
+\contentsline {subsection}{\numberline {56.1.2}First layer of Refinement}{665}{subsection.56.1.2}%
+\contentsline {subsection}{\numberline {56.1.3}Mission Statement}{665}{subsection.56.1.3}%
+\contentsline {subsection}{\numberline {56.1.4}Structure}{665}{subsection.56.1.4}%
+\contentsline {subsection}{\numberline {56.1.5}Meetings}{666}{subsection.56.1.5}%
+\contentsline {chapter}{\numberline {57}NEP}{667}{chapter.57}%
+\contentsline {section}{\numberline {57.1}Preliminary plans}{667}{section.57.1}%
+\contentsline {subsection}{\numberline {57.1.1}Second week}{667}{subsection.57.1.1}%
+\contentsline {subsubsection}{\numberline {57.1.1.1}Goals for next week}{667}{subsubsection.57.1.1.1}%
+\contentsline {subsubsection}{\numberline {57.1.1.2}Goal}{668}{subsubsection.57.1.1.2}%
+\contentsline {paragraph}{\numberline {57.1.1.2.1}Scope, Assumptions, and Decision Criteria}{669}{paragraph.57.1.1.2.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.1.1}The actual decision}{669}{subparagraph.57.1.1.2.1.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.1.2}Assumed propulsion architecture}{670}{subparagraph.57.1.1.2.1.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.1.3}Performance relations}{671}{subparagraph.57.1.1.2.1.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.1.4}What constitutes a good mission for this project?}{672}{subparagraph.57.1.1.2.1.4}%
+\contentsline {paragraph}{\numberline {57.1.1.2.2}Mission A: Atomic Clock in Mars Orbit}{672}{paragraph.57.1.1.2.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.2.1}Concept and potential purpose}{672}{subparagraph.57.1.1.2.2.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.2.2}Arguments in favor}{673}{subparagraph.57.1.1.2.2.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.2.3}Arguments against}{677}{subparagraph.57.1.1.2.2.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.2.4}Assessment}{680}{subparagraph.57.1.1.2.2.4}%
+\contentsline {paragraph}{\numberline {57.1.1.2.3}Mission B: Atomic Clock near Mars--Sun L1}{680}{paragraph.57.1.1.2.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.3.1}Clarifying the location}{680}{subparagraph.57.1.1.2.3.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.3.2}Arguments in favor}{681}{subparagraph.57.1.1.2.3.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.3.3}Arguments against}{683}{subparagraph.57.1.1.2.3.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.3.4}Assessment}{686}{subparagraph.57.1.1.2.3.4}%
+\contentsline {paragraph}{\numberline {57.1.1.2.4}Mars Orbit versus Mars--Sun L1}{686}{paragraph.57.1.1.2.4}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.4.1}The fundamental difference}{686}{subparagraph.57.1.1.2.4.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.4.2}A quantitative way to compare them}{687}{subparagraph.57.1.1.2.4.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.4.3}Recommended comparison experiment}{688}{subparagraph.57.1.1.2.4.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.4.4}Decision}{689}{subparagraph.57.1.1.2.4.4}%
+\contentsline {paragraph}{\numberline {57.1.1.2.5}Mission C: Mars Flyby}{689}{paragraph.57.1.1.2.5}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.5.1}Concept and mission objective}{689}{subparagraph.57.1.1.2.5.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.5.2}Arguments in favor}{690}{subparagraph.57.1.1.2.5.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.5.3}Arguments against}{692}{subparagraph.57.1.1.2.5.3}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.5.4}Assessment}{694}{subparagraph.57.1.1.2.5.4}%
+\contentsline {paragraph}{\numberline {57.1.1.2.6}Mission D: Mars Rover}{695}{paragraph.57.1.1.2.6}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.6.1}Concept and mission objective}{695}{subparagraph.57.1.1.2.6.1}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.6.2}Arguments in favor}{695}{subparagraph.57.1.1.2.6.2}%
+\contentsline {subparagraph}{\numberline {57.1.1.2.6.3}Arguments against}{698}{subparagraph.57.1.1.2.6.3}%
+\contentsline {subsection}{\numberline {57.1.2}Assessment}{701}{subsection.57.1.2}%
+\contentsline {paragraph}{\numberline {57.1.2.0.1}Cross-Mission Comparison}{701}{paragraph.57.1.2.0.1}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.1.1}Qualitative comparison}{701}{subparagraph.57.1.2.0.1.1}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.1.2}The four missions answer different questions}{703}{subparagraph.57.1.2.0.1.2}%
+\contentsline {paragraph}{\numberline {57.1.2.0.2}Recommended Quantitative Evaluation}{704}{paragraph.57.1.2.0.2}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.1}Step 1: Define the mission requirements}{704}{subparagraph.57.1.2.0.2.1}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.2}Step 2: Build a baseline mass budget}{705}{subparagraph.57.1.2.0.2.2}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.3}Step 3: Compute first-order propulsion requirements}{705}{subparagraph.57.1.2.0.2.3}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.4}Step 4: Model the trajectory at an appropriate fidelity}{706}{subparagraph.57.1.2.0.2.4}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.5}Step 5: Compare against a credible alternative}{707}{subparagraph.57.1.2.0.2.5}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.2.6}Step 6: Tie the mission to the thruster design}{708}{subparagraph.57.1.2.0.2.6}%
+\contentsline {paragraph}{\numberline {57.1.2.0.3}Final Recommendation}{709}{paragraph.57.1.2.0.3}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.3.1}If the priority is a clear mission justification}{709}{subparagraph.57.1.2.0.3.1}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.3.2}If the priority is a more novel navigation study}{709}{subparagraph.57.1.2.0.3.2}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.3.3}If the priority is a focused trajectory project}{709}{subparagraph.57.1.2.0.3.3}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.3.4}If the priority is an exploration mission}{710}{subparagraph.57.1.2.0.3.4}%
+\contentsline {subparagraph}{\numberline {57.1.2.0.3.5}Overall conclusion}{710}{subparagraph.57.1.2.0.3.5}%
+\contentsline {subsection}{\numberline {57.1.3}TODO Oct 22}{714}{subsection.57.1.3}%
+\contentsline {subsubsection}{\numberline {57.1.3.1}MPD}{714}{subsubsection.57.1.3.1}%
+\contentsline {subsubsection}{\numberline {57.1.3.2}Hall}{715}{subsubsection.57.1.3.2}%
+\contentsline {subsubsection}{\numberline {57.1.3.3}Propellant Decision Matrix}{716}{subsubsection.57.1.3.3}%
+\contentsline {subsubsection}{\numberline {57.1.3.4}Sub-type Thruster}{717}{subsubsection.57.1.3.4}%
+\contentsline {subsubsection}{\numberline {57.1.3.5}Sub-subteam}{718}{subsubsection.57.1.3.5}%
+\contentsline {subsection}{\numberline {57.1.4}Plasma Codes}{718}{subsection.57.1.4}%
+\contentsline {subsection}{\numberline {57.1.5}Geometry codes}{718}{subsection.57.1.5}%
+\contentsline {subsection}{\numberline {57.1.6}Tylos Notes}{718}{subsection.57.1.6}%
+\contentsline {subsection}{\numberline {57.1.7}Dr. O'leary}{719}{subsection.57.1.7}%
+\contentsline {subsubsection}{\numberline {57.1.7.1}Thruster testing information}{719}{subsubsection.57.1.7.1}%
+\contentsline {section}{\numberline {57.2}Design}{719}{section.57.2}%
+\contentsline {section}{\numberline {57.3}Optimization}{719}{section.57.3}%
+\contentsline {section}{\numberline {57.4}Teachings}{719}{section.57.4}%
+\contentsline {subsection}{\numberline {57.4.1}Numerics}{719}{subsection.57.4.1}%
+\contentsline {subsection}{\numberline {57.4.2}Plasma Physics}{720}{subsection.57.4.2}%
+\contentsline {chapter}{\numberline {58}Story}{721}{chapter.58}%
+\contentsline {section}{\numberline {58.1}Plasma thingy}{721}{section.58.1}%
+\contentsline {section}{\numberline {58.2}Scope and Concept}{721}{section.58.2}%
+\contentsline {section}{\numberline {58.3}Characters}{721}{section.58.3}%
+\contentsline {subsection}{\numberline {58.3.1}POV Characters}{721}{subsection.58.3.1}%
+\contentsline {subsubsection}{\numberline {58.3.1.1}Idea for POV characters}{721}{subsubsection.58.3.1.1}%
+\contentsline {subsubsection}{\numberline {58.3.1.2}Dr. John Jackson, 32}{722}{subsubsection.58.3.1.2}%
+\contentsline {subsubsection}{\numberline {58.3.1.3}Dr. Marcus Venn, 46}{722}{subsubsection.58.3.1.3}%
+\contentsline {subsubsection}{\numberline {58.3.1.4}Commander Achilles Johnson}{723}{subsubsection.58.3.1.4}%
+\contentsline {subsubsection}{\numberline {58.3.1.5}Secretary Of Energy Dr. John Cram*}{723}{subsubsection.58.3.1.5}%
+\contentsline {subsubsection}{\numberline {58.3.1.6}Dr. Martin Palmer}{723}{subsubsection.58.3.1.6}%
+\contentsline {section}{\numberline {58.4}Plot}{724}{section.58.4}%
+\contentsline {section}{\numberline {58.5}AI Short story}{724}{section.58.5}%
+\contentsline {section}{\numberline {58.6}Character(s)}{724}{section.58.6}%
+\contentsline {subsection}{\numberline {58.6.1}Axiom}{724}{subsection.58.6.1}%
+\contentsline {section}{\numberline {58.7}Plot}{724}{section.58.7}%
+\contentsline {chapter}{\numberline {59}Random Small stuff}{725}{chapter.59}%
+\contentsline {section}{\numberline {59.1}Singularity Formulation in 3D Euler and Nonuniqueness in unforced 3D Navier-Stokes}{725}{section.59.1}%
+\contentsline {part}{IV\hspace {1em}Essays}{727}{part.4}%
+\contentsline {chapter}{\numberline {60}Introduction}{729}{chapter.60}%
+\contentsline {chapter}{\numberline {61}Post-Surgery}{731}{chapter.61}%
+\contentsline {section}{\numberline {61.1}Overview}{731}{section.61.1}%
+\contentsline {section}{\numberline {61.2}1/9/2026 Essay: Cultivation in Degregation}{731}{section.61.2}%
+\contentsline {section}{\numberline {61.3}3/../2026: New Beginnings and Failures}{733}{section.61.3}%
+\contentsline {chapter}{\numberline {62}Metaphysics}{735}{chapter.62}%
+\contentsline {section}{\numberline {62.1}Scientific Materialism and God}{735}{section.62.1}%
+\contentsline {section}{\numberline {62.2}Scientific Realism vs Anti-realism}{737}{section.62.2}%
+\contentsline {section}{\numberline {62.3}Causality}{737}{section.62.3}%
+\contentsline {section}{\numberline {62.4}Divine Law Theory of Causation}{743}{section.62.4}%
+\contentsline {section}{\numberline {62.5}Material, Immaterial, and Reality itself}{743}{section.62.5}%
+\contentsline {section}{\numberline {62.6}Identity}{744}{section.62.6}%
+\contentsline {section}{\numberline {62.7}SpaceTime}{745}{section.62.7}%
+\contentsline {section}{\numberline {62.8}Interpretation of Quantum Mechanics}{746}{section.62.8}%
+\contentsline {section}{\numberline {62.9}*Other Questions in the MetaPhysics of Quantum Mechanics}{749}{section.62.9}%
+\contentsline {section}{\numberline {62.10}Quantum Consciousness, \\ Arminianism, Super-Gödel \\ thinking, OR Orch, why I even decided to write this book, and how long can I make the title for a section within a chapter}{750}{section.62.10}%
+\contentsline {section}{\numberline {62.11}Compatibilist Free Will}{753}{section.62.11}%
+\contentsline {section}{\numberline {62.12}*Super-determinism, semi-determinism, Retro-causality, and Chaos theory}{753}{section.62.12}%
+\contentsline {section}{\numberline {62.13}Role of God}{753}{section.62.13}%
+\contentsline {section}{\numberline {62.14}Post-Axiomatic Nature of God}{754}{section.62.14}%
+\contentsline {section}{\numberline {62.15}Metaphysics of cosmology}{755}{section.62.15}%
+\contentsline {section}{\numberline {62.16}Ontology of Information and Entropy}{756}{section.62.16}%
+\contentsline {section}{\numberline {62.17}Dualism}{757}{section.62.17}%
+\contentsline {section}{\numberline {62.18}The Problem of the one-way speed of light}{757}{section.62.18}%
+\contentsline {subsection}{\numberline {62.18.1}*Phase-space and the Euclidean Mind}{759}{subsection.62.18.1}%
+\contentsline {section}{\numberline {62.19}*Ontology of Numbers}{759}{section.62.19}%
+\contentsline {section}{\numberline {62.20}Reality and the Abstract}{759}{section.62.20}%
+\contentsline {section}{\numberline {62.21}Dialects' Critique of Relativity}{759}{section.62.21}%
+\contentsline {section}{\numberline {62.22}Structure as Fundamental}{762}{section.62.22}%
+\contentsline {chapter}{\numberline {63}Epistemology}{763}{chapter.63}%
+\contentsline {section}{\numberline {63.1}Limited Objectivism}{763}{section.63.1}%
+\contentsline {section}{\numberline {63.2}Consciousness and Reality}{764}{section.63.2}%
+\contentsline {section}{\numberline {63.3}Nature and Validation of Axioms}{766}{section.63.3}%
+\contentsline {section}{\numberline {63.4}Non-infinite Definition of words and Axiomatic Semantics}{767}{section.63.4}%
+\contentsline {section}{\numberline {63.5}Induction \& Deduction}{767}{section.63.5}%
+\contentsline {section}{\numberline {63.6}The Problem of Induction}{768}{section.63.6}%
+\contentsline {chapter}{\numberline {64}Ethics}{769}{chapter.64}%
+\contentsline {section}{\numberline {64.1}Introduction to ethics}{769}{section.64.1}%
+\contentsline {section}{\numberline {64.2}Virtue Ethics}{770}{section.64.2}%
+\contentsline {section}{\numberline {64.3}Stewardship}{772}{section.64.3}%
+\contentsline {section}{\numberline {64.4}Categorical Good}{773}{section.64.4}%
+\contentsline {section}{\numberline {64.5}Cardinal Virtues}{774}{section.64.5}%
+\contentsline {section}{\numberline {64.6}*Salient Virtues}{775}{section.64.6}%
+\contentsline {section}{\numberline {64.7}The Philotimic Virtue}{775}{section.64.7}%
+\contentsline {section}{\numberline {64.8}*The Internal Promise and Dignity}{777}{section.64.8}%
+\contentsline {section}{\numberline {64.9}Good Life and Eternal Struggle}{777}{section.64.9}%
+\contentsline {section}{\numberline {64.10}*Personal Virtues, Values, and God's Morality}{778}{section.64.10}%
+\contentsline {section}{\numberline {64.11}Intentions}{778}{section.64.11}%
+\contentsline {section}{\numberline {64.12}*Morality and Religion}{779}{section.64.12}%
+\contentsline {section}{\numberline {64.13}*The Ethics of Knowledge}{779}{section.64.13}%
+\contentsline {section}{\numberline {64.14}Recursive Connection of Civilization \& Virtue}{779}{section.64.14}%
+\contentsline {subsection}{\numberline {64.14.1}*Social Rules and Morality}{780}{subsection.64.14.1}%
+\contentsline {subsection}{\numberline {64.14.2}*Culture as Moral Education}{780}{subsection.64.14.2}%
+\contentsline {subsection}{\numberline {64.14.3}Intensity of Duty*}{780}{subsection.64.14.3}%
+\contentsline {section}{\numberline {64.15}Morality in the End of the World}{781}{section.64.15}%
+\contentsline {section}{\numberline {64.16}Social Community and Demonstration}{781}{section.64.16}%
+\contentsline {paragraph}{\numberline {64.16.0.0.1}Professional lens}{781}{paragraph.64.16.0.0.1}%
+\contentsline {chapter}{\numberline {65}Personal Philosophy}{785}{chapter.65}%
+\contentsline {section}{\numberline {65.1}*God as Foundation}{785}{section.65.1}%
+\contentsline {section}{\numberline {65.2}Will as Identity}{785}{section.65.2}%
+\contentsline {section}{\numberline {65.3}*Fanatical Ethics}{787}{section.65.3}%
+\contentsline {section}{\numberline {65.4}The Duty as an Actor}{787}{section.65.4}%
+\contentsline {section}{\numberline {65.5}*The Aesthetic Pursuit of Truth}{787}{section.65.5}%
+\contentsline {chapter}{\numberline {66}Personal-Analysis}{789}{chapter.66}%
+\contentsline {section}{\numberline {66.1}Introduction}{789}{section.66.1}%
+\contentsline {section}{\numberline {66.2}Disgrace and Pride}{789}{section.66.2}%
+\contentsline {section}{\numberline {66.3}On Ayn Rand}{793}{section.66.3}%
+\contentsline {section}{\numberline {66.4}On the Pursuit of Thought}{795}{section.66.4}%
+\contentsline {section}{\numberline {66.5}Nietzsche's Sovereign Man and Morality}{796}{section.66.5}%
+\contentsline {section}{\numberline {66.6}Half-Growth and Half-Death}{798}{section.66.6}%
+\contentsline {section}{\numberline {66.7}Lack of Aesthetic}{802}{section.66.7}%
+\contentsline {section}{\numberline {66.8}Boredom}{802}{section.66.8}%
+\contentsline {section}{\numberline {66.9}Why Physics}{804}{section.66.9}%
+\contentsline {section}{\numberline {66.10}Lack of Resistance}{805}{section.66.10}%
+\contentsline {section}{\numberline {66.11}Am I Misanthropic?*}{806}{section.66.11}%
+\contentsline {section}{\numberline {66.12}Depth of Feeling}{806}{section.66.12}%
+\contentsline {section}{\numberline {66.13}Language Usage*}{807}{section.66.13}%
+\contentsline {section}{\numberline {66.14}Euphesus*}{809}{section.66.14}%
+\contentsline {chapter}{\numberline {67}Self-Authorship}{813}{chapter.67}%
+\contentsline {section}{\numberline {67.1}Scope and Understanding}{813}{section.67.1}%
+\contentsline {section}{\numberline {67.2}Ideals of Becoming}{814}{section.67.2}%
+\contentsline {subsection}{\numberline {67.2.1}Overview of Virtues}{814}{subsection.67.2.1}%
+\contentsline {paragraph}{\numberline {67.2.1.0.1}Intellectual Virtues}{814}{paragraph.67.2.1.0.1}%
+\contentsline {chapter}{\numberline {68}Philotimic}{817}{chapter.68}%
+\contentsline {section}{\numberline {68.1}Intro}{817}{section.68.1}%
+\contentsline {section}{\numberline {68.2}Overview}{817}{section.68.2}%
+\contentsline {paragraph}{\numberline {68.2.0.0.1}Self-Perfection}{817}{paragraph.68.2.0.0.1}%
+\contentsline {paragraph}{\numberline {68.2.0.0.2}Outward image}{818}{paragraph.68.2.0.0.2}%
+\contentsline {paragraph}{\numberline {68.2.0.0.3}Speech, Vocabulary, Diction, and Rhetoric}{818}{paragraph.68.2.0.0.3}%
+\contentsline {paragraph}{\numberline {68.2.0.0.4}Academic Communication}{818}{paragraph.68.2.0.0.4}%
+\contentsline {paragraph}{\numberline {68.2.0.0.5}Assumptions and Cognative Habits}{819}{paragraph.68.2.0.0.5}%
+\contentsline {paragraph}{\numberline {68.2.0.0.6}Bayes Reasoning}{819}{paragraph.68.2.0.0.6}%
+\contentsline {paragraph}{\numberline {68.2.0.0.7}Meta-analysis}{819}{paragraph.68.2.0.0.7}%
+\contentsline {paragraph}{\numberline {68.2.0.0.8}Attention}{819}{paragraph.68.2.0.0.8}%
+\contentsline {paragraph}{\numberline {68.2.0.0.9}Observational awarness}{820}{paragraph.68.2.0.0.9}%
+\contentsline {paragraph}{\numberline {68.2.0.0.10}Leadership}{820}{paragraph.68.2.0.0.10}%
+\contentsline {paragraph}{\numberline {68.2.0.0.11}Dealines}{820}{paragraph.68.2.0.0.11}%
+\contentsline {paragraph}{\numberline {68.2.0.0.12}Body Language}{820}{paragraph.68.2.0.0.12}%
+\contentsline {paragraph}{\numberline {68.2.0.0.13}Memory}{820}{paragraph.68.2.0.0.13}%
+\contentsline {paragraph}{\numberline {68.2.0.0.14}Desicion making}{820}{paragraph.68.2.0.0.14}%
+\contentsline {paragraph}{\numberline {68.2.0.0.15}Teaching}{820}{paragraph.68.2.0.0.15}%
+\contentsline {paragraph}{\numberline {68.2.0.0.16}Schedule}{820}{paragraph.68.2.0.0.16}%
+\contentsline {paragraph}{\numberline {68.2.0.0.17}Humor}{821}{paragraph.68.2.0.0.17}%
+\contentsline {paragraph}{\numberline {68.2.0.0.18}Writing}{821}{paragraph.68.2.0.0.18}%
+\contentsline {paragraph}{\numberline {68.2.0.0.19}Socratic Dialog}{821}{paragraph.68.2.0.0.19}%
+\contentsline {section}{\numberline {68.3}Doing it}{821}{section.68.3}%
+\contentsline {subsection}{\numberline {68.3.1}9/21/26}{821}{subsection.68.3.1}%
+\contentsline {subsubsection}{\numberline {68.3.1.1}Morning Outlook}{821}{subsubsection.68.3.1.1}%
+\contentsline {subsubsection}{\numberline {68.3.1.2}Notes}{822}{subsubsection.68.3.1.2}%
+\contentsline {subsubsection}{\numberline {68.3.1.3}Review of the Day}{822}{subsubsection.68.3.1.3}%
+\contentsline {chapter}{\numberline {69}The Structure of Motion: A Philosophical Journey Through Hamiltonian Mechanics}{823}{chapter.69}%
+\contentsline {section}{\numberline {69.1}Introduction}{823}{section.69.1}%
+\contentsline {subsection}{\numberline {69.1.1}Physical Reality and Frameworks}{824}{subsection.69.1.1}%
+\contentsline {subsection}{\numberline {69.1.2}Philosophical Context*}{825}{subsection.69.1.2}%
+\contentsline {subsection}{\numberline {69.1.3}Notion of Time, States, and Trajectories}{826}{subsection.69.1.3}%
+\contentsline {subsection}{\numberline {69.1.4}Introduction to Phase Space}{827}{subsection.69.1.4}%
+\contentsline {subsection}{\numberline {69.1.5}Teleology vs Causality}{827}{subsection.69.1.5}%
+\contentsline {subsection}{\numberline {69.1.6}Role of Variational Principles in Mechanics}{828}{subsection.69.1.6}%
+\contentsline {section}{\numberline {69.2}Axiomatic Mechanics}{828}{section.69.2}%
+\contentsline {subsection}{\numberline {69.2.1}Axiomatic Derivation of ... }{828}{subsection.69.2.1}%
+\contentsline {subsubsection}{\numberline {69.2.1.1}Introduction}{828}{subsubsection.69.2.1.1}%
+\contentsline {subsubsection}{\numberline {69.2.1.2}Axiom of Real numbers}{829}{subsubsection.69.2.1.2}%
+\contentsline {subsubsection}{\numberline {69.2.1.3}Axiom of Euclidean Geometry}{829}{subsubsection.69.2.1.3}%
+\contentsline {subsubsection}{\numberline {69.2.1.4}Axiom of Set Theory (Basic)}{830}{subsubsection.69.2.1.4}%
+\contentsline {subsubsection}{\numberline {69.2.1.5}Axiom of Calculus (Differential and Integral Calculus)}{830}{subsubsection.69.2.1.5}%
+\contentsline {subsubsection}{\numberline {69.2.1.6}Axioms of Variational Calculus}{831}{subsubsection.69.2.1.6}%
+\contentsline {subsubsection}{\numberline {69.2.1.7}Axioms of Linear Algebra (Basic)}{831}{subsubsection.69.2.1.7}%
+\contentsline {subsubsection}{\numberline {69.2.1.8}Axioms of Variational Calculus}{832}{subsubsection.69.2.1.8}%
+\contentsline {subsubsection}{\numberline {69.2.1.9}Physical Assumptions (Not Strictly Mathematical Axioms)}{832}{subsubsection.69.2.1.9}%
+\contentsline {subsection}{\numberline {69.2.2}Axiomatic Derivation of Hamiltonian Mechanics}{833}{subsection.69.2.2}%
+\contentsline {subsection}{\numberline {69.2.3}*Hamiltonian Mechanics ad a Geometric Theory}{835}{subsection.69.2.3}%
+\contentsline {subsection}{\numberline {69.2.4}*Poisson Brackets and the Algebra of Dynamics}{835}{subsection.69.2.4}%
+\contentsline {subsection}{\numberline {69.2.5}*Canonical Transformations: Symmetry, Simplicity, an Structure}{835}{subsection.69.2.5}%
+\contentsline {section}{\numberline {69.3}Philosophical Implications*}{835}{section.69.3}%
+\contentsline {subsection}{\numberline {69.3.1}*Time in Essence}{835}{subsection.69.3.1}%
+\contentsline {subsection}{\numberline {69.3.2}*Hamiltonian Constraints and the Problem with Time}{835}{subsection.69.3.2}%
+\contentsline {subsection}{\numberline {69.3.3}Noether's Theorem}{835}{subsection.69.3.3}%
+\contentsline {subsubsection}{\numberline {69.3.3.1}*Ontolological Priority of Symmetry}{835}{subsubsection.69.3.3.1}%
+\contentsline {subsubsection}{\numberline {69.3.3.2}Laws as Autonomous Structures}{836}{subsubsection.69.3.3.2}%
+\contentsline {subsubsection}{\numberline {69.3.3.3}The Continual Definition of Energy}{836}{subsubsection.69.3.3.3}%
+\contentsline {subsubsection}{\numberline {69.3.3.4}Nature of Time}{836}{subsubsection.69.3.3.4}%
+\contentsline {section}{\numberline {69.4}Modern Hamiltonian}{836}{section.69.4}%
+\contentsline {subsection}{\numberline {69.4.1}Modern Research}{836}{subsection.69.4.1}%
+\contentsline {subsubsection}{\numberline {69.4.1.1}*Hamiltonian Formulation in Plasma Physics}{836}{subsubsection.69.4.1.1}%
+\contentsline {subsubsection}{\numberline {69.4.1.2}*Hamiltonian and Metriplectic Mechanics}{836}{subsubsection.69.4.1.2}%
+\contentsline {subsubsection}{\numberline {69.4.1.3}*Symplectic Integrators: Preserving the Structure of Nature}{836}{subsubsection.69.4.1.3}%
+\contentsline {subsubsection}{\numberline {69.4.1.4}*HNNN(Hamiltonian Neural Networks)}{836}{subsubsection.69.4.1.4}%
+\contentsline {subsection}{\numberline {69.4.2}Fun Mess Around}{836}{subsection.69.4.2}%
+\contentsline {subsubsection}{\numberline {69.4.2.1}Non-Canonical Poisson Brackets}{836}{subsubsection.69.4.2.1}%
+\contentsline {chapter}{\numberline {70}Dialog}{839}{chapter.70}%
+\contentsline {section}{\numberline {70.1}Introduction and Scope}{839}{section.70.1}%
+\contentsline {section}{\numberline {70.2}Politics}{839}{section.70.2}%
+\contentsline {paragraph}{\numberline {70.2.0.0.1}AI is a Net Positive*}{839}{paragraph.70.2.0.0.1}%
+\contentsline {section}{\numberline {70.3}Personal}{839}{section.70.3}%
+\contentsline {paragraph}{\numberline {70.3.0.0.1}Who Should I Become(part 1, Broad)}{839}{paragraph.70.3.0.0.1}%
+\contentsline {paragraph}{\numberline {70.3.0.0.2}What I wish to research and why}{843}{paragraph.70.3.0.0.2}%
+\contentsline {paragraph}{\numberline {70.3.0.0.3}What to do in fog}{843}{paragraph.70.3.0.0.3}%
+\contentsline {paragraph}{\numberline {70.3.0.0.4}My use of AI}{844}{paragraph.70.3.0.0.4}%
+\contentsline {section}{\numberline {70.4}Philosophy}{844}{section.70.4}%
+\contentsline {paragraph}{\numberline {70.4.0.0.1}The Paradox of Absolute Altruism}{844}{paragraph.70.4.0.0.1}%
+\contentsline {section}{\numberline {70.5}Physics}{845}{section.70.5}%
+\contentsline {paragraph}{\numberline {70.5.0.0.1}The Laws of Physics are the same everywhere}{845}{paragraph.70.5.0.0.1}%
+\contentsline {paragraph}{\numberline {70.5.0.0.2}Computational Models and their Accuracy*}{849}{paragraph.70.5.0.0.2}%
+\contentsline {paragraph}{\numberline {70.5.0.0.3}Further Development in Structural preserving methods}{849}{paragraph.70.5.0.0.3}%
+\contentsline {paragraph}{\numberline {70.5.0.0.4}Explaining Gravitational Waves}{849}{paragraph.70.5.0.0.4}%
+\contentsline {section}{\numberline {70.6}Mathematics}{851}{section.70.6}%
+\contentsline {section}{\numberline {70.7}Research Culture}{851}{section.70.7}%
+\contentsline {section}{\numberline {70.8}Broader Culture}{851}{section.70.8}%
+\contentsline {section}{\numberline {70.9}General Conversing}{851}{section.70.9}%
+\contentsline {chapter}{\numberline {71}Clarification}{853}{chapter.71}%
+\contentsline {section}{\numberline {71.1}Scope and Purpose}{853}{section.71.1}%
+\contentsline {section}{\numberline {71.2}Physics}{853}{section.71.2}%
+\contentsline {section}{\numberline {71.3}Math}{853}{section.71.3}%
+\contentsline {paragraph}{\numberline {71.3.0.0.1}Multilinear}{853}{paragraph.71.3.0.0.1}%
+\contentsline {chapter}{\numberline {72}Random Stuff}{855}{chapter.72}%
+\contentsline {section}{\numberline {72.1}Euphesus, Continuation}{855}{section.72.1}%
+\contentsline {subsection}{\numberline {72.1.1}Anaysis of the Person}{855}{subsection.72.1.1}%
+\contentsline {section}{\numberline {72.2}In Defense of Logical Fallacies}{857}{section.72.2}%
+\contentsline {part}{V\hspace {1em}Journaling}{859}{part.5}%
+\contentsline {chapter}{\numberline {73}*Introduction}{861}{chapter.73}%
+\contentsline {chapter}{\numberline {74}Plans}{863}{chapter.74}%
+\contentsline {section}{\numberline {74.1}Now}{863}{section.74.1}%
+\contentsline {subsection}{\numberline {74.1.1}Self-Education}{863}{subsection.74.1.1}%
+\contentsline {subsection}{\numberline {74.1.2}Research}{867}{subsection.74.1.2}%
+\contentsline {subsection}{\numberline {74.1.3}Other activities}{869}{subsection.74.1.3}%
+\contentsline {section}{\numberline {74.2}Pre-University}{870}{section.74.2}%
+\contentsline {subsection}{\numberline {74.2.1}Independent Learning}{870}{subsection.74.2.1}%
+\contentsline {section}{\numberline {74.3}Undergrad}{870}{section.74.3}%
+\contentsline {subsection}{\numberline {74.3.1}Classes}{870}{subsection.74.3.1}%
+\contentsline {subsubsection}{\numberline {74.3.1.1}Requirments}{870}{subsubsection.74.3.1.1}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.1}General}{870}{subsubsubsection.74.3.1.1.1}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.2}Academic Physics Major}{871}{subsubsubsection.74.3.1.1.2}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.3}Applied Maths Major}{872}{subsubsubsection.74.3.1.1.3}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.4}Computer Science Minor}{873}{subsubsubsection.74.3.1.1.4}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.5}Electives}{873}{subsubsubsection.74.3.1.1.5}%
+\contentsline {subsubsubsection}{\numberline {74.3.1.1.6}Total}{874}{subsubsubsection.74.3.1.1.6}%
+\contentsline {subsubsection}{\numberline {74.3.1.2}Schedule}{876}{subsubsection.74.3.1.2}%
+\contentsline {subsubsection}{\numberline {74.3.1.3}First Year}{877}{subsubsection.74.3.1.3}%
+\contentsline {subsubsection}{\numberline {74.3.1.4}Second Year}{877}{subsubsection.74.3.1.4}%
+\contentsline {subsubsection}{\numberline {74.3.1.5}Third year}{878}{subsubsection.74.3.1.5}%
+\contentsline {subsubsection}{\numberline {74.3.1.6}Fourth year}{879}{subsubsection.74.3.1.6}%
+\contentsline {subsubsection}{\numberline {74.3.1.7}Others}{879}{subsubsection.74.3.1.7}%
+\contentsline {subsubsection}{\numberline {74.3.1.8}Possible summer}{880}{subsubsection.74.3.1.8}%
+\contentsline {subsection}{\numberline {74.3.2}Goals for the first three weeks}{880}{subsection.74.3.2}%
+\contentsline {subsection}{\numberline {74.3.3}First Week}{882}{subsection.74.3.3}%
+\contentsline {subsection}{\numberline {74.3.4}Second Semester}{882}{subsection.74.3.4}%
+\contentsline {subsubsection}{\numberline {74.3.4.1}Classes}{882}{subsubsection.74.3.4.1}%
+\contentsline {subsubsection}{\numberline {74.3.4.2}Updated four year schedule}{884}{subsubsection.74.3.4.2}%
+\contentsline {subsubsection}{\numberline {74.3.4.3}Schedule}{884}{subsubsection.74.3.4.3}%
+\contentsline {subsubsection}{\numberline {74.3.4.4}First Year}{884}{subsubsection.74.3.4.4}%
+\contentsline {subsubsection}{\numberline {74.3.4.5}Second Year}{884}{subsubsection.74.3.4.5}%
+\contentsline {subsection}{\numberline {74.3.5}Winter Break}{885}{subsection.74.3.5}%
+\contentsline {chapter}{\numberline {75}Schedule Templates}{887}{chapter.75}%
+\contentsline {section}{\numberline {75.1}Preliminary Semester 1}{887}{section.75.1}%
+\contentsline {chapter}{\numberline {76}Journal}{893}{chapter.76}%
+\contentsline {section}{\numberline {76.1}2025-11-27}{893}{section.76.1}%
+\contentsline {section}{\numberline {76.2}Emacs}{893}{section.76.2}%
+\contentsline {section}{\numberline {76.3}2025-11-29}{894}{section.76.3}%
+\contentsline {section}{\numberline {76.4}Axiom}{894}{section.76.4}%
+\contentsline {section}{\numberline {76.5}Emacs}{894}{section.76.5}%
+\contentsline {section}{\numberline {76.6}Media}{895}{section.76.6}%
+\contentsline {subsection}{\numberline {76.6.1}Zettelkasten}{895}{subsection.76.6.1}%
+\contentsline {section}{\numberline {76.7}2025-12-03}{895}{section.76.7}%
+\contentsline {section}{\numberline {76.8}Links to Book Chapters}{895}{section.76.8}%
+\contentsline {section}{\numberline {76.9}Emacs}{895}{section.76.9}%
+\contentsline {subsection}{\numberline {76.9.1}Emacs updates}{895}{subsection.76.9.1}%
+\contentsline {subsection}{\numberline {76.9.2}Emacs vs Vim}{895}{subsection.76.9.2}%
+\contentsline {subsection}{\numberline {76.9.3}Org vs Tex}{896}{subsection.76.9.3}%
+\contentsline {subsection}{\numberline {76.9.4}Future}{896}{subsection.76.9.4}%
+\contentsline {section}{\numberline {76.10}Omega-X}{897}{section.76.10}%
+\contentsline {subsection}{\numberline {76.10.1}Arguments}{897}{subsection.76.10.1}%
+\contentsline {subsection}{\numberline {76.10.2}Updates}{897}{subsection.76.10.2}%
+\contentsline {section}{\numberline {76.11}Future Ideas}{897}{section.76.11}%
+\contentsline {subsection}{\numberline {76.11.1}Categorical Metriplectic}{898}{subsection.76.11.1}%
+\contentsline {subsection}{\numberline {76.11.2}Cason Brackets Dynamics(name pending)}{898}{subsection.76.11.2}%
+\contentsline {subsection}{\numberline {76.11.3}Metriplectic PINN}{898}{subsection.76.11.3}%
+\contentsline {section}{\numberline {76.12}Media}{898}{section.76.12}%
+\contentsline {subsection}{\numberline {76.12.1}Star Trek}{898}{subsection.76.12.1}%
+\contentsline {section}{\numberline {76.13}Self-analysis}{899}{section.76.13}%
+\contentsline {subsection}{\numberline {76.13.1}Stress \& TV}{899}{subsection.76.13.1}%
+\contentsline {section}{\numberline {76.14}2025-12-04}{899}{section.76.14}%
+\contentsline {section}{\numberline {76.15}Links to books}{899}{section.76.15}%
+\contentsline {section}{\numberline {76.16}Projects}{899}{section.76.16}%
+\contentsline {subsection}{\numberline {76.16.1}Formal projects}{899}{subsection.76.16.1}%
+\contentsline {subsection}{\numberline {76.16.2}Skills}{900}{subsection.76.16.2}%
+\contentsline {subsection}{\numberline {76.16.3}Plan}{900}{subsection.76.16.3}%
+\contentsline {section}{\numberline {76.17}2025-12-05}{902}{section.76.17}%
+\contentsline {section}{\numberline {76.18}Links to Book Chapters}{902}{section.76.18}%
+\contentsline {section}{\numberline {76.19}Plans for Today:}{902}{section.76.19}%
+\contentsline {subsection}{\numberline {76.19.1}Omega-X Notes}{903}{subsection.76.19.1}%
+\contentsline {subsection}{\numberline {76.19.2}Emacs Build}{904}{subsection.76.19.2}%
+\contentsline {subsection}{\numberline {76.19.3}Categoric Metreplectic}{906}{subsection.76.19.3}%
+\contentsline {section}{\numberline {76.20}2026-01-03}{906}{section.76.20}%
+\contentsline {section}{\numberline {76.21}Links to Book Chapters}{906}{section.76.21}%
+\contentsline {section}{\numberline {76.22}Emacs}{906}{section.76.22}%
+\contentsline {subsection}{\numberline {76.22.1}TABS}{906}{subsection.76.22.1}%
+\contentsline {section}{\numberline {76.23}2026-02-05}{907}{section.76.23}%
+\contentsline {section}{\numberline {76.24}Links to Book Chapters}{907}{section.76.24}%
+\contentsline {section}{\numberline {76.25}Plans}{907}{section.76.25}%
+\contentsline {section}{\numberline {76.26}Schedule}{907}{section.76.26}%
+\contentsline {subsection}{\numberline {76.26.1}9:00 - 11:00}{907}{subsection.76.26.1}%
+\contentsline {subsection}{\numberline {76.26.2}11:00 - 1:00}{907}{subsection.76.26.2}%
+\contentsline {subsection}{\numberline {76.26.3}1:00 - 4:00}{907}{subsection.76.26.3}%
+\contentsline {subsection}{\numberline {76.26.4}4:00 - 5:00}{908}{subsection.76.26.4}%
+\contentsline {subsection}{\numberline {76.26.5}5:00 - 5:45}{908}{subsection.76.26.5}%
+\contentsline {subsection}{\numberline {76.26.6}5:45 - 6:00}{908}{subsection.76.26.6}%
+\contentsline {subsection}{\numberline {76.26.7}6:00 - 7:00}{908}{subsection.76.26.7}%
+\contentsline {subsection}{\numberline {76.26.8}7:30 - 8:30}{908}{subsection.76.26.8}%
+\contentsline {subsection}{\numberline {76.26.9}8:30 - 10:00}{908}{subsection.76.26.9}%
+\contentsline {section}{\numberline {76.27}2026-02-16}{909}{section.76.27}%
+\contentsline {section}{\numberline {76.28}Bible Reading}{909}{section.76.28}%
+\contentsline {subsection}{\numberline {76.28.1}Genesis 41:17-42:17}{909}{subsection.76.28.1}%
+\contentsline {subsection}{\numberline {76.28.2}Matthew 13:24-46}{909}{subsection.76.28.2}%
+\contentsline {subsection}{\numberline {76.28.3}Psalm 18:1-15}{909}{subsection.76.28.3}%
+\contentsline {subsection}{\numberline {76.28.4}Proverbs 4:1-6}{909}{subsection.76.28.4}%
+\contentsline {section}{\numberline {76.29}Today}{910}{section.76.29}%
+\contentsline {section}{\numberline {76.30}2026-02-17}{910}{section.76.30}%
+\contentsline {section}{\numberline {76.31}Bible reading}{910}{section.76.31}%
+\contentsline {subsection}{\numberline {76.31.1}Old testament}{910}{subsection.76.31.1}%
+\contentsline {subsection}{\numberline {76.31.2}New Testament}{910}{subsection.76.31.2}%
+\contentsline {subsection}{\numberline {76.31.3}Psalm}{910}{subsection.76.31.3}%
+\contentsline {subsection}{\numberline {76.31.4}Proverbs}{911}{subsection.76.31.4}%
+\contentsline {section}{\numberline {76.32}Ideas for projects}{911}{section.76.32}%
+\contentsline {section}{\numberline {76.33}Schedule}{911}{section.76.33}%
+\contentsline {subsection}{\numberline {76.33.1}Coding}{911}{subsection.76.33.1}%
+\contentsline {subsection}{\numberline {76.33.2}Writing}{911}{subsection.76.33.2}%
+\contentsline {subsection}{\numberline {76.33.3}Math/Physics}{912}{subsection.76.33.3}%
+\contentsline {section}{\numberline {76.34}April 14}{912}{section.76.34}%
+\contentsline {section}{\numberline {76.35}7/24/26}{913}{section.76.35}%

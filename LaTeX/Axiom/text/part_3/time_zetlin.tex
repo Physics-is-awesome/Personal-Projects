@@ -1,0 +1,83 @@
+\chapter{Adaptive Integration of Zeitlin Model}
+
+\section{Papers}
+Modin \& Viviani (2020) — Lie–Poisson Methods for Isospectral Flows
+
+Cifani, Viviani \& Modin (2023) — An Efficient Geometric Method for Incompressible Hydrodynamics on the Sphere
+
+Franken et al. (2024) — Zeitlin Truncation of a Shallow Water Quasi-Geostrophic Model for Planetary Flow
+
+Hairer \& Söderlind (2005) — Explicit, Time Reversible, Adaptive Step Size Control
+
+Performance Assessment of Energy-Preserving, Adaptive Time-Step Variational Integrators (2022)
+
+\section{Plan}
+
+\subsection{Formulating Research Question}
+
+I want to create an error-controlled adaptive integration of the Zeitlin Model of Incompressible Fluid Flow.
+
+\subsection{Preliminary Planning}
+Formulate the code for the traditional Zeitlin model of the incompressible fluid flow.
+
+Then construct a local error estimator.
+
+Look into what exactly the adaptive methods preserve.
+
+Answer
+\begin{itemize}
+  \item Does Adaptive step selection preserve isospectrality
+  \item Does adaptive method preserve Lie-Poisson
+  \item What error should the controller actually control
+\end{itemize}
+
+Implement and test
+
+From what I can find, it appears that incorporating the adaptive integrator itself being fairly trivial, but the adding of the error estimator may be more challenging.
+
+\subsubsection{Secondary Planning}
+
+Doing it ended up much easier than anticipated as I found there is no need for the adaptive method to preserve isospectrality. The main things was simply examining symmetric, time-reversible step-size and if it was needed just like Hamiltonian adaptive time integrators.
+
+Picard limit. The convergence condition $h \cdot N \cdot \omega _max/4 \leq 1$ is an extra cap on h, independent of accuracy. At large N it may bind before the error tolerance does. I haven't measured this. A Newton–Krylov solver would remove the cap.
+
+Error norm. A plain Frobenius norm weights all scales equally. Weighting by enstrophy or by the H-norm would favour the large scales.
+
+One thing I guess I could look at is trying to compare various error estimators and methods, but I should figure out a way to bound it.
+
+Error estimators
+\begin{itemize}
+  \item Double Step
+  \item Embedded lower-order method
+  \item Richardson extrapolation
+  \item Defect-based estimation
+  \item Spectral error estimation
+\end{itemize}
+
+Time-step controllers
+
+\begin{itemize}
+  \item Integral
+  \item Proportional Integral
+  \item Proportional-integral-derivative
+  \item Gustafsson controller
+  \item Fixed safety-factor controller
+\end{itemize}
+
+Finally things to compare:
+\begin{itemize}
+\item Eigenvalue drift	Maximum deviation of the eigenvalues of \(W(t)\) from their initial values
+\item Spectral invariants	Drift in \(\operatorname{tr}(W^k)\) for several values of \(k\)
+\item Energy conservation	Relative drift in the discrete Hamiltonian
+\item Enstrophy conservation	Relative drift in the quadratic Casimir
+\item Other Casimirs	Conservation of higher-order spectral invariants
+  \item Long-term behavior	Whether adaptive integration introduces secular drift
+\item  Number of accepted steps.
+\item Number of rejected steps.
+\item Total right-hand-side evaluations.
+\item Total matrix commutator evaluations.
+\item Wall-clock execution time.
+\item Memory requirements.
+\item Global solution error against a highly accurate reference solution.
+\item Error per unit computational cost.
+\end{itemize}

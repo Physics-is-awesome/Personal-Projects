@@ -2,7 +2,7 @@ module excision_sat_mod
   use kinds_mod, only: dp
   use params_mod, only: Nx, Nz, dx, dz, bh_spin, r_excise
   use grid_mod, only: xg, zg
-  use vars_mod, only: NVARS, IALPHA, IPHI, IK, &
+  use vars_mod, only: NVARS, IALPHA, IW, IPHI, IK, &
                       IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
                       IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, &
                       IBETAX, IBETAY, IBETAZ, IBX, IBY, IBZ
@@ -88,7 +88,7 @@ contains
     real(dp), intent(inout) :: rhs(:,:,:)
     real(dp), intent(in), optional :: tau_in, hx_in, hz_in
     real(dp) :: tau, hx, hz, r_ks, norm_x, norm_z, gn, h_normal
-    real(dp) :: alpha, phi, Ktr, beta_n, gnn, det
+    real(dp) :: alpha, phi, Ktr, beta_n, gnn, det, Wc
     real(dp) :: gxx, gxy, gxz, gyy, gyz, gzz
     real(dp) :: gi11, gi13, gi33, gamma_nn, Ann
     real(dp) :: d_alpha_x, d_alpha_z, dn_alpha
@@ -132,7 +132,7 @@ contains
         h_normal = 1.0_dp / sqrt((norm_x/hx)**2 + (norm_z/hz)**2)
 
         alpha = u(i,k,IALPHA)
-        phi   = u(i,k,IPHI)
+        Wc = max(u(i,k,IW),1.0e-30_dp)
         Ktr   = u(i,k,IK)
         beta_n = u(i,k,IBETAX)*norm_x + u(i,k,IBETAZ)*norm_z
 
@@ -147,7 +147,7 @@ contains
         gi11 = (gyy*gzz - gyz*gyz) / det
         gi13 = (gxy*gyz - gxz*gyy) / det
         gi33 = (gxx*gyy - gxy*gxy) / det
-        gamma_nn = exp(-4.0_dp*phi) * (gi11*norm_x*norm_x + &
+        gamma_nn = Wc*Wc * (gi11*norm_x*norm_x + &
                    2.0_dp*gi13*norm_x*norm_z + gi33*norm_z*norm_z)
         if (gamma_nn <= 0.0_dp) cycle
 
@@ -227,7 +227,7 @@ contains
         dn_betan_t = norm_x*d_betan_x + norm_z*d_betan_z
 
         ! Block 1: Lapse
-        call fo_normal_block_eigensystem(FO_BLOCK_LAPSE, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_LAPSE, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         ! Published slot order: the propagating gauge mode is
         ! G^{(alpha,+-)} = K -+ alpha_n/(alpha sqrt(f)), so the +-speed pair is
@@ -245,7 +245,7 @@ contains
         rhs(i,k,IALPHA) = rhs(i,k,IALPHA) + pen_v(3)
 
         ! Block 2: Gravity
-        call fo_normal_block_eigensystem(FO_BLOCK_GRAVITY, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_GRAVITY, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         v  = [gnn, dn_gnn, Ann]
         vt = [gnn_t, dn_gnn_t, Ann_t]
@@ -260,14 +260,14 @@ contains
         rhs(i,k,IGXZ) = rhs(i,k,IGXZ) + pen_v(1)*norm_x*norm_z
         rhs(i,k,IGZZ) = rhs(i,k,IGZZ) + pen_v(1)*norm_z*norm_z
         rhs(i,k,IAXX) = rhs(i,k,IAXX) + pen_v(3)*(norm_x*norm_x - &
-                        (1.0_dp/3.0_dp)*gxx*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gxx*gamma_nn/(Wc*Wc))
         rhs(i,k,IAXZ) = rhs(i,k,IAXZ) + pen_v(3)*(norm_x*norm_z - &
-                        (1.0_dp/3.0_dp)*gxz*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gxz*gamma_nn/(Wc*Wc))
         rhs(i,k,IAZZ) = rhs(i,k,IAZZ) + pen_v(3)*(norm_z*norm_z - &
-                        (1.0_dp/3.0_dp)*gzz*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gzz*gamma_nn/(Wc*Wc))
 
         ! Block 3: Shift
-        call fo_normal_block_eigensystem(FO_BLOCK_SHIFT, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_SHIFT, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         v  = [beta_n, dn_betan, u(i,k,IBX)*norm_x + u(i,k,IBZ)*norm_z]
         vt = [beta_n_t, dn_betan_t, u_bg(IBX)*norm_x + u_bg(IBZ)*norm_z]
@@ -292,7 +292,7 @@ contains
     logical, intent(in), optional :: enabled
     real(dp), intent(in), optional :: tau
     real(dp) :: tau_val, r_ks, norm_x, norm_z, gn, h_normal
-    real(dp) :: alpha, phi, Ktr, beta_n, gnn, det
+    real(dp) :: alpha, phi, Ktr, beta_n, gnn, det, Wc
     real(dp) :: gxx, gxy, gxz, gyy, gyz, gzz
     real(dp) :: gi11, gi13, gi33, gamma_nn, Ann
     real(dp) :: dn_alpha, dn_gnn, dn_betan
@@ -334,7 +334,7 @@ contains
         h_normal = 1.0_dp / sqrt((norm_x/dx)**2 + (norm_z/dz)**2)
 
         alpha = q(i,k,IALPHA)
-        phi   = q(i,k,IPHI)
+        Wc = max(q(i,k,IW),1.0e-30_dp)
         Ktr   = q(i,k,IK)
         beta_n = q(i,k,IBETAX)*norm_x + q(i,k,IBETAZ)*norm_z
 
@@ -349,7 +349,7 @@ contains
         gi11 = (gyy*gzz - gyz*gyz) / det
         gi13 = (gxy*gyz - gxz*gyy) / det
         gi33 = (gxx*gyy - gxy*gxy) / det
-        gamma_nn = exp(-4.0_dp*phi) * (gi11*norm_x*norm_x + &
+        gamma_nn = Wc*Wc * (gi11*norm_x*norm_x + &
                    2.0_dp*gi13*norm_x*norm_z + gi33*norm_z*norm_z)
         if (gamma_nn <= 0.0_dp) cycle
 
@@ -413,7 +413,7 @@ contains
         end block
 
         ! Block 1: Lapse
-        call fo_normal_block_eigensystem(FO_BLOCK_LAPSE, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_LAPSE, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         ! Published slot order: the propagating gauge mode is
         ! G^{(alpha,+-)} = K -+ alpha_n/(alpha sqrt(f)), so the +-speed pair is
@@ -435,7 +435,7 @@ contains
                                                pen_v(2)*norm_z
 
         ! Block 2: Gravity
-        call fo_normal_block_eigensystem(FO_BLOCK_GRAVITY, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_GRAVITY, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         v  = [gnn, dn_gnn, Ann]
         vt = [gnn_t, dn_gnn_t, Ann_t]
@@ -450,14 +450,14 @@ contains
         rhs(i,k,IGXZ) = rhs(i,k,IGXZ) + pen_v(1)*norm_x*norm_z
         rhs(i,k,IGZZ) = rhs(i,k,IGZZ) + pen_v(1)*norm_z*norm_z
         rhs(i,k,IAXX) = rhs(i,k,IAXX) + pen_v(3)*(norm_x*norm_x - &
-                        (1.0_dp/3.0_dp)*gxx*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gxx*gamma_nn/(Wc*Wc))
         rhs(i,k,IAXZ) = rhs(i,k,IAXZ) + pen_v(3)*(norm_x*norm_z - &
-                        (1.0_dp/3.0_dp)*gxz*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gxz*gamma_nn/(Wc*Wc))
         rhs(i,k,IAZZ) = rhs(i,k,IAZZ) + pen_v(3)*(norm_z*norm_z - &
-                        (1.0_dp/3.0_dp)*gzz*gamma_nn*exp(4.0_dp*phi))
+                        (1.0_dp/3.0_dp)*gzz*gamma_nn/(Wc*Wc))
 
         ! Block 3: Shift
-        call fo_normal_block_eigensystem(FO_BLOCK_SHIFT, alpha, phi, gamma_nn, beta_n, &
+        call fo_normal_block_eigensystem(FO_BLOCK_SHIFT, alpha, Wc, gamma_nn, beta_n, &
                                          n_modes, Amat, lam, Rmat, Lmat, labels)
         v  = [beta_n, dn_betan, q(i,k,IBX)*norm_x + q(i,k,IBZ)*norm_z]
         vt = [beta_n_t, dn_betan_t, u_bg(IBX)*norm_x + u_bg(IBZ)*norm_z]

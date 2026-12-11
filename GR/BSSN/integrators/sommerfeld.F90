@@ -6,7 +6,7 @@ module sommerfeld_mod
   use vars_mod
   implicit none
   private
-  public :: add_sommerfeld_bc
+  public :: add_sommerfeld_bc, sommerfeld_read_env
 
   real(dp), parameter :: char_speed = 1.0_dp
 
@@ -27,12 +27,16 @@ contains
     character(len=64) :: buf
     integer :: ios, iv
     if (have_init) return
-    have_init = .true.
-    call get_environment_variable("GR_SOMMERFELD_DECAY", buf, status=ios)
-    if (ios == 0) then
-       read(buf,*) iv
-       use_decay = (iv /= 0)
+    !$omp critical(sommerfeld_env)
+    if (.not. have_init) then
+      call get_environment_variable("GR_SOMMERFELD_DECAY", buf, status=ios)
+      if (ios == 0) then
+         read(buf,*) iv
+         use_decay = (iv /= 0)
+      end if
+      have_init = .true.
     end if
+    !$omp end critical(sommerfeld_env)
   end subroutine sommerfeld_read_env
 
   ! Asymptotic (Minkowski/flat, alpha=1, beta=0) value for each field.
@@ -42,6 +46,7 @@ contains
     f0 = 0.0_dp
     if (ivar == IGXX .or. ivar == IGYY .or. ivar == IGZZ) f0 = 1.0_dp
     if (ivar == IALPHA) f0 = 1.0_dp
+    if (ivar == IW) f0 = 1.0_dp
   end function asymptotic_value
 
   ! Asymptotic falloff power n such that (f - f0) ~ r^(-n), for exact
@@ -61,7 +66,9 @@ contains
        n = 4.0_dp
     case (IGTX, IGTY, IGTZ)
        n = 4.0_dp
-    case (IPHI, IALPHA)
+    case (IW)
+       n = 1.0_dp
+    case (IALPHA)
        n = 3.0_dp
     case default                            ! beta, B
        n = 3.0_dp

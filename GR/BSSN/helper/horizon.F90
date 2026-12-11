@@ -191,21 +191,22 @@ contains
 
 
   ! Adapter 3 (for drivers that keep the whole state in u(i,k,var)):
-  !   gamma_ij = e^{4 phi} gt_ij ,  K_ij = e^{4 phi} ( At_ij + gt_ij K/3 )
-  !   iphi, ik      : variable indices of phi and K
+  !   gamma_ij = W^{-2} gt_ij ,  K_ij = W^{-2} ( At_ij + gt_ij K/3 )
+  !   iw, ik        : variable indices of W=exp(-2*phi) and K
   !   igt(6),iat(6) : variable indices of gt and At, packed (xx,xy,xz,yy,yz,zz)
   !   ilo, klo      : array index of the FIRST interior point (x0,z0), i.e. skip
   !                   any ghost zones; nx,nz from horizon_init_grid are used.
-  subroutine horizon_adm_from_state(u, iphi, ik, igt, iat, ilo, klo)
+  subroutine horizon_adm_from_state(u, iw, ik, igt, iat, ilo, klo)
     real(hdp), intent(in) :: u(:,:,:)
-    integer,   intent(in) :: iphi, ik, igt(6), iat(6), ilo, klo
+    integer,   intent(in) :: iw, ik, igt(6), iat(6), ilo, klo
     integer   :: c, i, k, ii, kk
-    real(hdp) :: e4, kt
+    real(hdp) :: e4, kt, Wc
     do k = 1, nz
        kk = klo + k - 1
        do i = 1, nx
           ii = ilo + i - 1
-          e4 = exp(4.0_hdp*u(ii,kk,iphi))
+          Wc = max(u(ii,kk,iw), 1.0e-30_hdp)
+          e4 = 1.0_hdp / (Wc*Wc)
           kt = u(ii,kk,ik)
           do c = 1, 6
              gam(c,i,k) = e4*u(ii,kk,igt(c))
@@ -963,6 +964,7 @@ contains
     ! safety check.  The surface must clear the Kerr-defined excision buffer;
     ! Euclidean hmin is not comparable to r_exc for a spinning hole.
     margin = 0.5_hdp*max(dxg, dzg)
+    if (r_exc <= 0.0_hdp) margin = 0.15_hdp*min(dxg, dzg)
     candidate_has_valid_coverage = hh%found .and. &
          (hh%rmin_ks > r_exc + margin)
   end function candidate_has_valid_coverage

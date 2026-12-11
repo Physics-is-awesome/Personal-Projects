@@ -1,7 +1,7 @@
 module bssn_rhs_mod
   use kinds_mod, only: dp
-  use params_mod, only: Nx, Nz, gauge_eta, puncture_sign, gamma_driver_mode, &
-                        slicing_mode
+  use params_mod, only: Nx, Nz, gauge_eta, gauge_eta_r0, puncture_sign, &
+                        gamma_driver_mode, slicing_mode
   use params_mod, only: bh_mass, bh_spin, bh_center_x, bh_center_z
   use grid_mod, only: xg, zg
   use vars_mod
@@ -22,17 +22,27 @@ contains
     real(dp) :: pt_rhs(NVARS)
     integer :: i, k
 
-    do k = 2, Nz - 1
-      do i = 1, Nx - 1
-        if (is_excised(i,k)) cycle  ! frozen inside excision radius; refreshed by extrapolate_excised() each step
-        if (present(msrc)) then
+    if (present(msrc)) then
+      !$omp parallel do collapse(2) default(shared) private(i,k,pt_rhs) schedule(static)
+      do k = 2, Nz - 1
+        do i = 1, Nx - 1
+          if (is_excised(i,k)) cycle  ! frozen inside excision radius; refreshed by extrapolate_excised() each step
           call rhs_point(u, i, k, pt_rhs, msrc(i,k,:))
-        else
-          call rhs_point(u, i, k, pt_rhs)
-        end if
-        rhs(i,k,:) = pt_rhs
+          rhs(i,k,:) = pt_rhs
+        end do
       end do
-    end do
+      !$omp end parallel do
+    else
+      !$omp parallel do collapse(2) default(shared) private(i,k,pt_rhs) schedule(static)
+      do k = 2, Nz - 1
+        do i = 1, Nx - 1
+          if (is_excised(i,k)) cycle  ! frozen inside excision radius; refreshed by extrapolate_excised() each step
+          call rhs_point(u, i, k, pt_rhs)
+          rhs(i,k,:) = pt_rhs
+        end do
+      end do
+      !$omp end parallel do
+    end if
   end subroutine compute_rhs_interior
 
   ! Point-level entry point used by reduced/first-order drivers.  Keeping the
@@ -63,14 +73,14 @@ contains
     real(dp) :: dGt(3,3)               ! dGt(m,k) = d_m Gamma-tilde^k
     real(dp) :: Gtvec(3), beta(3), dphi_l(3), dalpha_l(3), dK(3)
     real(dp) :: div_beta, trace_X, AijAij, gdphi_da
-    real(dp) :: alpha, phi, Ktr
+    real(dp) :: alpha, Wconf, Ktr
     real(dp) :: divbeta_deriv(3)
     real(dp) :: RHS_gt(3,3), RHS_A(3,3)
     real(dp) :: RHS_Gam(3), term_a(3), term_b(3), term_c(3), term_d(3)
     real(dp) :: Gpun(3)
     real(dp) :: dBx, dBy, dBz, lbeta_gam1, lbeta_gam2, lbeta_gam3
     real(dp) :: lbeta_B1, lbeta_B2, lbeta_B3
-    real(dp) :: f_lapse
+    real(dp) :: f_lapse, eta_eff, r2_eta
     logical :: f_lapse_ok
     integer  :: a, b, c
 
@@ -80,7 +90,7 @@ contains
     gt    = G%gt
     gtinv = G%gtinv
     Amat     = pack6A(S%val)
-    phi   = S%val(IPHI)
+    Wconf = max(S%val(IW), 1.0e-30_dp)
     Ktr     = S%val(IK)
     alpha = S%val(IALPHA)
     beta  = (/ S%val(IBETAX), S%val(IBETAY), S%val(IBETAZ) /)
@@ -119,8 +129,10 @@ contains
       end do
     end do
 
-    ! ---------- phi ----------
-    rhs_out(IPHI) = -alpha*Ktr/6.0_dp + sum(beta*dphi_l) + div_beta/6.0_dp
+    ! ---------- W = exp(-2*phi) ----------
+    rhs_out(IW) = Wconf * (alpha * Ktr / 3.0_dp &
+                  - 2.0_dp * sum(beta * dphi_l) &
+                  - div_beta / 3.0_dp)
 
     ! ---------- gamma-tilde_ij ----------
     RHS_gt = -2.0_dp*alpha*Amat
@@ -134,7 +146,7 @@ contains
     rhs_out(IGYY) = RHS_gt(2,2); rhs_out(IGYZ) = RHS_gt(2,3); rhs_out(IGZZ) = RHS_gt(3,3)
 
     ! ---------- Ktr ----------
-    rhs_out(IK) = -exp(-4.0_dp*phi)*sum(gtinv*G%DDa) &
+    rhs_out(IK) = -(Wconf*Wconf)*sum(gtinv*G%DDa) &
                   + alpha*(AijAij + Ktr*Ktr/3.0_dp) + sum(beta*dK)
 
     ! ---------- Amat-tilde_ij ----------
@@ -151,7 +163,7 @@ contains
         Smat_ij(2,1)=msrc_pt(6); Smat_ij(2,2)=msrc_pt(8); Smat_ij(2,3)=msrc_pt(9)
         Smat_ij(3,1)=msrc_pt(7); Smat_ij(3,2)=msrc_pt(9); Smat_ij(3,3)=msrc_pt(10)
 
-        gphysinv = exp(-4.0_dp*phi)*gtinv
+        gphysinv = (Wconf*Wconf)*gtinv
         Strace = sum(gphysinv*Smat_ij)
 
         rhs_out(IK) = rhs_out(IK) + fourpi*alpha*(Emat + Strace)
@@ -161,7 +173,7 @@ contains
 
     XTF = X - (1.0_dp/3.0_dp)*gt*trace_X
 
-    RHS_A = exp(-4.0_dp*phi)*XTF + alpha*(Ktr*Amat - 2.0_dp*AikAkj)
+    RHS_A = (Wconf*Wconf)*XTF + alpha*(Ktr*Amat - 2.0_dp*AikAkj)
     do a = 1, 3
       RHS_A = RHS_A + beta(a)*dA(a,:,:)
     end do
@@ -217,7 +229,7 @@ contains
         ! S^i = gamma^{ij} S_j uses the PHYSICAL inverse metric
         ! exp(-4phi)*gtinv, matching the gphysinv used for Strace above --
         ! not the bare conformal gtinv.
-        gphysinv_mom = exp(-4.0_dp*phi)*gtinv
+        gphysinv_mom = (Wconf*Wconf)*gtinv
         do a = 1, 3
           term_mom(a) = -4.0_dp*fourpi*alpha*sum(gphysinv_mom(a,:)*Smat_low(:))
         end do
@@ -284,11 +296,16 @@ contains
       rhs_out(IBETAY) = 0.75_dp*S%val(IBY)
       rhs_out(IBETAZ) = 0.75_dp*S%val(IBZ)
     end if
+    eta_eff = gauge_eta
+    if (gauge_eta_r0 > 0.0_dp) then
+      r2_eta = xg(i)*xg(i) + zg(k)*zg(k)
+      eta_eff = gauge_eta * r2_eta / (r2_eta + gauge_eta_r0*gauge_eta_r0)
+    end if
     call puncture_gamma(i, k, Gpun)
     if (gamma_driver_mode == 1) then
-      rhs_out(IBX) = -gauge_eta*(S%val(IBX) - puncture_sign*Gpun(1))
-      rhs_out(IBY) = -gauge_eta*(S%val(IBY) - puncture_sign*Gpun(2))
-      rhs_out(IBZ) = -gauge_eta*(S%val(IBZ) - puncture_sign*Gpun(3))
+      rhs_out(IBX) = -eta_eff*(S%val(IBX) - puncture_sign*Gpun(1))
+      rhs_out(IBY) = -eta_eff*(S%val(IBY) - puncture_sign*Gpun(2))
+      rhs_out(IBZ) = -eta_eff*(S%val(IBZ) - puncture_sign*Gpun(3))
     else if (gamma_driver_mode == 4) then
       ! Non-advective Gamma-driver:
       !   d_t beta^i = 3/4 B^i,
@@ -296,9 +313,9 @@ contains
       ! This form admits a stationary B=0 solution whenever the BSSN fields
       ! and conformal connection are stationary.  Keep it separate from mode
       ! 0, whose material/Lie-derivative conversions are retained unchanged.
-      rhs_out(IBX) = RHS_Gam(1) - gauge_eta*S%val(IBX)
-      rhs_out(IBY) = RHS_Gam(2) - gauge_eta*S%val(IBY)
-      rhs_out(IBZ) = RHS_Gam(3) - gauge_eta*S%val(IBZ)
+      rhs_out(IBX) = RHS_Gam(1) - eta_eff*S%val(IBX)
+      rhs_out(IBY) = RHS_Gam(2) - eta_eff*S%val(IBY)
+      rhs_out(IBZ) = RHS_Gam(3) - eta_eff*S%val(IBZ)
     else if (gamma_driver_mode == 0) then
       ! The driver equations use d_perp B^i = d_perp Lambda^i - eta B^i.
       ! RHS_Gam is d_t Lambda^i and already contains beta.dLambda. Convert
@@ -312,9 +329,9 @@ contains
       lbeta_B1   = dBx + S%val(IBX)*div_beta
       lbeta_B2   = dBy + S%val(IBY)*div_beta
       lbeta_B3   = dBz + S%val(IBZ)*div_beta
-      rhs_out(IBX) = RHS_Gam(1) - lbeta_gam1 - gauge_eta*S%val(IBX) + lbeta_B1
-      rhs_out(IBY) = RHS_Gam(2) - lbeta_gam2 - gauge_eta*S%val(IBY) + lbeta_B2
-      rhs_out(IBZ) = RHS_Gam(3) - lbeta_gam3 - gauge_eta*S%val(IBZ) + lbeta_B3
+      rhs_out(IBX) = RHS_Gam(1) - lbeta_gam1 - eta_eff*S%val(IBX) + lbeta_B1
+      rhs_out(IBY) = RHS_Gam(2) - lbeta_gam2 - eta_eff*S%val(IBY) + lbeta_B2
+      rhs_out(IBZ) = RHS_Gam(3) - lbeta_gam3 - eta_eff*S%val(IBZ) + lbeta_B3
     else if (gamma_driver_mode == 3) then
       ! The standard choices in Brown et al. have H=e^(4 phi), so the
       ! e^(-4 phi) H factor is one.  Apply d_0 = d_t-beta^j D_j to both
@@ -324,9 +341,9 @@ contains
       dBx = beta(1)*S%d1x(IBX) + beta(2)*S%d1y(IBX) + beta(3)*S%d1z(IBX)
       dBy = beta(1)*S%d1x(IBY) + beta(2)*S%d1y(IBY) + beta(3)*S%d1z(IBY)
       dBz = beta(1)*S%d1x(IBZ) + beta(2)*S%d1y(IBZ) + beta(3)*S%d1z(IBZ)
-      rhs_out(IBX) = RHS_Gam(1) - sum(beta*dGt(:,1)) + dBx - gauge_eta*S%val(IBX)
-      rhs_out(IBY) = RHS_Gam(2) - sum(beta*dGt(:,2)) + dBy - gauge_eta*S%val(IBY)
-      rhs_out(IBZ) = RHS_Gam(3) - sum(beta*dGt(:,3)) + dBz - gauge_eta*S%val(IBZ)
+      rhs_out(IBX) = RHS_Gam(1) - sum(beta*dGt(:,1)) + dBx - eta_eff*S%val(IBX)
+      rhs_out(IBY) = RHS_Gam(2) - sum(beta*dGt(:,2)) + dBy - eta_eff*S%val(IBY)
+      rhs_out(IBZ) = RHS_Gam(3) - sum(beta*dGt(:,3)) + dBz - eta_eff*S%val(IBZ)
     end if
 
 

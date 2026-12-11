@@ -147,11 +147,13 @@ program main
     ! arguments of horizon_adm_from_state below if you have low-side ghosts.
     call horizon_init_grid(xg(1), zg(1), dx, dz, Nx, Nz, hz_eqsym)
     ! The finder's 4th-order stencil must not read the frozen interior.
-    ! The evolution excision and horizon mask are distinct. The horizon
-    ! module extends its mask outward by 1.5 cells; offset its mask inward by
-    ! two cells so the extension ends half a cell inside the true excision
-    ! surface, rather than covering the physical horizon at high resolution.
-    call horizon_set_excision(max(0.0_dp, r_excise-2.0_dp*max(dx,dz)), bh_spin)
+    ! For excision runs the horizon module extends its mask outward by 1.5 cells;
+    ! for moving-puncture runs there is no excised interior.
+    if (initial_data_mode == 2) then
+      call horizon_set_excision(0.0_dp, bh_spin)
+    else
+      call horizon_set_excision(max(0.0_dp, r_excise-2.0_dp*max(dx,dz)), bh_spin)
+    end if
     call horizon_init(hz, hz_nl, 0.0_dp, .true.)
     open(newunit=hz_unit, file='output/horizon.dat', status='replace', action='write')
     call horizon_log_header(hz_unit)
@@ -162,7 +164,9 @@ program main
   print '(A,F6.3,A,F6.3,A,F6.3)', " dx=", dx, "  dy=", dy, "  dz=", dz
   print '(A,F6.3,A,F6.3)', " BH mass M=", bh_mass, "   spin a=", bh_spin
   if (initial_data_mode == 2) then
-    r_horizon = 0.5_dp*bh_mass
+    ! Isotropic-coordinate Kerr puncture horizon radius.
+    r_horizon = 0.5_dp*sqrt(max(bh_mass**2 - bh_spin**2, 0.0_dp))
+    if (r_horizon <= 0.0_dp) r_horizon = 0.25_dp*bh_mass
   else
     r_horizon = bh_mass + sqrt(max(bh_mass**2 - bh_spin**2, 0.0_dp))
   end if
@@ -185,15 +189,23 @@ program main
       hz_abort_drift = (hz_abort_i /= 0)
     end block
   end if
-  print '(A,F6.3,A,F6.3,A)', " Excision radius r_excise=", r_excise, &
-    "  (horizon at r_+=", r_horizon, "M; interior frozen)"
+  if (initial_data_mode == 2) then
+    print '(A,F6.3,A)', " Moving-puncture mode (no excision). Reference horizon radius r_h=", r_horizon, "M"
+  else
+    print '(A,F6.3,A,F6.3,A)', " Excision radius r_excise=", r_excise, &
+      "  (horizon at r_+=", r_horizon, "M; interior frozen)"
+  end if
   print *
 
   if (initial_data_mode == 1) then
     print *, " Initial data: Dennison-Baumgarte-Montero trumpet (route C)"
     call set_eq_kerr_trumpet_id(u, bh_mass, bh_spin, bh_mass)
   else if (initial_data_mode == 2) then
-    print *, " Initial data: Schwarzschild puncture (conformally flat)"
+    if (abs(bh_spin) > 0.0_dp) then
+      print *, " Initial data: Bowen-York puncture (conformally flat, spinning)"
+    else
+      print *, " Initial data: Schwarzschild puncture (conformally flat)"
+    end if
     call set_puncture_id(u)
   else
     call set_kerr_schild_id(u)
@@ -213,9 +225,11 @@ program main
   ! every RHS evaluation in the time loop) touches u. Without this, the
   ! first calls run against an unbuilt excision mask.
   call extrapolate_excised(u)
-  call excision_characteristic_check(u, char_speed, n_char_bad)
-  print '(A,ES12.4,A,I0)', " Initial max inner characteristic speed=", char_speed, &
-    "  incoming lapse-gauge points=", n_char_bad
+  if (initial_data_mode /= 2) then
+    call excision_characteristic_check(u, char_speed, n_char_bad)
+    print '(A,ES12.4,A,I0)', " Initial max inner characteristic speed=", char_speed, &
+      "  incoming lapse-gauge points=", n_char_bad
+  end if
 
   allocate(Hgrid(Nx,Nz))
   allocate(Mgrid(Nx,Nz,3))
@@ -238,7 +252,7 @@ program main
   if (hor_n > 0) &
     print '(A,F8.4,A,F8.4,A,ES12.4,A,ES12.4,A,F8.4)', "   horizon-shell [", r_ah, ",", &
       r_ah + shell_w, "]:  max|H|=", hor_H, "  max|M|=", hor_M, &
-      "  worst r=", sqrt(kerr_radius_squared(xg(hor_i), zg(hor_k)))
+      "  worst r=", diag_radius(xg(hor_i), zg(hor_k))
   if (junk_n > 0) &
     print '(A,F8.4,A,F8.4,A,ES12.4,A,ES12.4,A)', "   inside-horizon [", r_excise, ",", &
       r_ah, "):  max|H|=", junk_H, "  max|M|=", junk_M, "  (not gated)"
@@ -252,7 +266,7 @@ program main
   ! interior).
   axis_k = 1
   do k = kmin, kmax
-    if (sqrt(kerr_radius_squared(xg(1), zg(k))) >= r_excise + 1.0_dp) then
+    if (diag_radius(xg(1), zg(k)) >= r_excise + 1.0_dp) then
       axis_k = k
       exit
     end if
@@ -291,7 +305,11 @@ program main
     case default
       print *, " Shift: frozen Kerr-Schild control"
     end select
-    print *, " Evolving vacuum Kerr data with excision..."
+    if (initial_data_mode == 2) then
+      print *, " Evolving puncture data (moving puncture, no excision)..."
+    else
+      print *, " Evolving vacuum Kerr data with excision..."
+    end if
   end if
 
   ! t=0 diagnostics/snapshot, using the whole-domain Hmax/Hrms already
@@ -305,11 +323,13 @@ program main
     if (refresh_bg) call set_excision_background(u)
     call rk4_step(u, dt, n)
     call extrapolate_excised(u)
-    call excision_characteristic_check(u, char_speed, n_char_bad)
-    if (n_char_bad > 0 .and. mod(n, max(1,out_every)) == 0) then
-      print '(A,I0,A,ES12.4,A,I0)', " WARNING step ", n, &
-        ": inner boundary has incoming lapse-gauge modes; max speed=", char_speed, &
-        " points=", n_char_bad
+    if (initial_data_mode /= 2) then
+      call excision_characteristic_check(u, char_speed, n_char_bad)
+      if (n_char_bad > 0 .and. mod(n, max(1,out_every)) == 0) then
+        print '(A,I0,A,ES12.4,A,I0)', " WARNING step ", n, &
+          ": inner boundary has incoming lapse-gauge modes; max speed=", char_speed, &
+          " points=", n_char_bad
+      end if
     end if
     t = t + dt
 
@@ -335,7 +355,7 @@ program main
           bmax = -1.0_dp; Gmax = -1.0_dp; bI = -1; bK = -1; GI = -1; GK = -1
           do kk0 = 1, Nz
             do ii = 1, Nx
-              rr = sqrt(kerr_radius_squared(xg(ii), zg(kk0)))
+              rr = diag_radius(xg(ii), zg(kk0))
               if (rr < r_excise .or. rr > r_excise + 3.0_dp*max(dx,dz)) cycle
               if (abs(u(ii,kk0,IBETAX)) > bmax) then
                 bmax = abs(u(ii,kk0,IBETAX)); bI = ii; bK = kk0
@@ -353,19 +373,24 @@ program main
       end if
     end block
 
-    ! Near-boundary ring diagnostic: report at the ordinary output cadence,
-    ! so a long run remains usable while still showing growth before a failure.
+    ! Near-boundary / inner-ring diagnostic: report at the ordinary output
+    ! cadence, so a long run remains usable while still showing growth.
     if (mod(n, max(1,out_every)) == 0 .or. n == nsteps) then
     block
       integer :: ii, kk0, ai, ak, pI, pK, kI, kK
       real(dp) :: rr, ring_lo, ring_hi, amax, pmax, kmax_
-      ring_lo = r_excise
-      ring_hi = r_excise + 3.0_dp*max(dx,dz)
+      if (initial_data_mode == 2) then
+        ring_lo = 0.0_dp
+        ring_hi = 3.0_dp*max(dx,dz)
+      else
+        ring_lo = r_excise
+        ring_hi = r_excise + 3.0_dp*max(dx,dz)
+      end if
       amax = -1.0_dp; pmax = -1.0_dp; kmax_ = -1.0_dp
       ai=-1; ak=-1; pI=-1; pK=-1; kI=-1; kK=-1
       do kk0 = 1, Nz
         do ii = 1, Nx
-          rr = sqrt(kerr_radius_squared(xg(ii), zg(kk0)))
+          rr = diag_radius(xg(ii), zg(kk0))
           if (rr < ring_lo .or. rr > ring_hi) cycle
           if (abs(u(ii,kk0,IALPHA)) > amax .or. u(ii,kk0,IALPHA) /= u(ii,kk0,IALPHA)) then
             amax = abs(u(ii,kk0,IALPHA)); ai = ii; ak = kk0
@@ -378,11 +403,19 @@ program main
           end if
         end do
       end do
-      print '(A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0)', &
-        " [ring r in (r_excise, r_excise+3dx)] step ", n, &
-        "  max|alpha|=", amax, " @(", ai, ",", ak, &
-        ")  max|phi|=", pmax, " @(", pI, ",", pK, &
-        ")  max|K|=", kmax_, " @(", kI, ",", kK, ")"
+      if (initial_data_mode == 2) then
+        print '(A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0)', &
+          " [inner ring r<3dx] step ", n, &
+          "  max|alpha|=", amax, " @(", ai, ",", ak, &
+          ")  max|W|=", pmax, " @(", pI, ",", pK, &
+          ")  max|K|=", kmax_, " @(", kI, ",", kK, ")"
+      else
+        print '(A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0,A,ES11.3,A,I0,A,I0)', &
+          " [ring r in (r_excise, r_excise+3dx)] step ", n, &
+          "  max|alpha|=", amax, " @(", ai, ",", ak, &
+          ")  max|phi|=", pmax, " @(", pI, ",", pK, &
+          ")  max|K|=", kmax_, " @(", kI, ",", kK, ")"
+      end if
     end block
     end if
 
@@ -441,7 +474,9 @@ program main
       alpha_min = u(1,1,IALPHA)
       do k = kmin, kmax
         do i = imin, imax
-          if (sqrt(kerr_radius_squared(xg(i), zg(k))) < r_excise) cycle
+          if (initial_data_mode /= 2) then
+            if (diag_radius(xg(i), zg(k)) < r_excise) cycle
+          end if
           alpha_min = min(alpha_min, u(i,k,IALPHA))
         end do
       end do
@@ -458,7 +493,7 @@ program main
         write(*,'(A,F8.4,A,F8.4,A,I6,A,ES12.4,A,ES12.4,A,F8.4)') &
           "    horizon-shell [", r_ah, ",", r_ah + shell_w, "]  n=", hor_n, &
           "  max|H|=", hor_H, "  max|M|=", hor_M, &
-          "  worst r=", sqrt(kerr_radius_squared(xg(hor_i), zg(hor_k)))
+          "  worst r=", diag_radius(xg(hor_i), zg(hor_k))
       end if
       if (hor_i > 0 .and. hor_k > 0) then
         write(*,'(A,7(1X,ES11.3))') "    momentum terms at worst shell H [1..7]=", &
@@ -506,9 +541,23 @@ program main
 contains
 
   !---------------------------------------------------------------------------
+  ! Coordinate radius used for diagnostics.  Puncture data uses isotropic
+  ! radius from the BH center; Kerr-Schild/trumpet data uses Kerr radius.
+  !---------------------------------------------------------------------------
+  real(dp) function diag_radius(x, z) result(rr)
+    real(dp), intent(in) :: x, z
+    if (initial_data_mode == 2) then
+      rr = sqrt((x - bh_center_x)**2 + (z - bh_center_z)**2)
+    else
+      rr = sqrt(kerr_radius_squared(x, z))
+    end if
+  end function diag_radius
+
+  !---------------------------------------------------------------------------
   ! Radius of the shell boundary: the apparent-horizon radius if the finder
-  ! has one, otherwise the analytic Kerr r_+.  Never r_excise: the mask is
-  ! deliberately inside the horizon and is not a physical boundary.
+  ! has one, otherwise the analytic r_+ (Kerr-Schild) or M/2 (isotropic).
+  ! Never r_excise: the mask is deliberately inside the horizon and is not a
+  ! physical boundary.
   !---------------------------------------------------------------------------
   real(dp) function shell_radius() result(rr)
     rr = r_horizon
@@ -516,7 +565,7 @@ contains
   end function shell_radius
 
   !---------------------------------------------------------------------------
-  ! Constraint statistics in the radial shell rlo <= r_KS < rhi.
+  ! Constraint statistics in the radial shell rlo <= r < rhi.
   ! iw/kw receive the index of the largest |H| in the shell.  Pass exactly
   ! -1 in iw to skip recording; any other value (including the 0 reset used
   ! before each scan) is a valid "record here" request.
@@ -531,7 +580,7 @@ contains
     hmax = 0.0_dp; hrms = 0.0_dp; mmax = 0.0_dp; ns = 0
     do kk = kmin, kmax
       do ii = imin, imax
-        rr = sqrt(kerr_radius_squared(xg(ii), zg(kk)))
+        rr = diag_radius(xg(ii), zg(kk))
         if (rr < rlo .or. rr >= rhi) cycle
         ns = ns + 1
         if (abs(Hgrid(ii,kk)) > hmax) then
@@ -587,28 +636,31 @@ contains
 
     ! The horizon finder interpolates the evolved metric.  A mathematically
     ! converged surface is not physical if it enters the excision/interpolation
-    ! buffer, where the state is ghost-filled rather than evolved.
-    reject_limit = r_excise + 0.5_dp*max(dx,dz)
-    if (hz%rmin_ks <= reject_limit) then
-      rejected_hmin = hz%hmin
-      rejected_hmax = hz%hmax
-      rejected_rmin_ks = hz%rmin_ks
-      hz_vals = 0.0_dp
-      hz%found = .false.
-      hz%area = 0.0_dp
-      hz%m_irr = 0.0_dp
-      hz%j_spin = 0.0_dp
-      hz%m_h = 0.0_dp
-      ! Keep the geometric extent in horizon.dat so the reason for rejection
-      ! remains diagnosable; output_mod masks all diagnostic fields for F rows.
-      hz%hmin = rejected_hmin
-      hz%hmax = rejected_hmax
-      call horizon_log_line(hz_unit, step, tnow, hz)
-      flush(hz_unit)
-      print '(A,I0,A,F9.5,A,F9.5)', " [horizon] step ", step, &
-        ": rejected surface inside excision buffer (r_KS,min=", rejected_rmin_ks, &
-        ", limit=", reject_limit, ")"
-      return
+    ! buffer, where the state is ghost-filled rather than evolved.  This check
+    ! is only meaningful for excision runs; moving-puncture data has no excision.
+    if (initial_data_mode /= 2) then
+      reject_limit = r_excise + 0.5_dp*max(dx,dz)
+      if (hz%rmin_ks <= reject_limit) then
+        rejected_hmin = hz%hmin
+        rejected_hmax = hz%hmax
+        rejected_rmin_ks = hz%rmin_ks
+        hz_vals = 0.0_dp
+        hz%found = .false.
+        hz%area = 0.0_dp
+        hz%m_irr = 0.0_dp
+        hz%j_spin = 0.0_dp
+        hz%m_h = 0.0_dp
+        ! Keep the geometric extent in horizon.dat so the reason for rejection
+        ! remains diagnosable; output_mod masks all diagnostic fields for F rows.
+        hz%hmin = rejected_hmin
+        hz%hmax = rejected_hmax
+        call horizon_log_line(hz_unit, step, tnow, hz)
+        flush(hz_unit)
+        print '(A,I0,A,F9.5,A,F9.5)', " [horizon] step ", step, &
+          ": rejected surface inside excision buffer (r_KS,min=", rejected_rmin_ks, &
+          ", limit=", reject_limit, ")"
+        return
+      end if
     end if
 
     hz_vals = [1.0_dp, hz%area, hz%m_irr, hz%j_spin, hz%m_h, hz%hmin, hz%hmax]
@@ -653,13 +705,13 @@ contains
     call horizon_log_line(hz_unit, step, tnow, hz)
     flush(hz_unit)
 
-    area_ex = 8.0_dp*pi_*bh_mass*r_horizon          ! exact Kerr: 8 pi M r_+
+    area_ex = 8.0_dp*pi_*bh_mass*(bh_mass + sqrt(max(bh_mass**2 - bh_spin**2, 0.0_dp)))
     j_ex    = bh_spin*bh_mass
     print '(A,I0,A,F9.5,A,F9.5,A,ES10.2)', " [horizon] step ", step, &
       "  r in [", hz%hmin, ",", hz%hmax, "]  dA/A_Kerr=", hz%area/area_ex - 1.0_dp
     print '(A,F9.6,A,F9.6,A,F9.6)', "            M_irr=", hz%m_irr, &
       "  J=", hz%j_spin, "  M_H=", hz%m_h
-    if (horizon_inside_excision(hz, r_excise)) &
+    if (initial_data_mode /= 2 .and. horizon_inside_excision(hz, r_excise)) &
       print '(A,F7.4,A,F7.4)', "            WARNING: horizon r_KS,min=", hz%rmin_ks, &
         " is within 1.2*r_excise =", 1.2_dp*r_excise
   end subroutine update_horizon

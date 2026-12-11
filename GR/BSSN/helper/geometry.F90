@@ -1,6 +1,6 @@
 module geometry_mod
   use kinds_mod, only: dp
-  use vars_mod, only: IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
+  use vars_mod, only: IW, IPHI, IGXX, IGXY, IGXZ, IGYY, IGYZ, IGZZ, &
                        IAXX, IAXY, IAXZ, IAYY, IAYZ, IAZZ, &
                        IALPHA, IGTX, IGTY, IGTZ
   use stencil_mod, only: stencil_t
@@ -78,7 +78,8 @@ contains
     real(dp) :: d2phi(3,3), DDphi(3,3), lap_phi, gdphi2
     real(dp) :: d2a(3,3), DDa_t(3,3), det, gdphi_da
     integer  :: i, j, k, l, m
-    real(dp) :: dphi_v(3), da_v(3)
+    real(dp) :: dphi_v(3), da_v(3), dW_v(3)
+    real(dp) :: Wconf, inv2W, inv4W2, d2W(3,3)
 
     G%gt = pack6(S%val)
     call sym3_inverse(G%gt, G%gtinv, det)
@@ -151,13 +152,23 @@ contains
 
     G%Rt = -0.5_dp*lap_g + term2 + term3 + term4
 
-    ! --- R^phi_ij ---
-    dphi_v = (/ S%d1x(IPHI), S%d1y(IPHI), S%d1z(IPHI) /)
+    ! --- R^phi_ij (slot 1 stores W = exp(-2*phi)) ---
+    Wconf = max(S%val(IW), 1.0e-30_dp)
+    inv2W = 0.5_dp / Wconf
+    inv4W2 = 0.25_dp / (Wconf * Wconf)
+    dW_v = (/ S%d1x(IW), S%d1y(IW), S%d1z(IW) /)
+    dphi_v = -inv2W * dW_v
     G%dphi = dphi_v
-    d2phi(1,1) = S%d2x(IPHI);  d2phi(2,2) = S%d2y(IPHI);  d2phi(3,3) = S%d2z(IPHI)
-    d2phi(1,2) = S%d2xy(IPHI); d2phi(2,1) = d2phi(1,2)
-    d2phi(1,3) = S%d2xz(IPHI); d2phi(3,1) = d2phi(1,3)
-    d2phi(2,3) = S%d2yz(IPHI); d2phi(3,2) = d2phi(2,3)
+    d2W(1,1) = S%d2x(IW);  d2W(2,2) = S%d2y(IW);  d2W(3,3) = S%d2z(IW)
+    d2W(1,2) = S%d2xy(IW); d2W(2,1) = d2W(1,2)
+    d2W(1,3) = S%d2xz(IW); d2W(3,1) = d2W(1,3)
+    d2W(2,3) = S%d2yz(IW); d2W(3,2) = d2W(2,3)
+
+    do i = 1, 3
+      do j = 1, 3
+        d2phi(i,j) = -inv2W * d2W(i,j) + 2.0_dp * inv4W2 * dW_v(i) * dW_v(j)
+      end do
+    end do
 
     do i = 1, 3
       do j = 1, 3
