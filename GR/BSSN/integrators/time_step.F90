@@ -15,22 +15,8 @@ module timestep_mod
   public :: rk4_step
   real(dp), parameter :: lapse_floor = 1.0e-6_dp
 
-  !---------------------------------------------------------------------------
-  ! DIAGNOSTIC: projection correction magnitude.
-  !
-  ! project_bssn_constraints rescales gtilde to det=1 and removes tr(Atilde)
-  ! at every RK stage (four times per step).  If the interior RHS drives
-  ! det(gtilde) away from 1 near the mask, the projector makes a large
-  ! correction which then feeds the next stage -- a candidate mechanism for
-  ! a self-sustaining constraint violation.
-  !
-  ! Setting GR_PROJ_DIAG=k>0 reports, on call 1 and then every k-th call:
-  !   - max |det(gtilde) - 1| and its location (before the rescale)
-  !   - max |scale - 1| actually applied
-  !   - max |tr(Atilde)| removed
-  ! each binned by Kerr-Schild radius relative to r_excise.  Unset (default)
-  ! the accumulator is skipped entirely and behaviour is unchanged.
-  !---------------------------------------------------------------------------
+  ! Optional projection diagnostic (GR_PROJ_DIAG=k>0). Reports how much the
+  ! det(gtilde)=1 / trace-free Atilde projection had to fix things.
   integer, save :: proj_call = 0
   integer, save :: proj_every = -1
   logical, save :: proj_init = .false.

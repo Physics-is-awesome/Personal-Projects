@@ -3989,4 +3989,247 @@ To test these guarantees under demanding nonlinear conditions, we structure our 
 \subsubsection{Cool animations}
 %###################################################################################################################################
 
+
+\section{Developing Numerical General Relativity: Part 2, Vacuum Kerr Black Hole (Moving-Puncture Update)}
+
+\subsection{Introduction}
+
+\subsection{Introduction}
+
+% VISUAL: Title card, then quick clip of the old Kerr--Schild run blowing up.
+
+Last time, I built a numerical relativity code for a Kerr black hole. I very much recommend watching that video first, because I am going to assume you understood it. If you have not seen it, the short version is that I took Einstein's equations, split spacetime into space plus time, wrote them in the BSSN form, and evolved a spinning black hole on a grid.
+
+And it worked, kind of. As I said in that video, the code was very limited. It ran for a moderately short amount of time, and then it fell apart. In this video I want to explain why it fell apart, and what I changed so that the code can run for much longer.
+
+I should also be honest about the bigger picture. My long-term goal is still to build, step by step, a toy model of a quasi-star: a black hole sitting inside a massive stellar envelope, where accretion physics really matters. To get there, I eventually need general relativity, relativistic hydrodynamics, and probably some extra microphysics later, like magnetic fields or a nuclear equation of state. As I have been working on this, I have started to question whether that project is actually feasible for me. But it is still technically the goal, so we are going to keep going one step at a time.
+
+This step is deliberately narrow. It is a vacuum black hole in axisymmetry, with no matter at all. The point is to get the spacetime evolution, the gauge, and the numerics right \emph{before} I couple anything to it. If the foundation is shaky, everything built on top of it will be too.
+
+Throughout the video I will use geometric units,
+\[
+	G = c = 1.
+\]
+mass, length, and time all share one unit, so a black hole of mass $M$ has a size of order $M$, and the time it takes light to cross it is also of order $M$.
+
+\subsection{Why numerical relativity is so fragile}
+
+% VISUAL: Pendulum drawn two ways: (1) one angle variable, (2) a ball (x,y) plus a string, with the circle x^2+y^2=L^2 drawn on it.
+
+Last time I tried to show analytically why general relativity is so troublesome to simulate. This time I have a more intuitive way to say it, so let me give you an analogy.
+
+Imagine simulating a pendulum. The obvious way is to evolve one number, the angle. But suppose that instead we simulate the ball and the string as if they were separate objects. We evolve the position $(x,y)$ of the ball using Newton's laws, and we tell the ball that there is a tension in the string.
+
+Now the physical system depends on a geometric constraint: the distance from the ball to the pivot must stay fixed,
+\[
+	x^2 + y^2 = L^2.
+\]
+In words: the ball is only allowed to live on a circle.
+
+Here is the problem. Every numerical timestep introduces a tiny error. If the method does not specifically preserve that constraint, those tiny errors add up, and the ball slowly drifts off the circle. The simulation keeps producing perfectly reasonable-looking positions and velocities, but it is no longer simulating a pendulum. It is simulating something closer to a ball in free fall, with a string that no longer holds it.
+
+That is exactly what happens in numerical relativity. Einstein's equations come in two kinds. There are \emph{evolution} equations, which tell you how the fields change in time, and there are \emph{constraint} equations, the Hamiltonian and momentum constraints, which tell you which combinations of the fields are even allowed on a single slice of space. In the exact theory, if the constraints hold at the start, the evolution equations keep them true forever. That is a consequence of the Bianchi identities.
+
+But we do not evolve the exact theory. We use what is called \emph{free evolution}: solve the constraints once at $t=0$, and afterwards only march the evolution equations forward. Truncation error then pushes us off the constraint surface, and whether that error stays small or grows exponentially depends on the formulation of the equations and on the gauge. This is why BSSN exists, and why it is the standard choice: it is arranged so that constraint violations are controlled instead of amplified.
+
+The difficulty, then, is not just getting each variable accurate. It is preserving the \emph{relationships between the variables} that make the system a spacetime in the first place. Keep that in mind, because every change in this video is, in one way or another, about keeping the simulation on its string.
+
+\subsection{What changed, at a glance}
+
+Compared with the old code, the improved code does the following.
+
+\begin{itemize}
+	\item It uses \emph{puncture initial data}: conformally flat Bowen--York data. For no spin this is exact Schwarzschild data, and for nonzero spin I solve for a correction to the conformal factor.
+	\item It evolves a \emph{moving-puncture gauge}: 1+log slicing for the lapse and a Gamma-driver for the shift, instead of freezing the gauge to an analytic background.
+	\item It treats the black hole as a \emph{puncture} on the grid, instead of cutting out the interior with excision.
+	\item It evolves the conformal variable $W = e^{-2\phi}$, which stays finite at the puncture.
+	\item It keeps the same numerical machinery as before: the Cartoon method for axisymmetry, RK4 method-of-lines time stepping, Kreiss--Oliger dissipation, and Sommerfeld outer boundaries.
+	\item It outputs horizon diagnostics and HDF5 snapshots, so I can track mass, area, and constraint violation over time.
+\end{itemize}
+
+I will go through these in the order that they logically depend on each other: the variable, the initial data, the gauge, and then the inner boundary.
+
+\subsection{Change 1: evolving $W$ instead of $\phi$}
+
+% VISUAL: Plot of phi, psi, and W versus r near r=0. phi blows up, W goes to zero smoothly.
+
+Recall that in BSSN we split the spatial metric into a conformal factor and a conformal metric with unit determinant,
+\[
+	\gamma_{ij} = e^{4\phi}\,\tilde\gamma_{ij}, \qquad \det\tilde\gamma_{ij} = 1.
+\]
+The old code was centered on $\phi$. The new code evolves a different variable,
+\[
+	W = e^{-2\phi}, \qquad\text{so that}\qquad \tilde\gamma_{ij} = W^2\gamma_{ij}.
+\]
+In the code this is the variable called \texttt{IW}.
+
+Why bother? Look at what happens at a puncture. As we will see in a moment, the conformal factor near the puncture behaves like
+\[
+	\psi = e^{\phi} \sim 1 + \frac{M}{2r}.
+\]
+That diverges as $r \to 0$. So $\phi = \ln\psi$ also diverges, only more slowly, as a logarithm. You cannot put a quantity that goes to infinity on a finite-difference grid and expect derivatives to make sense.
+
+But $W = \psi^{-2}$ goes the other way. Near the puncture, $W \approx 4r^2/M^2$, which goes smoothly to zero. It is finite, it is smooth, and it is perfectly safe to evolve. (Some other codes evolve $e^{-4\phi}$ instead, which is the same idea with a different power.)
+
+There is a cost. All the places where the equations want $\partial_i\phi$ now have to be rebuilt from $W$:
+\[
+	\partial_i\phi = -\frac{\partial_i W}{2W}.
+\]
+In words: the gradient of $\phi$ is minus the gradient of $W$ divided by twice $W$. Notice the division by $W$, which goes to zero at the puncture. The singular pieces cancel analytically in the full equations, but numerically I need a small floor on $W$ so I never divide by exactly zero. And the initial data, the right-hand sides, and the diagnostics must all use the same convention. If one piece of the code thinks in $\phi$ and another in $W$, you will get errors that look like physics but are just bookkeeping.
+
+\subsection{Change 2: initial data, from Kerr--Schild to puncture data}
+
+% VISUAL: Embedding diagram of a wormhole: two asymptotically flat sheets joined at a throat. Label r=0 as the far-away second universe.
+
+Last time I started from the analytic Kerr--Schild solution. That is exact, but it is tied to a particular slicing and a particular set of coordinates, and those are exactly the things I now want the evolution to be free to change. So I switched to \emph{puncture} initial data, selected in the code with \texttt{initial\_data\_mode=2}.
+
+\subsubsection*{The non-spinning case}
+
+Start with Schwarzschild, where everything is analytic. We take a conformally flat spatial metric $\gamma_{ij} = \psi^4\delta_{ij}$, a time-symmetric slice so $K_{ij} = 0$, and the Hamiltonian constraint collapses to Laplace's equation, $\nabla^2\psi = 0$. The solution is
+\[
+	\psi = 1 + \frac{M}{2r}, \qquad W = \psi^{-2}, \qquad \alpha = \psi^{-2}, \qquad \beta^i = 0, \qquad K_{ij} = 0, \qquad \tilde\gamma_{ij} = \delta_{ij}.
+\]
+Here $r$ is an isotropic radius, not the areal radius. The areal radius is $R = r\psi^2 = r(1 + M/2r)^2$. If you look at that function, it has a minimum at $r = M/2$, where $R = 2M$. That is the horizon, and it is the throat of a wormhole. For $r < M/2$, $R$ grows again and goes to infinity as $r \to 0$.
+
+So here is the important picture. The slice has two asymptotically flat ends. The puncture at $r = 0$ is not a singularity at all. It is the point at infinity of \emph{the other universe}, squashed down to a single point on our grid. That is the whole trick behind punctures, and we will come back to it.
+
+The choice $\alpha = \psi^{-2}$ is called a \emph{pre-collapsed} lapse. The true static lapse in these coordinates goes negative inside the throat, which is useless. $\psi^{-2}$ is $1$ at infinity, positive everywhere, and goes to zero at the puncture, which is roughly where the evolved lapse is going to end up anyway. Starting there reduces the initial gauge transient.
+
+\subsubsection*{Adding spin: Bowen--York}
+
+Now for $a \neq 0$. We keep the conformally flat metric and $K = 0$, so the momentum constraint can be solved analytically. The Bowen--York solution for spin $S = aM$ along $z$ has a conformal extrinsic curvature $\bar A_{ij}$. On the $y = 0$ plane, which is where the Cartoon method stores the data, the nonzero components are
+\[
+	\bar A_{xy} = \frac{3Sx^2}{r^5}, \qquad \bar A_{yz} = \frac{3Sxz}{r^5}, \qquad \tilde A_{ij} = \psi^{-6}\bar A_{ij}.
+\]
+It is useful to know what these combine into. The scalar that sources the Hamiltonian constraint is
+\[
+	\bar A_{ij}\bar A^{ij} = \frac{18\,S^2\sin^2\theta}{r^6}.
+\]
+Now the Hamiltonian constraint is no longer Laplace's equation. It becomes
+\[
+	\nabla^2\psi + \frac{1}{8}\,\psi^{-7}\,\bar A_{ij}\bar A^{ij} = 0.
+\]
+There is no closed-form solution, so we must solve this numerically. But $\psi$ is singular, and finite differences on a singular function are a bad idea. So I split off the singular part by hand:
+\[
+	\psi = \psi_s + \chi, \qquad \psi_s = 1 + \frac{M}{2r}.
+\]
+In words: $\psi_s$ carries the $1/r$ singularity analytically, and $\chi$ is the smooth correction that the computer solves for. (Careful with notation here: this $\chi$ is just my correction to the conformal factor, not a BSSN evolution variable.) The equation for $\chi$ is
+\[
+	\nabla^2\chi + \frac{1}{8}\,(\psi_s + \chi)^{-7}\,\bar A_{ij}\bar A^{ij} = 0.
+\]
+Two things make this well behaved. First, near the puncture $\psi \sim M/2r$, so $\psi^{-7} \sim r^7$, which more than cancels the $r^{-6}$ in the source. The source goes to zero at the puncture instead of blowing up. Second, because $\chi$ is smooth, the finite differences are meaningful.
+
+Why not just use $\psi_s$ and skip the solve? Because then the initial data would violate the Hamiltonian constraint right at $t=0$, by exactly the source term I just dropped. That is an error I can avoid for free.
+
+In the code, the axisymmetric Laplacian on the $(x,z)$ half-plane, with $x$ the cylindrical radius, is
+\[
+	\nabla^2\chi = \partial_x^2\chi + \frac{1}{x}\partial_x\chi + \partial_z^2\chi,
+\]
+and on the axis, where the $1/x$ term is singular, regularity turns it into $2\partial_x^2\chi + \partial_z^2\chi$. I solve it with a damped iterative relaxation, with $\chi = 0$ at the outer boundary and at the puncture, plus axis regularity.
+
+\subsubsection*{The tradeoff}
+
+Bowen--York data is puncture-compatible, but it is \emph{not} a slice of Kerr. It is conformally flat, and Kerr is not. So the initial data contains some extra gravitational-wave content that does not belong to a stationary black hole. This is called \emph{junk radiation}, and the black hole will emit it and then settle down. A known consequence is that conformally flat Bowen--York data cannot reach arbitrarily high spin; the limit is around $a/M \approx 0.93$. And note that the parameters $M$ and $S$ in the puncture data are bare parameters, not the final physical mass and spin, which is another reason I need horizon diagnostics.
+
+\subsection{Change 3: the gauge, which is now dynamical}
+
+% VISUAL: Spacetime diagram of Schwarzschild with a sequence of slices. Without gauge control they hit the singularity; with 1+log they pile up and stall.
+
+This is the heart of the video. Last time I froze the gauge to an analytic background. That is simple, but the lapse and shift were never allowed to respond to the actual evolution, and that is a big part of why the old code died. Now the gauge is evolved along with everything else, in the standard \emph{moving-puncture} form.
+
+\subsubsection*{Slicing: 1+log}
+
+The lapse is evolved with
+\[
+	(\partial_t - \beta^j\partial_j)\,\alpha = -2\alpha K \qquad (\texttt{slicing\_mode=0}).
+\]
+Where does the name come from? Set the shift to zero. Then the volume element changes as $\partial_t \ln\gamma = -2\alpha K$, which is the same right-hand side as the lapse equation. So the two differ by a constant in time, and $\alpha = 1 + \ln\gamma$. The lapse is literally one plus the log of the volume element.
+
+Here is the intuition. $K$ measures how fast volume is shrinking. Near a black hole, volume shrinks fast, $K$ gets large, and the lapse is driven toward zero. A small lapse means proper time passes slowly there, so the slices slow down and stall before they ever reach the singularity. That is the property that lets us evolve a black hole for a long time without excision: the slicing is \emph{singularity avoiding}.
+
+The advective term $\beta^j\partial_j\alpha$ matters too. With it, the equation admits a truly stationary solution, and without it, stationarity would require $K = 0$.
+
+\subsubsection*{Shift: the Gamma-driver}
+
+Singularity-avoiding slices are not enough on their own. As the lapse collapses, the slice gets stretched in the radial direction, and the conformal metric develops huge gradients that the grid cannot resolve. The shift is what counters that stretching. The Gamma-driver evolves the shift with a hyperbolic equation:
+\[
+	(\partial_t - \beta^j\partial_j)\,\beta^i = \tfrac{3}{4}B^i, \qquad
+	(\partial_t - \beta^j\partial_j)\,B^i = (\partial_t - \beta^j\partial_j)\,\tilde\Gamma^i - \eta B^i.
+\]
+Let me unpack this. The variable $\tilde\Gamma^i = -\partial_j\tilde\gamma^{ij}$ is the BSSN auxiliary variable that measures how the conformal metric is being stretched. The driver is built to push $\tilde\Gamma^i$ toward being frozen, which is what keeps the coordinates from stretching.
+
+The $\tfrac{3}{4}$ is not arbitrary. It sets the speed of the shift's own wave modes: in the far field, the longitudinal gauge mode travels at exactly the speed of light, and the transverse one at $\sqrt{3}/2$. And $\eta$ is a damping parameter, with units of inverse mass. Without it the shift oscillates and rings. I use $\eta \sim 2/M$. One warning: $\eta$ is not purely numerical, because it affects where the horizon ends up in coordinate space, so when I compare two runs, $\eta$ has to be the same.
+
+There are two versions. The one above, with the $\beta^j\partial_j$ terms, is the advective form (mode 3). It makes the gauge fields get carried along with the shift, which is what you want if the puncture moves across the grid. The non-advective form, mode 4, simply drops those advection terms. I expose both in the code because stability depends on the mode and on the initial data, and I do not know in advance which one will be better for each case.
+
+\subsubsection*{Where the gauge takes the spacetime}
+
+% VISUAL: Animation: wormhole geometry on the left morphing into a trumpet (a cylinder of finite radius) on the right.
+
+Something remarkable happens with this gauge. We start with wormhole data. But the 1+log lapse and the Gamma-driver do not preserve that geometry. Within a few tens of $M$ the slice settles into a different, stationary geometry called a \emph{trumpet}. The throat opens and the second universe disappears from view. Instead of a second asymptotically flat end, the puncture becomes an infinitely long cylinder of finite areal radius, about $1.31\,M$ for this gauge.
+
+This is the reason the moving-puncture method works at all: the evolution does not need to resolve the puncture, because the gauge carries the grid to a slice where the puncture is just a regular-looking point. Before it settles you see a burst of gauge dynamics, which is why I care so much about the pre-collapsed lapse.
+
+\subsection{Change 4: no more excision}
+
+% VISUAL: Side-by-side. Left: old grid with a hole cut out and ghost cells filled. Right: new grid, puncture as an ordinary point.
+
+In the old code, I cut a hole out of the grid inside the horizon, and I filled the boundary of that hole with extrapolated data. That sounds harmless, since nothing can escape from inside a horizon. But the values I fill in are algorithmic: they are numbers I invented at the place where the fields are strongest. The stencil width, the gauge modes, and the constraint-violating modes can all carry that error back out. That is a design problem I would rather not have at the most extreme place in the whole spacetime.
+
+The moving-puncture approach removes that design problem. I no longer have an inner boundary at all. The right-hand sides are evaluated everywhere, with no excision mask, no inter-stage ghost filling, and no anchoring of the interior to an analytic background. The puncture is simply an evolved point, made safe by two ingredients: the regular variable $W$, and the gauge that I just described.
+
+Does this violate causality? No. Physical signals inside the horizon cannot reach the outside. The subtler issue is gauge modes, which are not physical and can propagate differently, so I keep the gauge options exposed and I test them.
+
+I should be upfront about the state of the repository. It is mid-transition. The legacy excision modules and parameters are still in the code, and I have not cleaned them out. But the improved run path is puncture data with mode 2, 1+log slicing, and the Gamma-driver.
+
+\subsection{What stayed the same}
+
+Everything else is as in the last video, so I will only say what each piece does and why it still matters.
+
+\begin{itemize}
+	\item \textbf{Cartoon method.} Axisymmetry lets me store only the $y=0$ plane, and recover $y$-derivatives from symmetry. Everything above, including the Bowen--York components, is written on that plane.
+	\item \textbf{RK4 method of lines.} I discretize space and then integrate the resulting ODEs in time with fourth-order Runge--Kutta.
+	\item \textbf{Kreiss--Oliger dissipation.} A small high-frequency filter. It matters more now, because the puncture is under-resolved on purpose, and the gauge dynamics at the start generate high-frequency noise that must be damped.
+	\item \textbf{Sommerfeld boundaries.} At the outer edge, I assume the fields are outgoing waves, so that radiation leaves the grid instead of reflecting back in.
+\end{itemize}
+
+\subsection{How do I know it is working?}
+
+% VISUAL: Plot of horizon area and M_irr versus time, flat after the initial transient.
+
+With a puncture, coordinate radius means very little, because the gauge is constantly rearranging coordinates. So I track quantities that do not depend on the gauge.
+
+The main one is the \emph{horizon}. From the horizon area $A$, I compute the irreducible mass
+\[
+	M_{\rm irr} = \sqrt{\frac{A}{16\pi}}.
+\]
+In words: area gives mass. For Schwarzschild with $M = 1$, the horizon sits at $R = 2M$ and the area is $16\pi M^2$, so $M_{\rm irr} = M$. That is my first sanity check. For a spinning hole, I combine $M_{\rm irr}$ with the spin $S$ through the Christodoulou formula
+\[
+	M^2 = M_{\rm irr}^2 + \frac{S^2}{4M_{\rm irr}^2}.
+\]
+For a stationary black hole, all of these should stay flat in time after the initial junk radiation has passed.
+
+The second change is in the constraints. Instead of only a single global norm, which a puncture will always dominate, I now track the constraints \emph{locally}: near the puncture, near the axis, and near the outer boundary. If the error is leaking in from one of those places, I want to see which one.
+
+Finally, the code writes HDF5 snapshots and a diagnostics file, so I can compare runs. I also added outer sponge parameters, so I can do controlled A/B tests of the outer boundary against the gauge, to tell apart reflection from the boundary and instability in the gauge itself.
+
+\subsection{What is still broken}
+
+I do not want to give you the impression that this is finished. These are the open issues.
+
+\begin{itemize}
+	\item \textbf{Long-run convergence and stability.} I have improved the lifetime, but I have not demonstrated convergence over a long evolution.
+	\item \textbf{Spinning data.} Junk radiation and gauge settling are still messy and not yet fully understood.
+	\item \textbf{Gauge tuning.} The choice of $\eta$, of mode 3 versus 4, and of advection is still partly by trial and error.
+	\item \textbf{Cleanup.} The legacy excision code paths still need to be removed.
+\end{itemize}
+
+\subsection{Conclusion}
+
+To summarize: the code now starts from puncture data, evolves a regular variable $W$, uses a dynamical moving-puncture gauge, and has no inner boundary. The thread running through all of it is the pendulum. Every one of these choices is about not letting the numerics drift off the constraint surface.
+
+The next step is to put matter on this grid. That is relativistic hydrodynamics, and it brings in a whole new set of problems, such as shocks and the conservation form of the equations. Whether I can really get all the way to a quasi-star is still an open question for me, but this is a much better foundation than I had before.
+
+Thanks for watching.
+%######################################################################################################################################################################
 \section{Examing Time-Adaptive Isospectral Integration of Zeitlin-Euler Model}

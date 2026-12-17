@@ -1,7 +1,3 @@
-! VERSION v4 (2026-10-01): horizon values written to diagnostics.h5 / state_*.h5 via output_mod
-!============================
-! Vacumm kerr driver, stage 1
-!============================
 program main
   use kinds_mod, only: dp
   use params_mod
@@ -36,16 +32,15 @@ program main
   real(dp) :: shell_nx, shell_nz, shell_gnorm
   integer :: incoming_gauge, incoming_nongauge
   integer :: axis_k, i, k
-  ! Constraint shells, keyed to the apparent horizon (see the note below).
-  real(dp) :: near_mask_w        ! horizon-shell width, in cells
-  real(dp) :: r_ah               ! apparent-horizon radius (fallback: analytic r_+)
-  real(dp) :: shell_w            ! horizon-shell width in length units
+  real(dp) :: near_mask_w        ! shell width in cells
+  real(dp) :: r_ah
+  real(dp) :: shell_w
   real(dp) :: junk_H, junk_R, junk_M
   real(dp) :: hor_H,  hor_R,  hor_M
   real(dp) :: alpha_min
   integer  :: junk_n, hor_n, hor_i, hor_k
   integer  :: ext_i, ext_k
-  integer  :: skip_i = -1, skip_k = -1   ! sentinel: do not record a worst point
+  integer  :: skip_i = -1, skip_k = -1
   real(dp) :: r_horizon
   real(dp) :: char_speed
   integer :: n_char_bad
@@ -53,70 +48,29 @@ program main
   integer :: envstat
   character(len=256) :: par_file
 
-  ! --- apparent-horizon diagnostics (opt-in: GR_HORIZON_EVERY=<steps>, 0 = off)
   type(horizon_t) :: hz
   integer :: hz_every, hz_unit, hz_ierr, hz_nl, hz_last_step
-  real(dp) :: hz_vals(OUT_NHZ)   ! found, area, m_irr, J, m_H, r_min, r_max -> output_mod
+  real(dp) :: hz_vals(OUT_NHZ)
   real(dp) :: hz_ref = 0.0_dp, hz_drift_tol = 0.0_dp, drift
-  ! Gauge-invariant stationarity guard.  The horizon COORDINATE position r_min
-  ! is a poor stationarity measure here: under refinement r_min diverges while
-  ! area / M_irr / J converge (see the resolution evidence in the Makefile).  So
-  ! r_min drift is reported but does not abort; the abort keys on the
-  ! invariants, which are the quantities a stationary vacuum BH must conserve.
   real(dp) :: inv_ref_mirr = 0.0_dp, inv_ref_area = 0.0_dp
   real(dp) :: dmirr = 0.0_dp, darea = 0.0_dp, inv_tol = 0.05_dp
   logical :: hz_abort_drift = .true.
-  ! DIAGNOSTIC PROBE (default off).  The excision fill is
-  !   u = background + one-sided-polynomial extrapolation of (u - background)
-  ! and set_excision_background() is otherwise called ONCE before the time
-  ! loop, so the interior stays pinned to the t=0 data while the exterior
-  ! evolves.  Setting GR_REFRESH_BG=1 re-anchors the background every step so
-  ! the A/B difference isolates how much the stale anchor contributes.  See
-  ! baseline/INNER_BOUNDARY_FINDINGS.md.
   logical :: refresh_bg = .false.
   logical :: hz_eqsym
   logical :: write_hdf5_output
-  ! Vacuum run: metric-only output
-  ! Horizon switch is read BEFORE output_init so the hz_* columns can be created.
   hz_every = 0
   hz_last_step = -1
   hz_vals = 0.0_dp
   call get_command_argument(1, par_file)
   write(*,*) "Reading parameter file: ", trim(par_file)
   call init_params(par_file)
-  ! Read hz_every_par only AFTER init_params has parsed the file.  Reading it
-  ! before (as this used to) silently discarded the par-file `hz_every` key and
-  ! used the module default (10) instead.
   hz_every = hz_every_par
 
 
   call setup_grid()
   call alloc_state(u, Nx, Nz)
 
-  ! ---------------------------------------------------------------------
-  ! Constraint-diagnostic shells.
-  !
-  ! These used to be defined as r > r_excise + diag_margin (exterior) and
-  ! r_excise < r < r_excise + w (near-mask).  Both are wrong when the mask
-  ! sits inside the horizon, which it always does here (r_excise ~ 0.55 r_+):
-  !
-  !   * with r_excise = 1.0 and diag_margin = 1.0 the exterior test discards
-  !     r < 2.0, i.e. the whole shell r_+ < r < 2.0 in which inner-boundary
-  !     error can legitimately enter the physical domain;
-  !   * the near-mask band starts at r_excise and therefore contains the
-  !     inside-horizon region r_excise < r < r_+, where the constraint has no
-  !     physical meaning.  Its maximum is inside-horizon junk (measured at
-  !     r ~ 1.06 for r_excise = 1.0), not a boundary-operator error.
-  !
-  ! Shells are now keyed to the apparent horizon r_ah:
-  !
-  !   inside-horizon  [r_excise, r_ah)        reported, never gated
-  !   horizon shell   [r_ah, r_ah + w)        reported, this is the gate
-  !   exterior        [r_ah + w, inf)         reported, this is the claim
-  !
-  ! w = GR_NEAR_MASK_W cells (default 2).  Set GR_NEAR_MASK_W=0 to collapse
-  ! the horizon shell into the exterior.
-  ! ---------------------------------------------------------------------
+  ! Constraint shells keyed to the apparent horizon.
   near_mask_w = 2.0_dp
   call get_environment_variable("GR_NEAR_MASK_W", buf, status=envstat)
   if (envstat == 0) read(buf,*) near_mask_w
@@ -126,8 +80,6 @@ program main
   call get_environment_variable("GR_HORIZON_EVERY", buf, status=envstat)
   if (envstat == 0) read(buf,*) hz_every
 
-  ! Optional text-only mode for isolated evolution diagnostics. The default
-  ! remains full HDF5 output.
   write_hdf5_output = .true.
   call get_environment_variable("GR_WRITE_HDF5", buf, status=envstat)
   if (envstat == 0) write_hdf5_output = (trim(buf) /= '0')
@@ -135,20 +87,12 @@ program main
   call output_init('output', has_horizon=(hz_every > 0))
   call write_run_info()
 
-  ! Horizon finder setup (needs xg/zg from setu p_grid and the output/ directory)
+  ! Horizon finder
   if (hz_every > 0) then
-    hz_eqsym = (zg(1) > -1.0e-12_dp)          ! z>=0 only  ->  equatorial symmetry
-    ! The grid spans both hemispheres, but the centered Kerr horizon is still
-    ! reflection-symmetric. Keep both z hemispheres for interpolation while
-    ! constraining the surface fit to even Legendre modes.
+    hz_eqsym = (zg(1) > -1.0e-12_dp)
     hz_nl = 8
-    ! requires xg(1) = 0 or dx/2 (and zg(1) = 0 or dz/2 if hz_eqsym); the
-    ! first interior point is array index (1,1) -- change the last two
-    ! arguments of horizon_adm_from_state below if you have low-side ghosts.
     call horizon_init_grid(xg(1), zg(1), dx, dz, Nx, Nz, hz_eqsym)
-    ! The finder's 4th-order stencil must not read the frozen interior.
-    ! For excision runs the horizon module extends its mask outward by 1.5 cells;
-    ! for moving-puncture runs there is no excised interior.
+    ! Keep the finder stencil away from the excised interior.
     if (initial_data_mode == 2) then
       call horizon_set_excision(0.0_dp, bh_spin)
     else
@@ -164,8 +108,7 @@ program main
   print '(A,F6.3,A,F6.3,A,F6.3)', " dx=", dx, "  dy=", dy, "  dz=", dz
   print '(A,F6.3,A,F6.3)', " BH mass M=", bh_mass, "   spin a=", bh_spin
   if (initial_data_mode == 2) then
-    ! Isotropic-coordinate reference radius.  For Bowen-York puncture data the
-    ! apparent horizon is near M/2 (isotropic Schwarzschild) even with spin.
+    ! Rough reference radius for puncture data.
     r_horizon = 0.5_dp*sqrt(max(bh_mass**2 - bh_spin**2, 0.0_dp))
     if (r_horizon <= 0.0_dp) r_horizon = 0.25_dp*bh_mass
   else
@@ -221,10 +164,7 @@ program main
   call set_excision_background(u)
   call init_deriv_stencils()
 
-  ! Build the excision mask and fill the horizon interior BEFORE any
-  ! derivative-consuming routine (the Hamiltonian diagnostic below, then
-  ! every RHS evaluation in the time loop) touches u. Without this, the
-  ! first calls run against an unbuilt excision mask.
+  ! Build the excision mask and fill the interior before taking derivatives.
   call extrapolate_excised(u)
   if (initial_data_mode /= 2) then
     call excision_characteristic_check(u, char_speed, n_char_bad)
@@ -239,9 +179,7 @@ program main
   call hamiltonian_constraint(u, Hgrid, imin, imax, kmin, kmax)
   call momentum_constraint(u, Mgrid, Mterms)
 
-  ! Shells keyed to the horizon, not to r_excise -- see the note near
-  ! near_mask_w above.  At t=0 the horizon has not been found yet, so
-  ! shell_radius() falls back to the analytic r_+.
+  ! At t=0 we don't have a found horizon yet, so shell_radius() falls back to r_+.
   r_ah = shell_radius()
   shell_w = near_mask_w*max(dx,dz)
   call shell_stats(r_excise, r_ah, junk_H, junk_R, junk_M, junk_n, skip_i, skip_k)
@@ -262,9 +200,7 @@ program main
     print '(A,F8.4,A,ES12.4)', "   z=", zg(k), "   H=", Hgrid(imin,k)
   end do
 
-  ! Representative axis point comfortably outside the excision radius, used
-  ! for the lapse trace below (should evolve smoothly, unlike the frozen
-  ! interior).
+  ! Axis point outside the excision radius for the lapse trace.
   axis_k = 1
   do k = kmin, kmax
     if (diag_radius(xg(1), zg(k)) >= r_excise + 1.0_dp) then
@@ -278,9 +214,7 @@ program main
 
   if (hz_every > 0) call update_horizon(0, 0.0_dp)
 
-  ! The fastest principal gauge characteristic is sqrt(2) times the
-  ! light speed.  Include that factor in the explicit RK4 CFL bound rather
-  ! than relying on a coordinate-speed diagnostic after the step.
+  ! Use the gauge characteristic speed (sqrt(2)*alpha) in the CFL bound.
   dt = cfl * min(dx, dz) / sqrt(2.0_dp)
   t = 0.0_dp
   print '(A,F8.5)', " Time step dt = ", dt
@@ -313,8 +247,7 @@ program main
     end if
   end if
 
-  ! t=0 diagnostics/snapshot, using the whole-domain Hmax/Hrms already
-  ! computed above (step 0 has no exterior-only recomputation).
+  ! t=0 diagnostics/snapshot.
   if (write_hdf5_output) then
     call output_write_diagnostics(0, t, dt, Nx, Nz, u, Hmax, Hrms, horizon_vals=hz_vals)
     call output_write_snapshot(0, t, 'output', Nx, Nz, xg, zg, u, horizon_vals=hz_vals)
@@ -334,9 +267,7 @@ program main
     end if
     t = t + dt
 
-    ! Shift / Gamma-driver diagnostic.  Off by default (it prints every step);
-    ! enable with GR_DIAG_SHIFT=1.  It is the fastest way to see whether the
-    ! Gamma-driver is actually tracking its profile or decaying to zero.
+    ! Optional shift/Gamma-driver trace (GR_DIAG_SHIFT=1).
     block
       logical :: diag_shift
       integer :: dstat, read_stat, diag_flag
@@ -374,8 +305,7 @@ program main
       end if
     end block
 
-    ! Near-boundary / inner-ring diagnostic: report at the ordinary output
-    ! cadence, so a long run remains usable while still showing growth.
+    ! Near-boundary diagnostic at the usual output cadence.
     if (mod(n, max(1,out_every)) == 0 .or. n == nsteps) then
     block
       integer :: ii, kk0, ai, ak, pI, pK, kI, kK
@@ -420,7 +350,7 @@ program main
     end block
     end if
 
-    ! lightweight safety net: report (but do not spam) any NaN outside excision
+    ! Warn if NaNs show up outside the excised region.
     block
       integer :: ii, kk0
       logical :: found
@@ -471,7 +401,7 @@ program main
       ! the long-term indicator: it falls monotonically from the first cell
       ! outside the mask because an inward lapse mode is allowed to collapse
       ! there, and it is what drives f(alpha) and hence d_t alpha at long
-      ! times.  See baseline/GAUGE_COLLAPSE.md.
+      ! times.
       alpha_min = u(1,1,IALPHA)
       do k = kmin, kmax
         do i = imin, imax
@@ -666,12 +596,6 @@ contains
 
     hz_vals = [1.0_dp, hz%area, hz%m_irr, hz%j_spin, hz%m_h, hz%hmin, hz%hmax]
 
-    ! Stationarity guard.  For a single stationary vacuum black hole the found
-    ! surface must stay put.  A steady inward drift means the gauge has no
-    ! puncture anchoring the interior -- the lapse never vanishes at r_excise,
-    ! the interior degenerates, and the run will eventually blow up near the
-    ! inner boundary.  Warn as soon as the drift is unambiguous rather than
-    ! letting the user find out 18000 steps later.
     if (hz_ref <= 0.0_dp) then
       hz_ref = hz%hmin
       inv_ref_mirr = hz%m_irr
@@ -679,25 +603,19 @@ contains
     else
       drift = hz_ref - hz%hmin
       if (drift > hz_drift_tol) then
-        print '(A,I0,A,ES10.4,A,ES10.4,A,ES10.4,A,ES10.4,A)', &
+        print '(A,I0,A,ES10.4,A,ES10.4,A,ES10.4,A)', &
           " [horizon] step ", step, ": r_min moved ", hz_ref, " -> ", hz%hmin, &
-          "  (d=", drift, ', rate=', drift/max(tnow,1.0e-12_dp), '/t)'
-        print '(A)', "   NOTE: coordinate drift of the horizon position is not by"
-        print '(A)', "   itself a failure; compare the invariants below."
-        hz_drift_tol = 2.0_dp*drift      ! escalate to the next doubling
+          "  (drift=", drift, ")"
+        hz_drift_tol = 2.0_dp*drift
       end if
-      dmirr = abs(hz%m_irr  - inv_ref_mirr )/max(abs(inv_ref_mirr ),1.0e-30_dp)
-      darea = abs(hz%area  - inv_ref_area )/max(abs(inv_ref_area ),1.0e-30_dp)
+      dmirr = abs(hz%m_irr - inv_ref_mirr) / max(abs(inv_ref_mirr), 1.0e-30_dp)
+      darea = abs(hz%area  - inv_ref_area) / max(abs(inv_ref_area), 1.0e-30_dp)
       if (dmirr > inv_tol .or. darea > inv_tol) then
-        print '(A,I0,A,ES10.4,A,ES10.4,A,ES10.4,A,ES10.4,A)', &
-          " [horizon] step ", step, ": INVARIANT DRIFT  dM_irr/M_irr=", dmirr, &
+        print '(A,I0,A,ES10.4,A,ES10.4,A,ES10.4,A)', &
+          " [horizon] step ", step, ": invariant drift  dM_irr/M_irr=", dmirr, &
           "  dA/A=", darea, "  (limit ", inv_tol, ")"
-        print '(A)', "   -> the evolved black hole is NOT stationary. The"
-        print '(A)', "   spacetime itself is changing, which is a genuine failure."
         if (hz_abort_drift) then
-          print '(A,I0,A,I0,A)', " ABORT at step ", step, " (of ", nsteps, &
-            " requested)."
-          print '(A)', " Set GR_HZ_ABORT=0 to run past this and collect output."
+          print '(A,I0,A,I0,A)', " ABORT at step ", step, " (of ", nsteps, " requested)."
           error stop 'horizon invariants drift: evolution is not stationary'
         end if
       end if

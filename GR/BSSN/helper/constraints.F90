@@ -8,8 +8,6 @@ module constraints_mod
   use stencil_mod, only: stencil_t, compute_stencil
   use excision_mod, only: excision_status, EXCISED
   use cartoon_mod, only: get_neighbor
-  !use hydro_vars_mod, only: ID, ISX, ISY, ISZ, ITAU
-  !use primitive_recovery_mod, only: con2prim
   implicit none
   private
   public :: hamiltonian_constraint, momentum_constraint
@@ -17,9 +15,7 @@ module constraints_mod
 
 contains
 
-  ! ---------------------------------------------------------------------------
-  ! ---------------------------------------------------------------------------
-  ! Vacuum momentum constraint, in ADM form.
+  ! Vacuum momentum constraint (ADM form).
   !
   !     M^i = D_j S^{ij} = 0 ,     S^{ij} = K^{ij} - gamma^{ij} K .
   !
@@ -55,7 +51,7 @@ contains
   !   ADM evaluation of the same state it disagreed by far more than the
   !   discretisation error, and the gap did NOT shrink under refinement --
   !   an algebraic identity failure, not a truncation error.  See
-  !   baseline/MOMENTUM_FINDINGS.md.
+  !   (see momentum constraint notes).
   !
   !   Do not reintroduce coefficients here from memory of the literature.  The
   !   pieces below follow from the derivation above and are the ones verified

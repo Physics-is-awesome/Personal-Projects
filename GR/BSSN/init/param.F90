@@ -34,44 +34,14 @@ module params_mod
   real(dp) :: bh_center_x = 0.0_dp, bh_center_z = 0.0_dp
   real(dp) :: star_center_x = 0.0_dp, star_center_z = 0.0_dp
 
-  ! --- Gauge ---
-  real(dp) :: gauge_eta = 2.0_dp  ! Gamma-driver damping, ~ 2/M
-  real(dp) :: gauge_eta_r0 = 0.0_dp ! Puncture eta damping radius; 0=constant eta
-  ! Sign of the analytic puncture driver Gamma^a = puncture_sign * 2M x^a / r^3.
-  ! UNVALIDATED.  Matching Schwarzschild asymptotically requires an INWARD
-  ! Gbar^r ~ -M/(2r^2), but the normalisation and sign are not pinned down
-  ! against a solved puncture solution, because that solve is not
-  ! implemented.  Only consulted when gamma_driver_mode == 1 (off by default).
+  ! Gauge
+  real(dp) :: gauge_eta = 2.0_dp
+  real(dp) :: gauge_eta_r0 = 0.0_dp
   real(dp) :: puncture_sign = -1.0_dp
-  ! Bona-Masso slicing  d_perp alpha = -alpha^2 f K,  f = 2/alpha for
-  ! 1+log (mode 0) or f = 1/alpha for maximal slicing (mode 1).
-  ! mode 2 freezes the Kerr-Schild lapse; pair with gamma_driver_mode=2.
-  ! The Kerr-Schild initial data is a static gauge, so evolving it with
-  ! maximal slicing produces a much smaller gauge transient than 1+log.
-  ! 4 = experimental spatial DBM lapse profile; requires route-C initial data.
   integer  :: slicing_mode = 0
-  ! 0 = legacy: d_t Gbar = RHS_Gam - eta*Gbar   (Gbar is coupled to the
-  !     Gtilde equations and is only damped towards ZERO -- no puncture)
-  ! 1 = puncture: d_t Gbar = -eta (Gbar - puncture_sign*2M x^a/r^3)
-  ! 2 = freeze Kerr-Schild shift and driver (stationary-background control)
-  ! 3 = advective Gamma-driver, (d_t-beta.D)beta=3/4 B and
-  !     (d_t-beta.D)B=(d_t-beta.D)Lambda-eta B (experimental)
-  ! 4 = non-advective Gamma-driver, d_t beta=3/4 B and
-  !     d_t B=d_t Lambda-eta B (stationary-shift compatibility candidate)
   integer  :: gamma_driver_mode = 4
-  ! Puncture-lapse shaping for the INITIAL data:
-  !   0 = off: lapse is whatever Kerr-Schild gives (maximal-slicing like,
-  !       alpha ~ 0.707 at the horizon -- does NOT vanish anywhere)
-  !   1 = puncture: rescale alpha by a factor vanishing at r_excise so the 1+log
-  !       lapse reaches zero on the excision boundary.
-  ! This is a diagnostic knob; it changes the solution and therefore injects a
-  ! constraint violation.  Validated only by the horizon-drift guard.
   integer  :: puncture_lapse_mode = 1
-  ! 0 = phi=(1/12)ln det gamma (det gamma-tilde = 1)
-  ! 1 = phi=(1/4)ln(1+2H)    (standard Kerr-Schild, gamma-tilde -> delta)
   integer  :: conformal_factor_mode = 0
-  ! 0 = Kerr-Schild initial data (legacy/production)
-  ! 1 = Dennison-Baumgarte-Montero trumpet initial data (route C)
   integer  :: initial_data_mode = 2
 
   ! --- Time evolution ---
@@ -88,16 +58,7 @@ module params_mod
 
 contains
 
-!==============================================================
-! Set up all run parameters:
-!   1. start from the compiled-in defaults above
-!   2. read a .par file, if present, overriding matched keys
-!   3. apply any GR_* environment-variable overrides on top
-!      (handy for one-off tweaks without editing the .par file)
-!   4. derive the grid spacings
-!
-! par_file defaults to "params.par" if not given.
-!==============================================================
+  ! Load defaults, then .par file, then GR_* environment overrides.
   subroutine init_params(par_file)
     character(len=*), intent(in), optional :: par_file
     real(dp) :: r_horizon
@@ -149,13 +110,8 @@ contains
     if (excision_order < 1 .or. excision_order > 4) then
       error stop 'Parameter error: excision_order must be in [1,4]'
     end if
-    ! Horizon radius in the coordinate system of the chosen initial data.
-    !   mode 0/1 (Kerr-Schild / DBM trumpet): Kerr outer horizon r_+ = M + sqrt(M^2-a^2)
-    !   mode 2   (isotropic puncture): Schwarzschild isotropic horizon at r_iso = M/2
-    !     (spinning Bowen-York is slightly smaller; M/2 is conservative)
     r_horizon = bh_mass + sqrt(bh_mass**2 - bh_spin**2)
     if (initial_data_mode == 2) r_horizon = 0.5_dp * bh_mass
-    ! Moving-puncture mode (2): no excision surface; r_excise is ignored.
     if (initial_data_mode /= 2) then
       if (r_excise >= r_horizon) error stop 'Parameter error: r_excise must lie inside the black-hole horizon'
     end if
@@ -165,13 +121,7 @@ contains
     dy = dx
   end subroutine init_params
 
-!==============================================================
-! Read a "key = value" .par file, one setting per line.
-! '#' and '!' start comments (both inline and full-line).
-! Blank lines are skipped. Keys are matched case-insensitively.
-! A missing file is not an error: the compiled-in defaults
-! (or earlier layers) are simply left in place.
-!==============================================================
+  ! Read key = value pairs from a .par file.
   subroutine read_params(par_file)
     character(len=*), intent(in) :: par_file
     integer :: unit, ios, eq_pos, hash_pos, bang_pos

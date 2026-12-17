@@ -43,7 +43,6 @@ contains
     alpha = 1.0_dp / sqrt(1.0_dp + 2.0_dp*H)
     beta_lower = 2.0_dp*H*l
   end subroutine kerr_schild_point
-  ! turn metrics into BSSN variables
   subroutine set_kerr_schild_id(u)
     real(dp), intent(inout) :: u(:,:,:)
     integer :: i, k
@@ -55,17 +54,6 @@ contains
       do i = 1, Nx
         call kerr_schild_adm(xg(i), 0.0_dp, zg(k), gij, gijinv, alpha, beta_upper, Kij)
 
-        ! --- Conformal factor -------------------------------------------
-        ! mode 0 (legacy): phi = (1/12) ln det gamma, so det gamma-tilde = 1.
-        !   This is a legal BSSN gauge but it is NOT the conventional choice:
-        !   gamma-tilde stays far from flat, and the standard 1+log puncture
-        !   construction (in which gamma-tilde -> delta in the punctured
-        !   coordinates) cannot be expressed in it.
-        !
-        ! mode 1 (standard): psi^4 = 1 + 2H, i.e. phi = (1/4) ln(1+2H), the
-        !   conventional Kerr-Schild conformal factor used by puncture codes.
-        !   gamma-tilde = gamma / psi^4.
-        ! -----------------------------------------------------------------
         detg = gij(1,1)*(gij(2,2)*gij(3,3)-gij(2,3)*gij(2,3)) &
              - gij(1,2)*(gij(1,2)*gij(3,3)-gij(2,3)*gij(1,3)) &
              + gij(1,3)*(gij(1,2)*gij(2,3)-gij(2,2)*gij(1,3))
@@ -98,22 +86,7 @@ contains
     end do
   end subroutine set_kerr_schild_id
 
-  ! ---------------------------------------------------------------------------
-  ! Puncture shaping factor for the initial lapse.
-  !
-  !   f(r) = (r^2 - r_excise^2) / (r^2 + r_excise^2)
-  !
-  ! f = 0 at r = r_excise (so the 1+log lapse reaches zero on the excision
-  ! boundary), f -> 1 as r -> infinity, and f' = 0 at r = r_excise, so the lapse
-  ! is smooth across the puncture to second order.  It uses the plain grid
-  ! radius because the puncture is a property of the Cartesian grid, not of the
-  ! Kerr-Schild radial coordinate.
-  !
-  ! NOTE: this CHANGES the solution.  It is a diagnostic for the gauge-drift
-  ! hypothesis, not constraint-satisfying initial data -- expect an O(1)
-  ! Hamiltonian-constraint violation at t=0 wherever f differs appreciably
-  ! from 1.
-  ! ---------------------------------------------------------------------------
+  ! Smooth shaping factor for the initial lapse near the excision radius.
   function puncture_lapse_shape(x, z) result(f)
     real(dp), intent(in) :: x, z
     real(dp) :: f, r2
@@ -125,21 +98,7 @@ contains
     end if
   end function puncture_lapse_shape
 
-  !---------------------------------------------------------------------------
-  ! Puncture initial data (conformally flat, Bowen-York).
-  !
-  ! Conformal factor is regularized as
-  !     psi = psi_s + chi,    psi_s = 1 + M/(2r)
-  ! so that finite differences are taken of the smooth field chi.  For spin=0,
-  ! chi = 0 exactly.  For spin!=0, chi solves the flat-space Hamiltonian
-  ! constraint
-  !     Delta chi + (1/8) (psi_s + chi)^(-7) Abar^2 = 0,    chi -> 0 at infinity,
-  ! with Bowen-York conformal extrinsic curvature (spin S = bh_spin along +z):
-  !     Abar_ij = (6/r^3) n_(i eps_j)kl S^k n^l,   Abar^2 = 18 S^2 x^2 / r^8.
-  ! At y=0 (Cartoon plane) the only nonzero components are
-  !     Abar_xy = 3 S x^2 / r^5,   Abar_yz = 3 S x z / r^5.
-  ! The BSSN conformal traceless extrinsic curvature is Atilde_ij = psi^(-6) Abar_ij.
-  !---------------------------------------------------------------------------
+  ! Conformally flat puncture data (Bowen-York for spin).
   subroutine set_puncture_id(u)
     real(dp), intent(inout) :: u(:,:,:)
     integer :: i, k
@@ -203,14 +162,7 @@ contains
     deallocate(chi)
   end subroutine set_puncture_id
 
-  !---------------------------------------------------------------------------
-  ! Iterative solve for chi = psi - 1 - M/(2r) on the axisymmetric (x,z) grid.
-  !
-  ! Equation:  Delta chi = S(chi),  S = -(1/8)(psi_s+chi)^(-7) Abar^2
-  ! with Abar^2 = 18*S^2*x^2/r^8 (zero at x=0 and at puncture).  Boundary chi=0
-  ! on outer domain boundaries; axis regularity at x=0 (i=1); chi=0 at puncture.
-  ! Simple damped Jacobi/GS sweep with under-relaxation.
-  !---------------------------------------------------------------------------
+  ! Solve for the regular correction chi = psi - 1 - M/(2r).
   subroutine solve_puncture_chi(chi)
     real(dp), intent(inout) :: chi(:,:)
     integer :: i, k, it, ip, kp
