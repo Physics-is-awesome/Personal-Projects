@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinelanguage{Julia}{
+  morekeywords={using,function,return,end,for,in,if,else,struct,abstract,type,where,let,do,begin},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+\lstset{
+  language=Julia,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black},
+  stringstyle=\color{orange!60!black},
+  showstringspaces=false,
+  columns=fullflexible,
+  frame=single,
+  breaklines=true,
+}
+
+\title{MetriplecticDG (Phase I): Short Usage Guide}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Scope}
+\texttt{MetriplecticDG} is a Julia package for structure-preserving discretizations of
+metriplectic systems. Phase~I provides foundational 1D discontinuous Galerkin (DG)
+numerical infrastructure only: Legendre basis functions, Gauss--Legendre quadrature,
+affine element geometry, local mass matrices, local $L^2$ projection, and
+reference/physical differentiation. It does not yet include numerical fluxes,
+weak DG operators, physical models, metriplectic brackets, or time integrators.
+
+\section{Setup}
+From the package root:
+\begin{lstlisting}
+julia --project=.
+\end{lstlisting}
+Then load the package:
+\begin{lstlisting}
+using MetriplecticDG
+\end{lstlisting}
+
+Run the automated tests with:
+\begin{lstlisting}[language=bash]
+julia --project=. -e 'using Pkg; Pkg.test()'
+\end{lstlisting}
+
+\section{Mathematical conventions}
+The reference element is $\xi\in[-1,1]$. Legendre polynomials use the standard
+normalization
+\[
+P_n(1)=1, \qquad \int_{-1}^{1} P_m(\xi)P_n(\xi)\,d\xi = \frac{2}{2n+1}\delta_{mn}.
+\]
+An affine physical element $K=[a,b]$ is mapped by
+\[
+x(\xi)=\frac{a+b}{2}+\frac{b-a}{2}\xi, \qquad J=\frac{dx}{d\xi}=\frac{b-a}{2},
+\qquad \frac{d}{dx}=\frac{2}{b-a}\frac{d}{d\xi}.
+\]
+
+For a discrete functional $F(u_h)$ with coefficient vector $u$, the coefficient-space
+gradient $\nabla_u F$ is distinct from the $L^2$/variational-derivative coefficients
+$\delta$ satisfying
+\[
+M\delta = \nabla_u F, \qquad \delta = M^{-1}\nabla_u F.
+\]
+Phase~I provides mass-matrix solves for this conversion but does not implement a
+functional-derivative framework.
+
+\section{Basic workflow}
+\subsection{Geometry and approximation spaces}
+\begin{lstlisting}
+elem  = LineElement(0.0, 2.0)   # physical element [a,b]
+basis = LegendreBasis(4)        # P_0,...,P_4 on [-1,1]
+rule  = gauss_legendre(5)       # N-point rule, exact up to degree 2N-1
+\end{lstlisting}
+
+\subsection{Quadrature}
+\begin{lstlisting}
+nodes = quadrature_nodes(rule)
+weights = quadrature_weights(rule)
+
+I = integrate(x -> x^4, rule, 0.0, 2.0)  # mapped interval integral
+\end{lstlisting}
+
+\subsection{Basis evaluation}
+\begin{lstlisting}
+xi = 0.25
+vals  = evaluate(basis, xi)             # [P_0(xi), ..., P_p(xi)]
+dvals = evaluate_derivative(basis, xi)  # [P_0'(xi), ..., P_p'(xi)]
+
+V = vandermonde(basis, nodes)           # V[i,k+1] = P_k(nodes[i])
+D = derivative_vandermonde(basis, nodes)
+\end{lstlisting}
+In-place variants are available: \texttt{evaluate!}, \texttt{evaluate\_derivative!},
+\texttt{vandermonde!}, \texttt{derivative\_vandermonde!}.
+
+\subsection{Mass matrix}
+\begin{lstlisting}
+M  = assemble_mass_matrix(basis, rule, elem)
+lm = local_mass_matrix(basis, rule, elem)  # matrix + Cholesky factorization
+
+y = mass_matrix_apply(lm, coeffs)
+x = mass_matrix_solve(lm, rhs)             # solves M*x = rhs (no inverse)
+\end{lstlisting}
+For Legendre basis on an affine element, the analytical mass matrix is
+$M_{ij} = \frac{b-a}{2i+1}\delta_{ij}$ (zero-based polynomial degrees).
+
+\subsection{Local $L^2$ projection}
+Project a scalar function $f$ onto the local DG basis by solving $M c=b$,
+$b_i=\int_K f(x)\phi_i(x)\,dx$:
+\begin{lstlisting}
+f(x) = sin(pi*x) + 0.2*cos(3x)
+coeffs = project_l2(f, basis, rule, elem)
+
+x  = 0.5
+fh = evaluate_polynomial(coeffs, basis, elem, x)  # reconstructed value
+
+# values at reference nodes:
+vals = reconstruct(coeffs, basis, nodes)
+\end{lstlisting}
+Choose a quadrature rule accurate for the projection integrals (for smooth $f$,
+use more than $p+1$ points).
+
+\subsection{Differentiation}
+Pointwise reference/physical derivatives:
+\begin{lstlisting}
+dudxi = differentiate_reference(coeffs, basis, nodes)
+dudx  = differentiate_physical(coeffs, basis, nodes, elem)
+\end{lstlisting}
+Coefficient-space derivative (reference or physical):
+\begin{lstlisting}
+dc_ref  = derivative_coefficients(coeffs, basis)         # du/dxi coefficients
+dc_phys = derivative_coefficients_physical(coeffs, basis, elem)
+\end{lstlisting}
+These are basis/coefficient differentiation operators; weak DG derivatives and
+numerical fluxes are not implemented in Phase~I.
+
+\section{Example script}
+The included demo runs a projection/convergence study:
+\begin{lstlisting}[language=bash]
+julia --project=. scripts/polynomial_projection.jl
+\end{lstlisting}
+
+\section{Public API summary}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Category & Main functions/types \\
+\midrule
+Geometry & \texttt{LineElement}, \texttt{reference\_to\_physical}, \texttt{jacobian}, \texttt{derivative\_scale} \\
+Quadrature & \texttt{gauss\_legendre}, \texttt{map\_to\_interval}, \texttt{integrate} \\
+Basis & \texttt{LegendreBasis}, \texttt{evaluate(!)}, \texttt{vandermonde(!)} \\
+Mass matrix & \texttt{assemble\_mass\_matrix}, \texttt{local\_mass\_matrix}, \texttt{mass\_matrix\_solve(!)} \\
+Projection & \texttt{project\_l2(!)}, \texttt{evaluate\_polynomial}, \texttt{reconstruct(!)} \\
+Differentiation & \texttt{differentiate\_physical}, \texttt{derivative\_coefficients(!)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

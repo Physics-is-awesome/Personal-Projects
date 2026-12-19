@@ -36,19 +36,13 @@ hz_every = 500
 ko_eps    = 0.2   #0.2 is what it was   # Kreiss-Oliger dissipation strength, typical 0.1-0.5
 # Optional empirical outer buffer damping. Disabled in the production baseline;
 # enable only for a controlled domain/reflection sweep.
-outer_sponge_width    = 0.0
-outer_sponge_strength = 0.0
-r_excise  = 1.5      # route-C trumpet surface: R0 < r_excise < r_+
-excision_order = 3   # bounded inner-boundary extension (see baseline/EXCISION_ORDER_DECISION.md)
+outer_sponge_width    = 2.0
+outer_sponge_strength = 0.5
+r_excise  = 0.2      # puncture (isotropic) excision: must be inside the isotropic
+                     # horizon at r_iso = M/2 = 0.5 for Schwarzschild.
+excision_order = 3
 excision_sat = false # guarded until exact BSSN characteristic data are available.
-                     # Do NOT enable: with KS data + DBM f the penalty target is
-                     # a frozen background that is not the solution, and it
-                     # crashes at t/M=0.62 regardless of r_excise.  See
-                     # baseline/EXCISION_SAT_CRASH.md.
 
 initial_data_mode = 2 # Schwarzschild puncture (conformally flat)
 slicing_mode = 0 # 1+log
-gamma_driver_mode = 4 # non-advective Gamma-driver (B=0 fixed point)
-                    # These are the matching gauge modes for the route-C data.
-                    # Do not pair them with Kerr-Schild data; that is a
-                    # different gauge/data system and develops secular drift.
+gamma_driver_mode = 3 # advective Brown et al. Gamma-driver (better long-term for puncture)

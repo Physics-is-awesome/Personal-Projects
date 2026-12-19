@@ -1,0 +1,33 @@
+\documentclass{article}\usepackage{amsmath,amssymb}
+
+\newcommand{\dgjump}[1]{\left[\!\left[#1\right]\!\right]}
+\newcommand{\dgavg}[1]{\left\{\!\left\{#1\right\}\!\right\}}
+\newcommand{\bn}{\mathbf{n}}
+\begin{document}
+% requires the macros in metridg.latex.LATEX_PREAMBLE (\dgjump, \dgavg, \bn)
+\subsection*{Step 0: continuous weak statement}
+R(v) = int\_Omega (Dt u - rhs) v = 0 for all v; no discretisation yet.
+\subsection*{Step 1: element partition}
+Integrals split over elements; every grad/div is declared elementwise (broken, grad\_h/div\_h): on a discontinuous space the continuous operators are distributions with face contributions, which stage 2-4 account for explicitly.
+\par\textit{Assumption:} broken operators grad\_h/div\_h act elementwise on DG fields
+\subsection*{Step 2: integration by parts}
+Differentiated terms are integrated by parts on each element; traces of discontinuous quantities on element boundaries are replaced by single-valued NUMERICAL FLUX placeholders (FluxSym). Which terms are integrated by parts, and how many times, is a modelling choice recorded here (option ibp=...).
+\subsection*{Step 3: element boundaries -> faces}
+Each interior face is shared by two elements; since the flux placeholder is single-valued and I is bilinear in (trace of v, orientation), the two contributions combine into a jump of the test function. Physical boundary faces are kept separate.  (periodic: all faces are interior, no boundary faces.)
+\par\textit{Assumption:} numerical flux placeholders are single-valued on interior faces
+\subsection*{Step 4: numerical flux substitution}
+Placeholders replaced by the chosen flux families; every term is tagged by why it is there (required-by-IBP / stability / adjoint-consistency / ...). Unselected placeholders remain and are reported as open decisions.
+\par\textit{Assumption:} flux linear-homogeneous in u (Phi = a u), verified symbolically; |a.n| is then the exact wave speed
+\par\textit{Assumption:} adjoint-consistency term assumes the operator is self-adjoint (M symmetric)
+\subsection*{Final semi-discrete forms}
+\begin{align*}
+R(v_{u}) =
+&\sum_{K\in\mathcal T_h}\int_{K}\partial_t\,u v_{u}\,dx\quad\text{[mass]} \\
+&+ \sum_{K\in\mathcal T_h}\int_{K}-\boldsymbol{a} u\cdot \nabla_h v_{u}\,dx\quad\text{[ibp-volume[0]]} \\
+&+ \sum_{F\in\mathcal F_h^{i}}\int_{F}-\left(\dgavg{\boldsymbol{a} u}\cdot \bn - \frac{1}{2} \left|\boldsymbol{a}\cdot \bn\right| \dgjump{u}\right) \dgjump{v_{u}}\,ds\quad\text{[ibp-boundary[0]:F]} \\
+&+ \sum_{K\in\mathcal T_h}\int_{K}\left(\mathbb{M}\cdot \nabla_h u\right)\cdot \nabla_h v_{u}\,dx\quad\text{[ibp-volume[1]]} \\
+&+ \sum_{F\in\mathcal F_h^{i}}\int_{F}\left(\dgavg{\mathbb{M}\cdot \nabla u}\cdot \bn + \eta \dgjump{u}\right) \dgjump{v_{u}}\,ds\quad\text{[ibp-boundary[1]:F]} \\
+&+ \sum_{F\in\mathcal F_h^{i}}\int_{F}\dgjump{u} \dgavg{\mathbb{M}\cdot \nabla v_{u}}\cdot \bn\,ds\quad\text{[extra:adjoint-consistency]} \\
+&= 0
+\end{align*}
+\end{document}

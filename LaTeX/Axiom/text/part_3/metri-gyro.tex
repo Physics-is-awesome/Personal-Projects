@@ -1,8 +1,9 @@
-\chapter{Metriplectic Gyrokinetics}
+\chapter{Metriplectic Saga}
 
 \section{Scope}
-I want to get back to this later, but it seems at the moment this is outside of my abilities.
+While going straight to metiplectic gyrokinetic is above my pay-grade, I am going to slowly weasel around with new things building off one another as a larger project.
 
+I am going to start with a DG Metripletic Vlasov-Maxwell-Landau, but hope for this to just be the start of future related projects.
 \section{Reading and Notes}
 \subsection{List}
 
@@ -75,4 +76,819 @@ I want to get back to this later, but it seems at the moment this is outside of 
     \url{https://arxiv.org/pdf/1906.08313}
 
 \end{enumerate}
-\section{Electromagnetic Gyrokinetic}
+\section{Building the Base}
+
+\subsection{Choosing the Base: DG}
+
+I am inbetween Metriplectic PIC and
+
+\subsection{Notes}
+% ==============================================================================
+\subsubsection{Continuous Mathematical Formulation}
+% ==============================================================================
+
+\paragraph{The Metriplectic Framework}
+
+\PAPER\ (Sec.~2.1) Let $u(t,z) = (u^1, \dots, u^m)^T$ denote field variables over phase space $\Omega = \Omega_x \times \Omega_v$, where $\Omega_v = \R^d$ ($d = \dim \Omega_x$). The time evolution of any smooth functional $\calU[u]$ is governed by
+\begin{equation}\label{eq:metriplectic_evolution}
+\frac{\dd \calU}{\dd t} = \{\calU, \calF\} + (\calU, \calF),
+\end{equation}
+where $\calF = \calH - \calS$ is the generalized free-energy functional, $\calH$ is the Hamiltonian (total energy), and $\calS$ is the entropy functional.
+
+\begin{itemize}
+    \item \textbf{Poisson Bracket:} A bilinear, antisymmetric bracket
+    \begin{equation}
+    \{\calA, \calB\} = \int_\Omega \fder{\calA}{u^i} \, \mat{J}^{ij}(u) \, \fder{\calB}{u^j} \dd z,
+    \end{equation}
+    where $\mat{J}(u)$ is anti-self-adjoint and satisfies the Jacobi identity (Paper Eq.~(5)).
+    \item \textbf{Metric Bracket:} A bilinear, symmetric, negative semi-definite bracket
+    \begin{equation}
+    (\calA, \calB) = \int_\Omega \fder{\calA}{u^i} \, \mat{G}^{ij}(u) \, \fder{\calB}{u^j} \dd z,
+    \end{equation}
+    where $\mat{G}(u)$ is self-adjoint and negative semi-definite.
+\end{itemize}
+
+\PAPER\ (Sec.~2.1) \textbf{Degeneracy Conditions:} To enforce the First and Second Laws of Thermodynamics, the brackets must satisfy:
+\begin{enumerate}
+    \item $\calH$ is a Casimir of the metric bracket: $(\calA, \calH) = 0$ for all $\calA$.
+    \item $\calS$ is a Casimir of the Poisson bracket: $\{\calA, \calS\} = 0$ for all $\calA$.
+    \item $(\calA, \calA) \le 0$ for all $\calA$ (negative semi-definiteness).
+\end{enumerate}
+
+\DERIV\ Applying \eqref{eq:metriplectic_evolution} to $\calH$, $\calS$, and $\calF = \calH - \calS$ yields:
+\begin{align}
+\frac{\dd \calH}{\dd t} &= \{\calH, \calH - \calS\} + (\calH, \calH - \calS) = \underbrace{\{\calH, \calH\}}_{0 \text{ (antisym.)}} - \underbrace{\{\calH, \calS\}}_{0 \text{ (Casimir)}} + \underbrace{(\calH, \calF)}_{0 \text{ (Casimir)}} = 0, \\
+\frac{\dd \calS}{\dd t} &= \{\calS, \calF\} + (\calS, \calH - \calS) = 0 + 0 - (\calS, \calS) \ge 0, \\
+\frac{\dd \calF}{\dd t} &= \{\calF, \calF\} + (\calF, \calF) = (\calF, \calF) \le 0.
+\end{align}
+
+\paragraph{Derivation of the Landau Collision Operator from the Metric Bracket}
+
+\PAPER\ (Sec.~2.2, Eqs.~(12)--(15)) The multi-species Landau collision operator for species $s$ is
+\begin{equation}\label{eq:landau_strong}
+\pder{f_s}{t} = C[f_s](v) = \sum_{s'} \frac{c_{ss'}}{m_s} \nabla_v \cdot \int_{\Omega_v} U(v, v') \cdot J_{ss'}(v, v') \dd v',
+\end{equation}
+with collision constant $c_{ss'} = \frac{q_s^2 q_{s'}^2 \ln \Lambda}{8\pi \varepsilon_0^2}$, antisymmetric flux vector $J_{ss'}(v,v') = -J_{s's}(v',v)$ defined by
+\begin{equation}
+J_{ss'}(v,v') = \frac{f_{s'}(v')}{m_s} \nabla_v f_s(v) - \frac{f_s(v)}{m_{s'}} \nabla_{v'} f_{s'}(v'),
+\end{equation}
+and the symmetric, positive semi-definite Landau projection tensor
+\begin{equation}\label{eq:landau_tensor}
+U_{ij}(v, v') = \frac{1}{\abs{v - v'}} \left( \delta_{ij} - \frac{(v_i - v'_i)(v_j - v'_j)}{\abs{v - v'}^2} \right), \qquad U(v,v') \cdot (v - v') = \bm{0}.
+\end{equation}
+
+\DERIV\ \textbf{Weak Form to Metric Bracket (Paper Eqs.~(16)--(23)):}
+Multiply \eqref{eq:landau_strong} by a test function $g_s(v)$, integrate over $\Omega_v$, and integrate by parts (assuming $f_s \to 0$ as $\abs{v} \to \infty$):
+\begin{equation}
+\int_{\Omega_v} g_s(v) \pder{f_s}{t} \dd v = -\sum_{s'} \frac{c_{ss'}}{m_s} \int_{\Omega_v} \int_{\Omega_v} \nabla_v g_s(v) \cdot U(v,v') \cdot J_{ss'}(v,v') \dd v' \dd v.
+\end{equation}
+Summing over $s$, swapping dummy indices $(s, v) \leftrightarrow (s', v')$, and using $c_{ss'} = c_{s's}$, $U(v,v') = U(v',v)$, and $J_{s's}(v',v) = -J_{ss'}(v,v')$, we symmetrize the integral:
+\begin{equation}\label{eq:weak_sym}
+\sum_s \int_{\Omega_v} g_s(v) \pder{f_s}{t} \dd v = -\sum_{s,s'} \frac{c_{ss'}}{2} \int_{\Omega_v} \int_{\Omega_v} \left( \frac{1}{m_s} \nabla_v g_s(v) - \frac{1}{m_{s'}} \nabla_{v'} g_{s'}(v') \right) \cdot U(v,v') \cdot J_{ss'}(v,v') \dd v' \dd v.
+\end{equation}
+Define the Maxwell--Boltzmann entropy functional and linear test functional (Paper Eqs.~(19)--(20)):
+\begin{equation}
+\calS[f] = -T \sum_s \int_{\Omega_v} f_s \ln\left(\frac{f_s}{g}\right) \dd v, \qquad \calG[f] = \sum_s \int_{\Omega_v} g_s(v) f_s(v) \dd v.
+\end{equation}
+Their variational derivatives are:
+\begin{equation}
+\fder{\calS}{f_s} = -T \left( 1 + \ln\frac{f_s}{g} \right) \implies \nabla_v \fder{\calS}{f_s} = -T \frac{\nabla_v f_s}{f_s}, \qquad \fder{\calG}{f_s} = g_s(v).
+\end{equation}
+Substituting $\nabla_v f_s = -\frac{f_s}{T} \nabla_v \fder{\calS}{f_s}$ into $J_{ss'}$ yields:
+\begin{equation}
+J_{ss'}(v,v') = -\frac{f_s(v) f_{s'}(v')}{T} \left( \frac{1}{m_s} \nabla_v \fder{\calS}{f_s} - \frac{1}{m_{s'}} \nabla_{v'} \fder{\calS}{f_{s'}} \right).
+\end{equation}
+Inserting this into \eqref{eq:weak_sym} gives $\frac{\dd \calG}{\dd t} = (\calG, -\calS) = (\calG, \calF)$, where the metric bracket is (Paper Eq.~(23)):
+\begin{equation}\label{eq:multi_metric_bracket}
+(\calA, \calB)[f] = -\sum_{s,s'} \frac{c_{ss'}}{2T} \int_{\Omega_v}\int_{\Omega_v} \Gamma_{ss'}(\calA; v, v') \cdot U(v,v') f_s(v) f_{s'}(v') \cdot \Gamma_{ss'}(\calB; v, v') \dd v' \dd v,
+\end{equation}
+with $\Gamma_{ss'}(\calA; v, v') = \frac{1}{m_s}\nabla_v \fder{\calA}{f_s}(v) - \frac{1}{m_{s'}}\nabla_{v'} \fder{\calA}{f_{s'}}(v')$.
+
+\paragraph{Functionals, Variational Derivatives, and Casimirs}
+
+\PAPER\ (Sec.~2.2--2.3) For velocity-space collisional dynamics, the key functionals and their variational derivatives are summarized below:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Functional & Definition & $\delta(\cdot)/\delta f_s$ & $\Gamma_{ss'}(\cdot; v, v')$ \\
+\midrule
+Species Mass $\calM_s$ & $m_s \int_{\Omega_v} f_s \dd v$ & $m_s \delta_{ss_0}$ & $\bm{0}$ \\
+Total Momentum $\calP$ & $\sum_s m_s \int_{\Omega_v} v f_s \dd v$ & $m_s v$ & $\mathbf{I} - \mathbf{I} = \bm{0}$ \\
+Kinetic Energy $\calE$ & $\sum_s \frac{m_s}{2} \int_{\Omega_v} \abs{v}^2 f_s \dd v$ & $\frac{m_s}{2}\abs{v}^2$ & $v - v'$ \\
+Entropy $\calS$ & $\sum_s \int_{\Omega_v} s(f_s) \dd v$ & $s'(f_s)$ & $\frac{1}{m_s}\nabla_v s'(f_s) - \frac{1}{m_{s'}}\nabla_{v'} s'(f_{s'})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Because $\Gamma_{ss'}(\calM_s) = \bm{0}$, $\Gamma_{ss'}(\calP) = \bm{0}$, and $U(v,v') \cdot \Gamma_{ss'}(\calE) = U(v,v') \cdot (v - v') = \bm{0}$, it follows immediately that $(\calM_s, \calA) = (\calP, \calA) = (\calE, \calA) = 0$ for all $\calA$.
+
+\PAPER\ (Sec.~2.3, Eqs.~(28)--(38)) \textbf{Generalization:} Replacing $f_s(v) f_{s'}(v')$ with $M(f_s(v)) M(f_{s'}(v'))$ in the weight kernel $W_{ss'}$ preserves all Casimirs and the equilibrium state (determined solely by $\delta(\calF + \sum_i \lambda_i \calC_i) = 0$, the energy-Casimir principle, Paper Eq.~(10)), provided $W_{ss'}$ satisfies symmetry and $(v - v') \cdot W_{ss'} = \bm{0}$.
+
+% ==============================================================================
+\subsubsection{Galerkin Discretization}
+% ==============================================================================
+
+\paragraph{Approximation Space and Discrete Functional Derivatives}
+
+\PAPER\ (Sec.~3.1, Eqs.~(54)--(67)) Restricting to a single species in normalized units on a bounded velocity domain $\Omega_v$, the continuous metric bracket is (Paper Eq.~(54)):
+\begin{equation}\label{eq:single_bracket}
+(\calA, \calB)[f] = -\frac{1}{2} \int_{\Omega_v}\int_{\Omega_v} \Gamma(\calA; v', v'') \cdot M(f(v')) U(v', v'') M(f(v'')) \cdot \Gamma(\calB; v', v'') \dd v' \dd v'',
+\end{equation}
+where $\Gamma(\calA; v', v'') = \nabla_{v'} \fder{\calA}{f}(v') - \nabla_{v''} \fder{\calA}{f}(v'')$.
+
+Let $Q_h(\Omega_v) = \mathrm{span}\{\varphi_1, \dots, \varphi_N\} \subset H^1(\Omega_v) \subset L^2(\Omega_v)$ be a finite element space. The discrete distribution function is
+\begin{equation}
+f_h(t, v) = \sum_{i=1}^N \hat{f}_i(t) \varphi_i(v), \qquad \hatv{f}(t) = (\hat{f}_1, \dots, \hat{f}_N)^T \in \R^N.
+\end{equation}
+Any functional $\calA[f]$ restricted to $Q_h$ becomes a function $\hat{A}(\hatv{f}) = \calA[f_h]$.
+
+\DERIV\ \textbf{Representation of $\fder{\calA[f_h]}{f}$ (Paper Eqs.~(56)--(67)):}
+Enforcing the discrete duality pairing $\inner{\fder{\calA[f_h]}{f}}{g_h}_{L^2} = \nabla_{\hatv{f}} \hat{A} \cdot \hatv{g}$ for all $g_h = \sum_i \hat{g}_i \varphi_i$ requires expanding $\fder{\calA[f_h]}{f}$ in the $L^2$-dual basis $\{\psi_i\}$ satisfying $\int_{\Omega_v} \psi_i \varphi_j \dd v = \delta_{ij}$:
+\begin{equation}
+\fder{\calA[f_h]}{f}(v) = \sum_{i=1}^N \pder{\hat{A}}{\hat{f}_i} \psi_i(v).
+\end{equation}
+Writing $\psi_i(v) = \sum_{j=1}^N \mat{A}_{ij} \varphi_j(v)$ and taking the $L^2$ inner product with $\varphi_k$ gives $\sum_j \mat{A}_{ij} \mat{M}_{jk} = \delta_{ik}$, where $\mat{M}_{jk} = \int_{\Omega_v} \varphi_j(v) \varphi_k(v) \dd v$ is the symmetric positive-definite mass matrix ($\mat{M} \in \R^{N \times N}$). Hence $\mat{A} = \mat{M}^{-1}$, yielding Paper Eq.~(67):
+\begin{equation}\label{eq:discrete_fder}
+\fder{\calA[f_h]}{f}(v) = \sum_{i,j=1}^N \pder{\hat{A}}{\hat{f}_i} (\mat{M}^{-1})_{ij} \varphi_j(v).
+\end{equation}
+
+\paragraph{Discrete Metric Bracket and Semi-Discrete System}
+
+\PAPER\ (Sec.~3.2, Eqs.~(68)--(72)) Substituting \eqref{eq:discrete_fder} into \eqref{eq:single_bracket} yields the discrete metric bracket:
+\begin{equation}\label{eq:discrete_bracket}
+(\hat{A}, \hat{B})_h = \nabla \hat{A}^T \mat{G}(\hatv{f}) \nabla \hat{B}, \qquad \mat{G}(\hatv{f}) = \mat{M}^{-1} \mat{L}(\hatv{f}) \mat{M}^{-1},
+\end{equation}
+where the Landau matrix $\mat{L}(\hatv{f}) \in \R^{N \times N}$ has entries (Paper Eq.~(69)):
+\begin{equation}\label{eq:L_matrix}
+\mat{L}_{ij}(\hatv{f}) = -\frac{1}{2} \int_{\Omega_v}\int_{\Omega_v} \left( \nabla_{v'}\varphi_i(v') - \nabla_{v''}\varphi_i(v'') \right) \cdot M(f_h(v')) U(v', v'') M(f_h(v'')) \cdot \left( \nabla_{v'}\varphi_j(v') - \nabla_{v''}\varphi_j(v'') \right) \dd v' \dd v''.
+\end{equation}
+Choosing $\hat{A}(\hatv{f}) = \hatv{f}$ and $\hat{B}(\hatv{f}) = \hat{F}(\hatv{f}) = \hat{E}(\hatv{f}) - \hat{S}(\hatv{f})$ gives the semi-discrete ODE system (Paper Eq.~(72)):
+\begin{equation}\label{eq:semidiscrete_ode}
+\frac{\dd \hatv{f}}{\dd t} = \mat{G}(\hatv{f}) \nabla \hat{F}(\hatv{f}) = \mat{M}^{-1} \mat{L}(\hatv{f}) \mat{M}^{-1} \nabla \hat{F}(\hatv{f}).
+\end{equation}
+
+\paragraph{Structure Preservation: Symmetry, NSD, and Conservation}
+
+\PAPER\ (Sec.~3.3--3.4)
+\begin{itemize}
+    \item \textbf{Symmetry \& Negative Semi-Definiteness (NSD):} Since $U(v',v'')$ is symmetric positive semi-definite (PSD), $\mat{L}(\hatv{f})$ is symmetric NSD whenever $M(f_h(v')) M(f_h(v'')) \ge 0$ (sufficient condition: $M(f_h) \ge 0$ everywhere). Because $\mat{M}^{-1}$ is symmetric, $\mat{G} = \mat{M}^{-1} \mat{L} \mat{M}^{-1}$ is congruent to $\mat{L}$ and therefore also symmetric NSD.
+    \item \textbf{Exact Casimir Conservation:} Assume $\{1, v, \abs{v}^2\} \subset Q_h(\Omega_v)$ (e.g., quadratic Lagrange elements $p \ge 2$). Then there exist exact coefficient vectors $\mathbf{1}, \hatv{v}, \hatv{\varepsilon} \in \R^N$ such that $\sum_i \mathbf{1}_i \varphi_i = 1$, $\sum_i \hatv{v}_i \varphi_i = v$, and $\sum_i \hatv{\varepsilon}_i \varphi_i = \abs{v}^2$. The discrete invariants are (Paper Eq.~(75)):
+    \begin{equation}
+    \hat{M}(\hatv{f}) = \mathbf{1}^T \mat{M} \hatv{f}, \qquad \hat{P}(\hatv{f}) = \hatv{v}^T \mat{M} \hatv{f}, \qquad \hat{E}(\hatv{f}) = \frac{m}{2} \hatv{\varepsilon}^T \mat{M} \hatv{f}.
+    \end{equation}
+    By linearity of $\nabla_v$, we have $\mathbf{1}^T \mat{L}(\hatv{f}) = \bm{0}$, $\hatv{v}^T \mat{L}(\hatv{f}) = \bm{0}$, and $\hatv{\varepsilon}^T \mat{L}(\hatv{f}) = \bm{0}$ identically for all $\hatv{f}$, ensuring $\frac{\dd \hat{M}}{\dd t} = \frac{\dd \hat{P}}{\dd t} = \frac{\dd \hat{E}}{\dd t} = 0$.
+    \item \textbf{Semi-Discrete H-Theorem:} Using $\hat{F} = \hat{E} - \hat{S}$ and $(\hat{S}, \hat{E})_h = 0$:
+    \begin{equation}
+    \frac{\dd \hat{S}}{\dd t} = (\hat{S}, \hat{E} - \hat{S})_h = -(\hat{S}, \hat{S})_h = -\nabla \hat{S}^T \mat{M}^{-1} \mat{L}(\hatv{f}) \mat{M}^{-1} \nabla \hat{S} \ge 0.
+    \end{equation}
+\end{itemize}
+
+\paragraph{Matrix Dimensions and Computational Significance}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Matrix & Dimension & Structure (CG) & Role \\
+\midrule
+$\mat{M}$ & $N \times N$ & Sparse, SPD & $L^2$ projection / dual-to-primal map \\
+$\mat{M}^{-1}$ & $N \times N$ & Dense, SPD & Maps discrete gradient to $Q_h$ coefficients \\
+$\mat{L}(\hatv{f})$ & $N \times N$ & Dense, Symmetric NSD & Double-integral metric kernel \\
+$\mat{G}(\hatv{f})$ & $N \times N$ & Dense, Symmetric NSD & Full discrete metric operator \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Computational Significance:} Because $U(v',v'')$ couples all pairs $(v', v'') \in \Omega_v \times \Omega_v$, $\mat{L}(\hatv{f})$ is completely dense, requiring $\mathcal{O}(N^2)$ memory if assembled explicitly.
+
+% ==============================================================================
+\subsubsection{Time Integration}
+% ==============================================================================
+
+\paragraph{Discrete Gradient Methods}
+
+\PAPER\ (Sec.~4.1, Eqs.~(84)--(88)) For an ODE $\frac{\dd u}{\dd t} = \mat{S}(u) \nabla F(u)$, a discrete gradient integrator is defined by:
+\begin{equation}\label{eq:dg_time}
+\frac{u_{n+1} - u_n}{\Delta t} = \bar{\mat{S}}(u_n, u_{n+1}) \, \bar{\nabla} F(u_n, u_{n+1}),
+\end{equation}
+where $\bar{\mat{S}}(u_n, u_n) = \mat{S}(u_n)$ retains the symmetry/NSD and nullspace of $\mat{S}$, and the discrete gradient $\bar{\nabla} F(u_n, u_{n+1})$ satisfies:
+\begin{equation}\label{eq:dg_prop}
+(u_{n+1} - u_n) \cdot \bar{\nabla} F(u_n, u_{n+1}) = F(u_{n+1}) - F(u_n), \qquad \bar{\nabla} F(u_n, u_n) = \nabla F(u_n).
+\end{equation}
+Two standard choices cited in the paper are:
+\begin{enumerate}
+    \item \textbf{Gonzalez Midpoint Discrete Gradient (1996):} With $u_{n+1/2} = \frac{1}{2}(u_n + u_{n+1})$,
+    \begin{equation}
+    \bar{\nabla} F(u_n, u_{n+1}) = \nabla F(u_{n+1/2}) + \frac{F(u_{n+1}) - F(u_n) - (u_{n+1} - u_n) \cdot \nabla F(u_{n+1/2})}{\norm{u_{n+1} - u_n}_2^2} (u_{n+1} - u_n).
+    \end{equation}
+    \item \textbf{Average Vector Field (AVF) / Harten--Lax--van Leer (1983):}
+    \begin{equation}
+    \bar{\nabla} F(u_n, u_{n+1}) = \int_0^1 \nabla F\big((1-\xi)u_n + \xi u_{n+1}\big) \dd \xi.
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Fully Discrete Evolution, Conservation, and Entropy Production}
+
+\PAPER\ (Sec.~4.2--4.3) Choosing the midpoint matrix $\bar{\mat{S}}(\hatv{f}_n, \hatv{f}_{n+1}) = \mat{M}^{-1} \mat{L}(\hatv{f}_{n+1/2}) \mat{M}^{-1}$, the fully discrete evolution equation is:
+\begin{equation}\label{eq:fully_discrete}
+\frac{\hatv{f}_{n+1} - \hatv{f}_n}{\Delta t} = \mat{M}^{-1} \mat{L}(\hatv{f}_{n+1/2}) \mat{M}^{-1} \bar{\nabla} \hat{F}(\hatv{f}_n, \hatv{f}_{n+1}).
+\end{equation}
+
+\DERIV\ \textbf{Exact Conservation:} Left-multiplying \eqref{eq:fully_discrete} by $\hatv{\varepsilon}^T \mat{M}$ gives
+\begin{equation}
+\hatv{\varepsilon}^T \mat{M}(\hatv{f}_{n+1} - \hatv{f}_n) = \Delta t \, \underbrace{\hatv{\varepsilon}^T \mat{L}(\hatv{f}_{n+1/2})}_{\bm{0}} \mat{M}^{-1} \bar{\nabla} \hat{F} = 0 \implies \hat{E}(\hatv{f}_{n+1}) = \hat{E}(\hatv{f}_n).
+\end{equation}
+Identical proofs hold for $\mathbf{1}^T \mat{M}$ (mass) and $\hatv{v}^T \mat{M}$ (momentum).
+
+\textbf{Discrete H-Theorem:} Since $\hat{E}(\hatv{f}_{n+1}) = \hat{E}(\hatv{f}_n)$ and $\hat{F} = \hat{E} - \hat{S}$:
+\begin{align}
+\hat{S}(\hatv{f}_{n+1}) - \hat{S}(\hatv{f}_n) &= -\big(\hat{F}(\hatv{f}_{n+1}) - \hat{F}(\hatv{f}_n)\big) = -(\hatv{f}_{n+1} - \hatv{f}_n)^T \bar{\nabla} \hat{F} \nonumber \\
+&= -\Delta t \, \bar{\nabla} \hat{F}^T \mat{M}^{-1} \mat{L}(\hatv{f}_{n+1/2}) \mat{M}^{-1} \bar{\nabla} \hat{F} \ge 0.
+\end{align}
+
+\paragraph{Sparsification for Nonlinear Solvers}
+
+\PAPER\ (Sec.~4.4, Eqs.~(95)--(100)) To avoid forming dense $\mat{L}$ and $\mat{M}^{-1}$ in a Jacobian-Free Newton--Krylov (JFNK) solver, multiply \eqref{eq:fully_discrete} by $\mat{M}$ and set $M(f) = f$:
+\begin{equation}\label{eq:sparse_form}
+\mat{M}(\hatv{f}_{n+1} - \hatv{f}_n) = \Delta t \, \mat{C}(\hatv{f}_n, \hatv{f}_{n+1}) \hatv{f}_{n+1/2}.
+\end{equation}
+Defining $\hatv{w} = \mat{M}^{-1} \bar{\nabla} \hat{F}(\hatv{f}_n, \hatv{f}_{n+1})$ (solved via a sparse linear solve $\mat{M}\hatv{w} = \bar{\nabla}\hat{F}$) and $w_h(v) = \sum_k \hat{w}_k \varphi_k(v)$, the sparse matrix $\mat{C}$ is:
+\begin{equation}
+\mat{C}_{ij}(\hatv{f}_n, \hatv{f}_{n+1}) = \int_{\Omega_v} \nabla_{v'}\varphi_i(v') \cdot D(v') \cdot \nabla_{v'} w_h(v') \, \varphi_j(v') \dd v' - \int_{\Omega_v} \nabla_{v'}\varphi_i(v') \cdot K(v') \, \varphi_j(v') \dd v',
+\end{equation}
+where the velocity-dependent diffusion tensor $D$ and friction vector $K$ are:
+\begin{equation}
+D(v') = \int_{\Omega_v} U(v', v'') f_{h,n+1/2}(v'') \dd v'', \qquad K(v') = \int_{\Omega_v} U(v', v'') f_{h,n+1/2}(v'') \cdot \nabla_{v''} w_h(v'') \dd v''.
+\end{equation}
+\textit{Note:} Evaluating $D$ and $K$ at all quadrature points still has $\mathcal{O}(N_q^2)$ complexity unless accelerated (e.g., via Fast Multipole Methods, FFTs, or tensor-product decompositions), but the resulting matrix $\mat{C}$ is strictly sparse, enabling efficient Krylov preconditioning.
+
+% ==============================================================================
+\subsubsection{Extension to Discontinuous Galerkin (DG)}
+% ==============================================================================
+
+\DGEXT\ Conventional DG discretizations of the Landau operator (integrating the strong PDE by parts element-by-element and inserting numerical fluxes directly into the flux $J$) generally \emph{destroy} the symmetric, negative semi-definite structure of the metric bracket, breaking the discrete H-theorem and/or exact energy conservation. To preserve the metriplectic structure in DG, we must discretize the \emph{metric bracket itself} using a consistent DG discrete gradient operator constructed via lifting operators. The \texttt{metridg} prototype supplies the symbolic phase-space and curl weak forms, verifies their integration-by-parts certificates, and assembles a finite-node quadrature version of the Landau bracket; its results and the resulting implementation contract for the Julia code are collected in Section~\ref{sec:metridg-results}. The lifting construction below remains the design target, not a completed production theorem.
+
+\paragraph{DG Approximation Space and Element-Local Basis}
+
+\DGEXT\ Partition the bounded velocity domain $\Omega_v$ into a shape-regular mesh $\mathcal{T}_h = \{K_e\}_{e=1}^{N_e}$ of non-overlapping elements. Let $\mathcal{F}_h = \mathcal{F}_h^I \cup \mathcal{F}_h^B$ denote the set of interior faces ($\mathcal{F}_h^I$) and boundary faces ($\mathcal{F}_h^B$). Define the broken polynomial space:
+\begin{equation}
+Q_h^{\mathrm{DG}}(\mathcal{T}_h) = \left\{ u_h \in L^2(\Omega_v) : u_h\big|_K \in \mathbb{P}_p(K) \text{ (or } \mathbb{Q}_p(K)\text{) } \forall K \in \mathcal{T}_h \right\}.
+\end{equation}
+With $N_p = \dim \mathbb{P}_p(K)$ local degrees of freedom per element, the total dimension is $N = N_e N_p$. Using element-local basis functions $\varphi_{e,a}(v)$ supported strictly on $K_e$, we write:
+\begin{equation}
+f_h(t, v) = \sum_{e=1}^{N_e} \sum_{a=1}^{N_p} \hat{f}_{e,a}(t) \varphi_{e,a}(v).
+\end{equation}
+\textbf{Major Computational Advantage over CG:} The DG mass matrix $\mat{M} = \mathrm{diag}(\mat{M}^{(1)}, \dots, \mat{M}^{(N_e)})$ is strictly \emph{block-diagonal} with $N_p \times N_p$ blocks. Therefore, $\mat{M}^{-1} = \mathrm{diag}((\mat{M}^{(1)})^{-1}, \dots, (\mat{M}^{(N_e)})^{-1})$ is exact, sparse, and costs $\mathcal{O}(N_e N_p^2)$ to apply (or $\mathcal{O}(N)$ if using an $L^2$-orthogonal modal basis like Legendre polynomials).
+
+\paragraph{Jumps, Averages, and Integration by Parts}
+
+\DGEXT\ For an interior face $F = \partial K^+ \cap \partial K^- \in \mathcal{F}_h^I$ with unit normals $\bm{n}^+$ (outward from $K^+$) and $\bm{n}^- = -\bm{n}^+$, define the average and jump operators for a scalar $w$ and vector $\bm{\tau}$:
+\begin{equation}
+\avg{w} = \frac{1}{2}(w^+ + w^-), \qquad \jump{w} = w^+ \bm{n}^+ + w^- \bm{n}^-, \qquad \avg{\bm{\tau}} = \frac{1}{2}(\bm{\tau}^+ + \bm{\tau}^-), \qquad \jump{\bm{\tau}} = \bm{\tau}^+ \cdot \bm{n}^+ + \bm{\tau}^- \cdot \bm{n}^-.
+\end{equation}
+The fundamental DG integration-by-parts identity is:
+\begin{equation}\label{eq:dg_ibp}
+\sum_{K \in \mathcal{T}_h} \int_K w \, (\nabla_v \cdot \bm{\tau}) \dd v = -\sum_{K \in \mathcal{T}_h} \int_K \nabla_h w \cdot \bm{\tau} \dd v + \sum_{F \in \mathcal{F}_h^I} \int_F \left( \jump{w} \cdot \avg{\bm{\tau}} + \avg{w} \jump{\bm{\tau}} \right) \dd s + \sum_{F \in \mathcal{F}_h^B} \int_F w (\bm{\tau} \cdot \bm{n}) \dd s,
+\end{equation}
+where $\nabla_h$ denotes the element-wise (broken) gradient.
+
+\paragraph{Why the Broken Gradient Alone Fails, and the DG Lifting Operator}
+
+\DGEXT\ In $Q_h^{\mathrm{DG}}$, functions are discontinuous across $\mathcal{F}_h^I$, so the distributional gradient $\nabla_v w_h$ contains Dirac-delta distributions supported on interior faces. If one naively replaces $\nabla_v \varphi_i$ with the broken gradient $\nabla_h \varphi_i$ in \eqref{eq:L_matrix}, the distributional jump terms are omitted, rendering the scheme \emph{inconsistent} with the Landau PDE.
+
+To construct a consistent, structure-preserving discrete gradient $\mathcal{G}_h : Q_h^{\mathrm{DG}} \to [Q_h^{\mathrm{DG}}]^d$, we introduce the \textbf{local lifting operator} $\bm{R}_F : L^2(F)^d \to [Q_h^{\mathrm{DG}}]^d$ for each interior face $F \in \mathcal{F}_h^I$, defined weakly by:
+\begin{equation}\label{eq:lifting_def}
+\int_{\Omega_v} \bm{R}_F(\jump{w_h}) \cdot \bm{\tau}_h \dd v = -\int_F \jump{w_h} \cdot \avg{\bm{\tau}_h} \dd s \qquad \forall \bm{\tau}_h \in [Q_h^{\mathrm{DG}}]^d.
+\end{equation}
+Note that $\bm{R}_F(\jump{w_h})$ is supported only on the two elements $K^+, K^-$ sharing face $F$. Defining the global lifting operator $\bm{R}(\jump{w_h}) = \sum_{F \in \mathcal{F}_h^I} \bm{R}_F(\jump{w_h})$, the \textbf{DG discrete gradient} is:
+\begin{equation}\label{eq:dg_grad}
+\mathcal{G}_h(w_h) = \nabla_h w_h + \bm{R}(\jump{w_h}) \in [Q_h^{\mathrm{DG}}]^d.
+\end{equation}
+By \eqref{eq:dg_ibp} and \eqref{eq:lifting_def}, $\mathcal{G}_h(w_h)$ is the $L^2$-projection of the distributional gradient of $w_h$ onto $[Q_h^{\mathrm{DG}}]^d$ (with zero normal flux on $\partial\Omega_v$).
+
+\paragraph{Construction of the Metriplectic DG Metric Bracket}
+
+\DGEXT\ Let $\delta_h \hat{A}(v) = \sum_{i,j} \pder{\hat{A}}{\hat{f}_i} (\mat{M}^{-1})_{ij} \varphi_j(v) \in Q_h^{\mathrm{DG}}$ be the discrete functional derivative (identical to \eqref{eq:discrete_fder}, but now using the block-diagonal DG mass matrix). Define the discrete relative-gradient vector:
+\begin{equation}
+\Gamma_h(\hat{A}; v', v'') = \mathcal{G}_h(\delta_h \hat{A})(v') - \mathcal{G}_h(\delta_h \hat{A})(v'').
+\end{equation}
+The \textbf{Metriplectic DG Metric Bracket} is defined as:
+\begin{equation}\label{eq:dg_bracket}
+(\hat{A}, \hat{B})_h^{\mathrm{DG}} = -\frac{1}{2} \int_{\Omega_v}\int_{\Omega_v} \Gamma_h(\hat{A}; v', v'') \cdot M(f_h(v')) U(v', v'') M(f_h(v'')) \cdot \Gamma_h(\hat{B}; v', v'') \dd v' \dd v'' + (\hat{A}, \hat{B})_h^{\mathrm{pen}},
+\end{equation}
+where the optional \textbf{symmetric jump-penalty stabilization} (analogous to BR2/IPDG to suppress odd-even checkerboard modes) is:
+\begin{equation}\label{eq:dg_penalty}
+(\hat{A}, \hat{B})_h^{\mathrm{pen}} = -\sum_{F \in \mathcal{F}_h^I} \int_F \eta_F(f_h) \, \jump{\delta_h \hat{A}} \cdot \jump{\delta_h \hat{B}} \dd s,
+\end{equation}
+with a non-negative penalty weight $\eta_F(f_h) \ge 0$ (e.g., $\eta_F \propto \frac{p^2}{h_F} \avg{M(f_h)}^2$).
+
+In matrix form, $\mathcal{G}_h(\varphi_i) = \nabla_h \varphi_i + \bm{R}(\jump{\varphi_i})$ defines a sparse discrete gradient matrix $\mat{D}_h \in \R^{(dN) \times N}$ mapping scalar DOFs to vector DOFs. The DG Landau matrix is:
+\begin{equation}\label{eq:L_dg}
+\mat{L}_{ij}^{\mathrm{DG}}(\hatv{f}) = -\frac{1}{2} \int_{\Omega_v}\int_{\Omega_v} \big(\mathcal{G}_h\varphi_i(v') - \mathcal{G}_h\varphi_i(v'')\big) \cdot M(f_h(v')) U(v',v'') M(f_h(v'')) \cdot \big(\mathcal{G}_h\varphi_j(v') - \mathcal{G}_h\varphi_j(v'')\big) \dd v' \dd v'' - \mat{P}_{ij}(\hatv{f}),
+\end{equation}
+where $\mat{P}_{ij}(\hatv{f}) = \sum_{F \in \mathcal{F}_h^I} \int_F \eta_F(f_h) \jump{\varphi_i} \cdot \jump{\varphi_j} \dd s$ is symmetric PSD.
+
+\paragraph{Proof of Structure Preservation in DG}
+
+\DGEXT\ \textbf{Theorem (Metriplectic DG Properties):} Assume $p \ge 2$ so that $\{1, v, \abs{v}^2\} \subset Q_h^{\mathrm{DG}}(\mathcal{T}_h)$, and assume $M(f_h) \ge 0$ at all quadrature points and $\eta_F \ge 0$. Then:
+\begin{enumerate}
+    \item \textbf{Symmetry \& NSD:} Both the double-integral term and $-\mat{P}(\hatv{f})$ in \eqref{eq:L_dg} are manifestly symmetric and negative semi-definite. Thus $\mat{G}^{\mathrm{DG}} = \mat{M}^{-1} \mat{L}^{\mathrm{DG}} \mat{M}^{-1}$ is symmetric NSD.
+    \item \textbf{Exact Conservation of Mass, Momentum, and Energy:} Because $1$, $v$, and $\abs{v}^2$ are globally continuous polynomials of degree $\le 2$, their jumps across every interior face $F \in \mathcal{F}_h^I$ vanish identically:
+    \begin{equation}
+    \jump{1} = \bm{0}, \qquad \jump{v} = \bm{0}, \qquad \jump{\abs{v}^2} = \bm{0}.
+    \end{equation}
+    Consequently, both the lifting operator $\bm{R}(\jump{\cdot})$ and the penalty term $\mat{P}$ vanish identically on $\{1, v, \abs{v}^2\}$! Therefore:
+    \begin{align}
+    \mathcal{G}_h(1) &= \nabla_h(1) + \bm{0} = \bm{0} \implies \Gamma_h(\hat{M}) = \bm{0}, \\
+    \mathcal{G}_h(v) &= \nabla_h(v) + \bm{0} = \mathbf{I} \implies \Gamma_h(\hat{P}) = \mathbf{I} - \mathbf{I} = \bm{0}, \\
+    \mathcal{G}_h(\abs{v}^2) &= \nabla_h(\abs{v}^2) + \bm{0} = 2v \implies U(v',v'') \cdot \Gamma_h(\hat{E}) = 2 U(v',v'') \cdot (v' - v'') = \bm{0}.
+    \end{align}
+    Hence $\mathbf{1}^T \mat{L}^{\mathrm{DG}} = \hatv{v}^T \mat{L}^{\mathrm{DG}} = \hatv{\varepsilon}^T \mat{L}^{\mathrm{DG}} = \bm{0}$, guaranteeing exact conservation of $\hat{M}, \hat{P}, \hat{E}$ both semi-discretely and fully discretely (with a discrete gradient time integrator).
+    \item \textbf{Discrete Entropy Production:} Identical to the Galerkin semi-discrete and fully discrete proofs, $\hat{S}(\hatv{f}_{n+1}) - \hat{S}(\hatv{f}_n) = -\Delta t \, \bar{\nabla} \hat{F}^T \mat{G}^{\mathrm{DG}}(\hatv{f}_{n+1/2}) \bar{\nabla} \hat{F} \ge 0$.
+\end{enumerate}
+
+\paragraph{Quadrature Requirements, Polynomial Degree, and Boundary Treatment}
+
+\DGEXT\
+\begin{itemize}
+    \item \textbf{Polynomial Degree Constraint:} Exact energy conservation requires $\abs{v}^2 \in Q_h^{\mathrm{DG}}$, which mandates polynomial degree $p \ge 2$ on affine elements (and isoparametric/exact geometry mapping if curved).
+    \item \textbf{Quadrature Exactness:} Remarkably, the algebraic nullspace properties $\mathbf{1}^T \mat{L}^{\mathrm{DG}} = \hatv{v}^T \mat{L}^{\mathrm{DG}} = \hatv{\varepsilon}^T \mat{L}^{\mathrm{DG}} = \bm{0}$ hold \emph{pointwise at every quadrature node pair} $(v'_q, v''_r)$! Thus, exact conservation and NSD are preserved for \emph{any} positive-weight quadrature rule, provided the lifting operator $\bm{R}_F$ and mass matrix $\mat{M}$ are integrated with sufficient accuracy (at least degree $2p$ for volume and face integrals) so that $\mathcal{G}_h(1)=0$, $\mathcal{G}_h(v)=\mathbf{I}$, and $\mathcal{G}_h(\abs{v}^2)=2v$ hold exactly.
+    \item \textbf{Singularity at $v' = v''$:} The Landau tensor $U(v',v'') \sim \abs{v'-v''}^{-1}$ is weakly singular when $v' = v''$. In 3D ($d=3$), $U \in L^1_{\mathrm{loc}}$, and for same-node quadrature pairs ($q=r$), setting $U(v_q, v_q) \equiv \bm{0}$ preserves symmetry, NSD, and all Casimirs because $\Gamma_h(\hat{A}; v_q, v_q) \equiv \bm{0}$ identically!
+    \item \textbf{Velocity-Space Boundary Treatment ($\mathcal{F}_h^B$):} By omitting boundary faces $\mathcal{F}_h^B$ from the lifting operator \eqref{eq:lifting_def} and penalty \eqref{eq:dg_penalty}, we naturally enforce the homogeneous Neumann (zero normal collisional flux) boundary condition $\bm{n} \cdot \int U \cdot J \dd v' = 0$ on $\partial \Omega_v$. This is essential: any nonzero boundary flux would leak mass, momentum, or energy out of the truncated velocity domain $\Omega_v$. The domain $\Omega_v$ must be chosen large enough (typically $\abs{v_{\max}} \ge 5\text{--}7 v_{\mathrm{th}}$) that $f_h \approx 0$ on $\partial \Omega_v$.
+\end{itemize}
+
+\paragraph{Prototype status of the lifting construction.}
+The lifting recipe above is the design target, not a completed theorem. The \texttt{metridg} prototype has checked the phase-space Vlasov weak forms and, separately, the finite-node quadrature Landau bracket for symmetry, positive semidefiniteness, and mass/momentum/energy degeneracy (Section~\ref{sec:metridg-results}). It has \emph{not} proved the claims below for arbitrary positive-weight quadrature, inexact quadrature, or non-polynomial entropy. Those claims require exact quadrature or a discrete-gradient construction and must be reported with the honest statuses used there; in particular a numerical nullspace check never upgrades into a proof for a new mesh or quadrature rule.
+
+% ==============================================================================
+\subsubsection{Implementation Reference}
+% ==============================================================================
+
+\paragraph{Matrix Definitions and Assembly Procedures}
+
+\DGEXT\ Precompute the following time-independent sparse matrices once at initialization:
+\begin{enumerate}
+    \item \textbf{Block-Diagonal Mass Matrix} $\mat{M} \in \R^{N \times N}$ and its exact inverse $\mat{M}^{-1}$:
+    \[ \mat{M}^{(e)}_{ab} = \int_{K_e} \varphi_{e,a}(v) \varphi_{e,b}(v) \dd v. \]
+    \item \textbf{Broken Gradient Matrix} $\mat{G}^{\mathrm{vol}} \in \R^{(dN) \times N}$ (block-diagonal):
+    \[ (\mat{G}^{\mathrm{vol}}_{(\alpha)})_{(e,a),(e,b)} = \int_{K_e} \varphi_{e,a}(v) \pder{\varphi_{e,b}}{v_\alpha}(v) \dd v, \quad \alpha = 1,\dots,d. \]
+    \item \textbf{Face Lifting Matrix} $\mat{R}^{\mathrm{face}} \in \R^{(dN) \times N}$ (sparse, couples face-adjacent elements):
+    For each interior face $F = \partial K^+ \cap \partial K^-$, assemble $-\int_F \avg{\varphi_i} (\jump{\varphi_j})_\alpha \dd s$ into row $(i, \alpha)$, column $j$.
+    \item \textbf{Global DG Discrete Gradient Operator} $\mat{D}_h \in \R^{(dN) \times N}$:
+    \[ \mat{D}_h = (\mathbf{I}_d \otimes \mat{M}^{-1}) \left( \mat{G}^{\mathrm{vol}} + \mat{R}^{\mathrm{face}} \right). \]
+    Given any scalar DOF vector $\hatv{w} \in \R^N$, the DOF vector of $\mathcal{G}_h(w_h) \in [Q_h^{\mathrm{DG}}]^d$ is simply $\hatv{g} = \mat{D}_h \hatv{w}$.
+\end{enumerate}
+
+\paragraph{Sign convention and prototype convention.}
+The earlier Galerkin notes define $\mat{L}$ in \eqref{eq:L_matrix} and \eqref{eq:L_dg} as negative semi-definite. The \texttt{metridg} helper \texttt{DiscreteLandauBracket.matrix} returns the opposite-signed \emph{positive} semi-definite matrix $\mat{L}_{\mathrm{PSD}}$ and writes the bracket as
+\begin{equation}
+(\hat{A},\hat{B})_h = -\frac{1}{2}\mat{G}_A^T \mat{L}_{\mathrm{PSD}} \mat{G}_B,
+\end{equation}
+where $\mat{G}_A$ stacks the nodal values of $\nabla_v(\delta_h\hat{A}/\delta f)$. Both conventions are equivalent, but the Julia code should pick one explicitly and test its sign; we recommend storing the PSD matrix and forming $\mat{G}_{\mathrm{NSD}} = -\mat{M}^{-1}\mat{L}_{\mathrm{PSD}}\mat{M}^{-1}$ for the evolution \eqref{eq:semidiscrete_ode}.
+
+\paragraph{Pseudocode: Discrete Functional, Gradient, and Collision Operator}
+
+\begin{algorithm}[H]
+\caption{Discrete Entropy, Free Energy, and Discrete Gradient \PAPER\ / \DGEXT\ / \texttt{metridg}}
+\begin{algorithmic}[1]
+\Procedure{ComputeDiscreteGradF}{$\hatv{f}_n, \hatv{f}_{n+1}, \mat{M}, \hatv{\varepsilon}$}
+    \State $\hatv{f}_{1/2} \gets \frac{1}{2}(\hatv{f}_n + \hatv{f}_{n+1})$, \quad $\Delta \hatv{f} \gets \hatv{f}_{n+1} - \hatv{f}_n$
+    \State \textbf{assert} positivity: $f_{h,n}(v_{e,q})>0$ and $f_{h,n+1}(v_{e,q})>0$ at all quadrature nodes (otherwise line-search rejects the step)
+    \State Choose entropy family $s(f)$ (Boltzmann, Fermi--Dirac, quadratic; \texttt{metridg} supplies $s$, $s'$, $s''$ and checks $M(f)s''(f)=-1$ where applicable)
+    \State Evaluate $\hat{S}_n, \hat{S}_{n+1}$ and $\nabla \hat{S}(\hatv{f}_{1/2})$ via element-local quadrature:
+    \State \quad $\hat{S}(\hatv{f}) = \sum_{e,q} w_{e,q} s(f_h(v_{e,q}))$ \quad (mass factor inserted as needed)
+    \State \quad $[\nabla \hat{S}(\hatv{f}_{1/2})]_{e,a} = \sum_q w_{e,q} \varphi_{e,a}(v_{e,q}) s'(f_{h,1/2}(v_{e,q}))$
+    \State $\hat{F}_n \gets \hat{E}_n - \hat{S}_n$, \quad $\hat{F}_{n+1} \gets \hat{E}_{n+1} - \hat{S}_{n+1}$ \quad with $\hat{E}(\hatv{f}) = \frac{m}{2}\hatv{\varepsilon}^T \mat{M}\hatv{f}$
+    \State $\nabla \hat{F}_{1/2} \gets \frac{m}{2} \mat{M} \hatv{\varepsilon} - \nabla \hat{S}(\hatv{f}_{1/2})$
+    \If{discrete-gradient mode (Gonzalez)}
+        \If{$\norm{\Delta \hatv{f}}_2 > 10^{-14}$}
+            \State $\bar{\nabla}\hat{F} \gets \nabla \hat{F}_{1/2} + \frac{\hat{F}_{n+1} - \hat{F}_n - \Delta \hatv{f} \cdot \nabla \hat{F}_{1/2}}{\norm{\Delta \hatv{f}}_2^2} \Delta \hatv{f}$
+        \Else
+            \State $\bar{\nabla}\hat{F} \gets \nabla \hat{F}_{1/2}$
+        \EndIf
+    \Else \Comment{AVF / scalar difference-quotient option}
+        \State Replace $s'(f_{h,1/2}(v_{e,q}))$ by the difference quotient
+        \State \quad $(s(f_{h,n+1}(v_{e,q})) - s(f_{h,n}(v_{e,q})))/(f_{h,n+1}(v_{e,q}) - f_{h,n}(v_{e,q}))$, with limit $s'(f)$ when the denominator vanishes
+        \State Recompute $\bar{\nabla}\hat{F}$ from the resulting $\bar{\nabla}\hat{S}$ and $\hat{E}$ terms
+    \EndIf
+    \State \Return $\bar{\nabla}\hat{F}$ and a status flag: exact-quadrature chain rule vs.\ discrete-gradient (non-polynomial $s$ under inexact quadrature remains \emph{unestablished})
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Matrix-Free Evaluation of DG Landau Collision Residual $\bm{r} = \mat{L}^{\mathrm{DG}}(\hatv{f}_{1/2}) \mat{M}^{-1} \bar{\nabla}\hat{F}$ \DGEXT}
+\begin{algorithmic}[1]
+\Procedure{EvaluateCollisionRHS}{$\hatv{f}_{1/2}, \bar{\nabla}\hat{F}, \mat{M}^{-1}, \mat{D}_h, \epsilon$}
+    \State $\hatv{w} \gets \mat{M}^{-1} \bar{\nabla}\hat{F}$ \Comment{Block-diagonal solve, $\mathcal{O}(N)$}
+    \State $\hatv{g} \gets \mat{D}_h \hatv{w}$ \Comment{DOFs of $\mathcal{G}_h(w_h)$}
+    \State Evaluate $f_q = f_{h,1/2}(v_q)$ and $\bm{g}_q = \mathcal{G}_h(w_h)(v_q)$ at all $N_q$ global quadrature points
+    \State Initialize flux vector $\bm{q}_q \gets \bm{0} \in \R^d$ for all $q = 1,\dots,N_q$
+    \For{$q = 1$ to $N_q$} \Comment{Parallelizable over $q$}
+        \State $\bm{s} \gets \bm{0}$
+        \For{$r = 1$ to $N_q$, $r \neq q$} \Comment{same-node term is zero and $U$ is singular there}
+            \State $\bm{u} \gets v_q - v_r$
+            \State $U_{qr} \gets (\abs{\bm{u}}^2+\epsilon^2)^{-3/2}\big(\abs{\bm{u}}^2\mathbf{I}-\bm{u}\bm{u}^T\big)$ \Comment{$\epsilon=0$: physical kernel; $\epsilon>0$: record as assumption}
+            \State $\bm{s} \gets \bm{s} + w_r \, M(f_r) \, U_{qr} \cdot (\bm{g}_q - \bm{g}_r)$
+        \EndFor
+        \State $\bm{q}_q \gets - M(f_q) \, \bm{s}$
+    \EndFor
+    \State Project $\bm{q}$ onto $[Q_h^{\mathrm{DG}}]^d$: $\hatv{q}_{(e,a,\alpha)} \gets \sum_q w_{e,q} \varphi_{e,a}(v_{e,q}) (\bm{q}_{e,q})_\alpha$
+    \State Apply adjoint of $\mathcal{G}_h$: $\bm{r} \gets \mat{D}_h^T \hatv{q}$ \Comment{Equals $\mat{L}^{\mathrm{DG}}_{\mathrm{vol}} \hatv{w}$}
+    \State Subtract penalty: $\bm{r} \gets \bm{r} - \mat{P}(\hatv{f}_{1/2}) \hatv{w}$
+    \State \Return $\bm{r}$ \quad (for small verification runs also assemble $\mat{L}_{\mathrm{PSD}}$ and run the symmetry/PSD/degeneracy report)
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Time-Stepping Algorithm (JFNK)}
+
+\PAPER\ / \DGEXT\ At each time step $t_n \to t_{n+1}$, solve the nonlinear residual equation
+\begin{equation}
+\bm{R}(\hatv{f}_{n+1}) \equiv \mat{M}(\hatv{f}_{n+1} - \hatv{f}_n) - \Delta t \, \text{EvaluateCollisionRHS}(\hatv{f}_{1/2}, \bar{\nabla}\hat{F}) = \bm{0}.
+\end{equation}
+\begin{enumerate}
+    \item Initialize $\hatv{f}^{(0)}_{n+1} = \hatv{f}_n$.
+    \item Use Newton--Krylov (e.g., GMRES with finite-difference directional derivatives $\bm{J}\bm{v} \approx \epsilon^{-1}(\bm{R}(\hatv{f} + \epsilon\bm{v}) - \bm{R}(\hatv{f}))$).
+    \item Precondition GMRES using the sparse matrix $\mat{M} - \frac{\Delta t}{2}\mat{C}(\hatv{f}_n, \hatv{f}_{n+1})$ or a block-Jacobi / ILU preconditioner.
+    \item Use backtracking line search to ensure positivity $f_h(v_q) > 0$ at all quadrature points so $\ln(f_h)$ remains real-valued.
+\end{enumerate}
+
+\paragraph{Suggested Modular Software Architecture}
+\begin{itemize}
+    \item \texttt{DomainIR}: Phase-space domain tags ($K$, $F[x]$, $F[v]$, $\partial\Omega_x$, $\partial\Omega_v$), provenance tags, per-domain periodicity, flux selection keyed by $(\text{class},\text{domain})$, and domain-keyed boundary closures.
+    \item \texttt{MeshAndSpace}: Element-local basis ($\mathbb{P}_p$ or $\mathbb{Q}_p$), quadrature rules, face connectivity, $\mat{M}$, $\mat{M}^{-1}$, broken operators, lifting matrices $\mat{R}^{\mathrm{face}}$, and $\mat{D}_h$.
+    \item \texttt{Functionals}: Evaluates $\hat{M}, \hat{P}, \hat{E}, \hat{S}$ for Boltzmann/Fermi--Dirac/quadratic entropies, exact gradients $\nabla \hat{S}$, and discrete gradients $\bar{\nabla}\hat{F}$ (Gonzalez / AVF), with positivity checks.
+    \item \texttt{LandauKernel}: Evaluates $U_\epsilon(v',v'')$ (with explicit $\epsilon$ assumption), $M(f)$, the matrix-free collision action, and the small-system PSD matrix $\mat{L}_{\mathrm{PSD}}$ with symmetry/PSD/degeneracy reports.
+    \item \texttt{MaxwellCurl}: Weak curl forms with single-valued tangential traces (\texttt{CurlCentral}; \texttt{CurlAlternating} with unestablished dissipation sign); characteristic fluxes and $\nabla\cdot\bm{B}$/Gauss control are open.
+    \item \texttt{TimeIntegrator}: JFNK nonlinear solver with positivity-preserving line search and adaptive $\Delta t$.
+    \item \texttt{Diagnostics}: Conservation/entropy checks and the periodic 1D1V oracle; every reported property carries an explicit \texttt{Verdict} status (identity, conditional, numerical, literature, violated, open).
+\end{itemize}
+
+\paragraph{Verification Tests (prototype coverage and Julia targets)}
+The following checks have been implemented at small scale in \texttt{metridg}; they are numerical observations for the stated data, not general proofs, and form the first regression suite for the Julia code. The final items are planned Julia tests, not yet run by the prototype.
+\begin{enumerate}
+    \item \textbf{Algebraic Symmetry \& NSD:} Assemble $\mat{L}^{\mathrm{DG}}(\hatv{f})$ explicitly on a coarse mesh ($N \lesssim 500$). Verify $\norm{\mat{L}^{\mathrm{DG}} - (\mat{L}^{\mathrm{DG}})^T}_F < 10^{-14}$ and $\lambda_{\max}(\mat{L}^{\mathrm{DG}}) \le 10^{-13}$. \emph{Prototype substitute:} the finite-node quadrature matrix was checked for symmetry and positive semidefiniteness (with the opposite sign convention) in Section~\ref{sec:metridg-results}.
+    \item \textbf{Nullspace / Casimir Test:} Verify $\norm{\mathbf{1}^T \mat{L}^{\mathrm{DG}}}_\infty$, $\norm{\hatv{v}^T \mat{L}^{\mathrm{DG}}}_\infty$, and $\norm{\hatv{\varepsilon}^T \mat{L}^{\mathrm{DG}}}_\infty$ are $\mathcal{O}(10^{-14})$ for arbitrary random positive $\hatv{f}$. \emph{Prototype:} mass, momentum, and energy nullspaces were checked numerically for a four-node quadrature and are algebraic at quadrature-pair level when $\mat{L}$ is built from the exact kernel.
+    \item \textbf{Phase-space conservation (prototype):} For 1D1V Vlasov $\partial_t f + \partial_x(vf) + \partial_v(af)=0$ on a periodic tensor-product mesh, verify mass conservation, central-flux energy conservation, upwind energy dissipation, constants in the kernel, and $p$-refinement against the analytic free-streaming solution (with and without constant acceleration).
+    \item \textbf{Maxwell curl form (prototype, symbolic):} Verify the curl integration-by-parts certificate in $d=3$, and consistency/conservation of the single-valued tangential traces \texttt{CurlCentral} and \texttt{CurlAlternating}. Tangential dissipation of \texttt{CurlAlternating} is \emph{not} established; characteristic Maxwell upwinding is still open.
+    \item \textbf{Entropy identities (prototype, symbolic):} Verify $M(f)s''(f)=-1$ for Boltzmann and Fermi--Dirac entropies, the exact-quadrature chain rule $\nabla_v s'(f)=s''(f)\nabla_v f$, and the AVF scalar difference quotient with its $s'(f)$ limit. Under inexact quadrature, the discrete entropy must be the actual quadrature functional (state ``unestablished'' otherwise).
+    \item \textbf{Time-Stepping Conservation \& H-Theorem:} Evolve a bi-Maxwellian or BKW-like initial condition. Verify $\abs{\hat{M}_n - \hat{M}_0}$, $\abs{\hat{P}_n - \hat{P}_0}$, $\abs{\hat{E}_n - \hat{E}_0}$ remain at solver tolerance ($\sim 10^{-12}$), and $\hat{S}_{n+1} - \hat{S}_n \ge 0$ at every step.
+    \item \textbf{Equilibrium Convergence:} Verify $f_h(t \to \infty)$ relaxes to the projected discrete Maxwellian solving $\nabla \hat{S}(\hatv{f}_{\mathrm{eq}}) + \mat{M}(\lambda_M \mathbf{1} + \lambda_P \hatv{v} + \frac{m}{2}\lambda_E \hatv{\varepsilon}) = \bm{0}$.
+    \item \textbf{Spatial Convergence:} Perform $h$-refinement with $p=2, 3$ on a smooth relaxation problem and verify optimal $\mathcal{O}(h^{p+1})$ convergence in $L^2(\Omega_v)$.
+\end{enumerate}
+
+% ==============================================================================
+\subsubsection{Critical Analysis and Further Literature}
+% ==============================================================================
+
+\paragraph{Limitations and Unresolved Mathematical Challenges for DG}
+
+\begin{enumerate}
+    \item \textbf{Positivity of $f_h$ and $\ln(f_h)$ Singularity:} Neither the paper's CG scheme nor the DG extension guarantees pointwise positivity $f_h(v) > 0$. High-order DG polynomials ($p \ge 2$) are prone to undershoots in the high-velocity tails. If $f_h(v_q) \le 0$ at any quadrature point, $\ln(f_h)$ becomes undefined and $M(f_h)$ can become negative, violating NSD and the H-theorem. \textit{Mitigation:} Positivity-preserving limiters (must conserve $\hat{M}, \hat{P}, \hat{E}$), or regularizing $s(f)$ / evolving $\ln f_h$ directly (though the latter complicates exact linear-moment conservation).
+    \item \textbf{Computational Cost ($\mathcal{O}(N_q^2)$):} The paper's sparsification (Sec.~4.4) makes the matrix $\mat{C}$ sparse, but computing $D(v')$ and $K(v')$ still scales quadratically with the number of velocity quadrature points. For 3D velocity space, fast summation (FMM, spectral/FFT, or low-rank tensor decompositions) is essential.
+    \item \textbf{Nonlinear Solver Stiffness near Equilibrium:} In the Gonzalez discrete gradient, the denominator $\norm{\hatv{f}_{n+1} - \hatv{f}_n}_2^2 \to 0$ as the system approaches equilibrium, causing catastrophic cancellation unless handled with a smooth switch to the midpoint gradient or by using the AVF discrete gradient (integrated via Gauss--Legendre quadrature in $\xi \in [0,1]$).
+    \item \textbf{Coupling with Vlasov--Maxwell:} While the paper outlines the continuous VML metriplectic system (Sec.~2.4), coupling the DG Landau operator with a structure-preserving Vlasov--Maxwell DG or GEMPIC solver requires matching the discrete velocity-space basis and ensuring the Poisson bracket's Casimirs remain compatible with $\hat{S}(\hatv{f})$. The \texttt{metridg} prototype takes the first structural step: the Vlasov advection terms are split into domain-tagged $x$- and $v$-divergences, with per-domain periodicity/flux choices and $x$-periodic, $v$-truncated boundary closures. It does not yet verify the coupled Vlasov--Maxwell--Landau system or its full Jacobi identity.
+    \item \textbf{Maxwell curl terms need characteristic fluxes and divergence control:} The weak form of $\nabla\times\Phi$ follows from the identity $\psi\cdot(\nabla\times\Phi)-\Phi\cdot(\nabla\times\psi)=\nabla\cdot(\Phi\times\psi)$ in $d=3$; \texttt{metridg} verifies this certificate and supplies consistent single-valued central and alternating tangential traces. No characteristic (upwind) Maxwell curl flux is implemented, and neither $\nabla\cdot\bm{B}=0$ nor Gauss's law is handled. Adding either constraint is a numerical choice outside the bare metriplectic bracket and must be reported as such.
+    \item \textbf{Quadrature bracket versus production collision operator:} The \texttt{metridg} \texttt{DiscreteLandauBracket} assembles a symmetric positive semidefinite quadrature matrix and checks mass/momentum/energy degeneracy on small node sets, but it is not yet a production DG collision operator: the full lifting/penalty geometry, quadrature-exact discrete invariants, positivity of $f_h$, and non-polynomial discrete entropy with inexact quadrature are not proved. A finite-node numerical report is a regression test, never a theorem for a new mesh or quadrature.
+\end{enumerate}
+
+% ==============================================================================
+\subsubsection{Results from the \texttt{metridg} prototype and consequences for the Julia code}
+\label{sec:metridg-results}
+% ==============================================================================
+
+\texttt{metridg} is a symbolic DG derivation engine written in Python. It takes a continuous conservation-form system, derives the DG weak form with a recorded provenance tag on every term, checks integration-by-parts and face-sum certificates symbolically, analyses flux consistency/conservation, and includes a periodic 1D1V tensor-product numerical oracle. It is not a production PDE solver. Its verification vocabulary is the one this project should carry into Julia: \emph{formally verified identity} (symbolic), \emph{conditional proof} (with listed assumptions), \emph{numerical observation} (specific mesh/parameters), \emph{literature theorem}, and \emph{open/violated}. Continuous metriplectic structure never upgrades a discrete claim.
+
+\paragraph{Phase-space domains, fluxes, and boundaries.}
+For the Vlasov part of VML,
+\begin{equation}
+\partial_t f + \nabla_x\cdot(v f) + \nabla_v\cdot(a f) = 0,
+\qquad a = \frac{q}{m}(E + v\times B),
+\end{equation}
+the generator splits the divergence into two domain-tagged operators, $\mathrm{div}_x$ and $\mathrm{div}_v$. On a phase-space element $K$ and with domain-wise broken gradients,
+\begin{equation}
+\int_K \psi \left(\nabla_x\cdot(vf)+\nabla_v\cdot(af)\right)\dd V
+= -\int_K \left(vf\cdot\nabla_{x,h}\psi + af\cdot\nabla_{v,h}\psi\right)\dd V
++ \int_{\partial K}\psi\left((vf)\cdot\bm{n}_x + (af)\cdot\bm{n}_v\right)\dd S .
+\end{equation}
+Integral terms carry the tags \texttt{K} (phase-space volume), \texttt{F[x]}, \texttt{F[v]} (interior $x$- and $v$-faces), and \texttt{dOmega[x]}, \texttt{dOmega[v]} (physical \(x\)- and \(v\)-boundaries). The Julia integral-term IR should carry the same domain tag, because the two face families require different normals, quadrature axes, flux laws, and boundary closures.
+
+The prototype supports per-domain periodicity (for example $x$ periodic, $v$ truncated), per-domain numerical-flux selection (for example \texttt{Central()} on $x$ and \texttt{Upwind()} on $v$), and domain-keyed boundary closures \texttt{inflow} (ghost state set from prescribed data) and \texttt{outflow} (ghost state set from the interior trace). The symbolic face sums and the flux choices are checked, and the periodic 1D1V oracle confirms the expected discrete behaviour (see below). \emph{Open:} specular/reflecting velocity boundaries, non-periodic boundary terms in the 1D1V oracle, characteristic/kinetic Riemann solvers, and the fully coupled Vlasov--Maxwell--Landau discretisation.
+
+\paragraph{Maxwell curl weak form and its limitations.}
+The generator represents $\nabla\times\Phi$ in $d=3$ and uses the corrected product rule
+\begin{equation}
+\psi\cdot(\nabla\times\Phi)-\Phi\cdot(\nabla\times\psi)=\nabla\cdot(\Phi\times\psi),
+\end{equation}
+so that on each element
+\begin{equation}
+\int_K \psi\cdot(\nabla\times\Phi)\dd V
+= \int_K \Phi\cdot(\nabla\times\psi)\dd V
++ \int_{\partial K}\psi\cdot(\bm{n}\times\Phi)\dd S .
+\end{equation}
+The face unknown is a single-valued tangential vector trace $\widehat{\Phi}$ (a rank-1 \texttt{FluxSym} of kind \texttt{trace}); the boundary integrand is $\psi\cdot(\bm{n}\times\widehat{\Phi})$. The prototype supplies:
+\begin{itemize}
+    \item \texttt{CurlCentral}: $\widehat{\Phi}=\{\!\{\Phi\}\!\}$, consistent and conservative, with no tangential dissipation;
+    \item \texttt{CurlAlternating}: $\widehat{\Phi}=\{\!\{\Phi\}\!\}+(\beta\cdot\bm{n})[\![\Phi]\!]$, consistent and conservative, but its tangential dissipation sign is \emph{not established} by the generator.
+\end{itemize}
+The tempting ``curl upwind'' choice $\{\!\{\Phi\}\!\}-\tfrac12[\![\Phi]\!]$ is not single-valued and was deliberately rejected. A genuine Maxwell upwind flux requires the characteristic decomposition and is not implemented (a \texttt{UserFlux} hook exists). Neither $\nabla\cdot\bm{B}=0$ nor Gauss's law is enforced. For the Julia code this means: implement and test the curl weak form with the central tangential trace first; add alternating only with an explicit ``dissipation sign unestablished'' status; and treat characteristic Maxwell fluxes and divergence/Gauss control as separate open modules. Any divergence-cleaning or projection step is not part of the metriplectic bracket and must be labeled as a numerical addition.
+
+\paragraph{Discrete Landau bracket, matrix convention, and kernel regularization.}
+The prototype represents the Landau tensor with an optional explicit regularization,
+\begin{equation}
+U_\epsilon(\bm{g}) = \frac{\abs{\bm{g}}^2\mathbf{I}-\bm{g}\bm{g}^T}{(\abs{\bm{g}}^2+\epsilon^2)^{3/2}},
+\qquad \bm{g}=v-v',
+\end{equation}
+which reduces to the physical kernel at $\epsilon=0$ and stays symmetric and tangent ($U_\epsilon(\bm{g})\bm{g}=0$). A nonzero $\epsilon$ must be recorded as an assumption because it changes the collision operator, even though it preserves symmetry and the pointwise tangency nullspace.
+
+At velocity quadrature nodes $\{v_p,w_p\}$, the prototype evaluates the discrete bracket
+\begin{equation}
+(A,B)_h
+= -\frac{\kappa}{2}\sum_{p,q} w_p w_q
+\big(G_A(v_p)-G_A(v_q)\big)^T
+\big[M(f_p)M(f_q)U_\epsilon(v_p-v_q)\big]
+\big(G_B(v_p)-G_B(v_q)\big),
+\end{equation}
+with $G_A(v)=\nabla_v(\delta_h A/\delta f)(v)$, and assembles the symmetric matrix $\mat{L}_{\mathrm{PSD}}$ satisfying
+\begin{equation}
+(A,B)_h = -\frac{1}{2}\mat{G}_A^T \mat{L}_{\mathrm{PSD}} \mat{G}_B .
+\end{equation}
+Each node pair contributes a rank-$\le 3$ positive semidefinite block proportional to
+$(\bm{e}_p-\bm{e}_q)\otimes A_{pq}\otimes(\bm{e}_p-\bm{e}_q)^T$ with
+$A_{pq}=\kappa w_p w_q M(f_p)M(f_q)U_\epsilon(v_p-v_q)$ and the same-node pair omitted.
+The previously defined $\mat{L}$ in \eqref{eq:L_matrix}--\eqref{eq:L_dg} is negative semidefinite, i.e.\ $\mat{L}_{\mathrm{NSD}}=-\mat{L}_{\mathrm{PSD}}$; the Julia code must choose one sign convention and test it. We recommend storing $\mat{L}_{\mathrm{PSD}}$ and using $\mat{G}_{\mathrm{NSD}}=-\mat{M}^{-1}\mat{L}_{\mathrm{PSD}}\mat{M}^{-1}$ in \eqref{eq:semidiscrete_ode}.
+
+On a four-node velocity set with weights $w_p=\tfrac14$, $\epsilon=\tfrac{1}{10}$, and $M=1$, the prototype's matrix report observes exact symmetry, nonnegative eigenvalues, and negligible $\mat{L}_{\mathrm{PSD}}\mat{G}_{\mathrm{invariant}}$ for mass ($G_{\mathrm{mass}}=0$), momentum ($G_{\mathrm{mom}}$ constant along one coordinate), and energy ($G_{\mathrm{energy},p}=v_p$, so differences lie in $\ker U_\epsilon$). These are classified as \emph{numerical observations} for those data, not proofs for general meshes or quadrature. The quadrature bracket is also not yet a production DG collision operator: the lifting matrix $\mat{D}_h$, the jump penalty $\mat{P}$, quadrature-exact discrete invariants, positivity of $f_h$, and non-polynomial discrete entropy under inexact quadrature remain open.
+
+\paragraph{Entropy families, Morrison condition, and discrete gradients.}
+The prototype supplies three entropy densities,
+\begin{equation}
+s_{\mathrm{B}}(f)=-f\ln f,\qquad
+s_{\mathrm{Q}}(f)=-\tfrac12 f^2,\qquad
+s_{\mathrm{FD}}(f)=-f\ln f-(1-f)\ln(1-f),
+\end{equation}
+together with $s'(f)$, $s''(f)$, the chain-rule gradient
+$\nabla_v s'(f)=s''(f)\nabla_v f$ (an exact-quadrature statement), and the scalar average-vector (AVF) difference quotient
+\begin{equation}
+\bar{s}'(f_a,f_b)=\frac{s(f_b)-s(f_a)}{f_b-f_a},
+\qquad \bar{s}'(f,f)=s'(f).
+\end{equation}
+It verifies the Morrison relation $M(f)s''(f)=-1$ for $M(f)=f$ with Boltzmann entropy and for $M(f)=f(1-f)$ with Fermi--Dirac entropy; this is the microscopic reason the $M(f)=f$ sparse form in Sec.~4.4 of the paper is compatible with the logarithmic entropy. The Julia functional module should make the entropy family a parameter and expose both the exact-quadrature gradient and the AVF/discrete-gradient path. Caveat: for non-polynomial $s$ under inexact quadrature, the chain-rule gradient of the pointwise integrand is not the discrete gradient of the quadrature functional $\hat{S}$; discrete degeneracy and the H-theorem are then \emph{unestablished} unless a quadrature-aware discrete gradient is constructed and verified. Positivity $f_h(v_q)>0$ at all quadrature nodes is mandatory for $\ln f_h$.
+
+\paragraph{1D1V tensor-product oracle.}
+A 1D1V periodic oracle interprets the \emph{generated} weak-form AST on a uniform tensor-product mesh with modal Legendre bases in $x$ and $v$, first derivatives only, scalar state, and constant coefficients. It rejects non-periodic boundary faces rather than silently dropping them. For Vlasov with constant acceleration it observes machine-precision mass conservation, energy conservation for the central flux, energy dissipation for upwind, constants in the discrete operator kernel, and $p$-refinement convergence for free streaming and accelerated Vlasov against the analytic characteristic solution. These are numerical regression targets for the Julia implementation, not analytic proofs. The oracle is not a production backend: it is limited to 1D1V, periodic $x$ and $v$, scalar first-order forms, and constant coefficients; non-periodic velocity boundaries, specular reflection, full Vlasov--Maxwell coupling, and higher derivatives are open.
+
+\paragraph{Verification status ledger for the Julia code.}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.38\textwidth}p{0.29\textwidth}@{}}
+\toprule
+Claim / feature & \texttt{metridg} evidence & Status and Julia action \\
+\midrule
+Vlasov $x/v$ weak forms & domain-tagged derivations and face sums; 1D1V periodic oracle & symbolic identity for forms; numerical for oracle; implement tagged IR \\
+Maxwell curl IBP and traces & $d=3$ product-rule certificate; central/alternating consistency and conservation checked & symbolic identity / conditional; implement central first; no upwind claim \\
+Landau kernel $U_\epsilon$ & symmetry and $\bm{g}$-tangency symbolic; $\epsilon$ explicit & assumption-conditional; expose $\epsilon$ and record it in every report \\
+Discrete Landau matrix & 4-node symmetry, PSD, mass/momentum/energy nullspace report & numerical observation only; add tolerance-based \texttt{Verdict} diagnostics \\
+Entropy identities and AVF & Morrison relation, chain rule, difference quotient symbolic & identity/exact-quadrature conditional; positivity check and discrete-gradient path required \\
+1D1V DG conservation / energy & mass, energy, constants-in-kernel, $p$-refinement tests & numerical observation; use as regression oracle \\
+Full VML coupling, nonlinear DG Landau, $\nabla\cdot\bm{B}$/Gauss, characteristic Maxwell/kinetic fluxes, specular $v$-BC, full VM Jacobi & not implemented or not verified; Jacobi only cited in literature & \textbf{open}; mark unestablished in code output \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Architecture}
+
+\subsubsection{Langauge}
+
+I have decided to write it in Julia, I may regret this later on but alas.
+
+\subsubsection{Structure}
+
+\begin{tikzpicture}[
+    node distance=9mm and 12mm,
+    box/.style={
+        draw,
+        rounded corners,
+        align=center,
+        minimum width=3.4cm,
+        minimum height=0.9cm
+    },
+    arrow/.style={
+        -{Latex[length=2mm]},
+        thick
+    }
+]
+
+\node[box] (physics) {Physical Model};
+
+\node[box, below left=of physics]
+    (poisson) {Poisson Structure};
+
+\node[box, below right=of physics]
+    (metric) {Metric Structure};
+
+\node[box, below=2.5cm of physics]
+    (dg) {Spatial Discretization};
+
+\node[box, below=of dg]
+    (operator) {Discrete Evolution Operator};
+
+\node[box, below=of operator]
+    (integrator) {Time Integrator};
+
+\node[box, below=of integrator]
+    (diagnostics) {Diagnostics and Verification};
+
+\draw[arrow] (physics) -- (poisson);
+\draw[arrow] (physics) -- (metric);
+\draw[arrow] (poisson) -- (dg);
+\draw[arrow] (metric) -- (dg);
+\draw[arrow] (dg) -- (operator);
+\draw[arrow] (operator) -- (integrator);
+\draw[arrow] (integrator) -- (diagnostics);
+
+\end{tikzpicture}
+
+\begin{lstlisting}[language={}]
+MetriplecticDG/
+|
+|-- Project.toml
+|-- Manifest.toml
+|-- README.md
+|-- LICENSE
+|-- .gitignore
+|
+|-- src/
+|   |
+|   |-- MetriplecticDG.jl
+|   |
+|   |-- Core/
+|   |   |-- types.jl
+|   |   |-- domains.jl              # phase-space x/v tags, IntegralTerm
+|   |   |-- interfaces.jl
+|   |   |-- state.jl
+|   |   |-- verdict.jl              # identity / conditional / numerical / open
+|   |   `-- workspace.jl
+|   |
+|   |-- Geometry/
+|   |   |-- mesh.jl
+|   |   |-- elements.jl
+|   |   `-- connectivity.jl
+|   |
+|   |-- Discretization/
+|   |   |
+|   |   |-- Basis/
+|   |   |   |-- legendre.jl
+|   |   |   |-- lagrange.jl
+|   |   |   `-- tensor_product.jl
+|   |   |
+|   |   |-- Quadrature/
+|   |   |   |-- gauss.jl
+|   |   |   `-- tensor_product.jl
+|   |   |
+|   |   |-- DG/
+|   |   |   |-- mass_matrix.jl
+|   |   |   |-- differentiation.jl    # broken grad / div / curl
+|   |   |   |-- lifting.jl            # R_F and jump penalty
+|   |   |   |-- projection.jl
+|   |   |   |-- volume_terms.jl
+|   |   |   |-- surface_terms.jl
+|   |   |   |-- fluxes.jl             # Central, Upwind, ..., CurlCentral
+|   |   |   `-- domain_fluxes.jl      # selection keyed by (class, domain)
+|   |   |
+|   |   `-- discretization.jl
+|   |
+|   |-- Functionals/
+|   |   |-- energy.jl
+|   |   |-- entropy.jl               # Boltzmann / Fermi-Dirac / quadratic
+|   |   |-- discrete_gradient.jl     # AVF / Gonzalez / difference quotients
+|   |   |-- moments.jl
+|   |   `-- derivatives.jl
+|   |
+|   |-- Structures/
+|   |   |-- poisson.jl
+|   |   |-- metric.jl
+|   |   |-- nonlocal_landau.jl       # MetricBracket / quadrature bracket
+|   |   `-- degeneracy.jl
+|   |
+|   |-- Models/
+|   |   |
+|   |   |-- Landau/
+|   |   |   |-- kernel.jl             # U(g), regularized U_eps; eps recorded
+|   |   |   |-- bracket.jl            # discrete bracket, PSD L convention
+|   |   |   |-- operator.jl
+|   |   |   |-- matrix_report.jl      # symmetry / PSD / nullspace diagnostics
+|   |   |   `-- invariants.jl
+|   |   |
+|   |   |-- Vlasov/
+|   |   |   |-- advection.jl          # x/v domain-tagged advection
+|   |   |   |-- boundary.jl           # inflow / outflow; specular OPEN
+|   |   |   `-- bracket.jl
+|   |   |
+|   |   |-- Maxwell/
+|   |   |   |-- fields.jl
+|   |   |   |-- operators.jl          # curl, weak curl IBP in d = 3
+|   |   |   |-- curl_fluxes.jl        # CurlCentral / CurlAlternating
+|   |   |   `-- constraints.jl        # div B / Gauss law OPEN
+|   |   |
+|   |   `-- VlasovMaxwellLandau/
+|   |       |-- model.jl
+|   |       `-- coupling.jl
+|   |
+|   |-- Integrators/
+|   |   |-- discrete_gradient.jl
+|   |   |-- runge_kutta.jl
+|   |   `-- splitting.jl
+|   |
+|   |-- Solvers/
+|   |   |-- nonlinear.jl
+|   |   `-- linear.jl
+|   |
+|   |-- Diagnostics/
+|   |   |-- conservation.jl
+|   |   |-- entropy.jl
+|   |   |-- degeneracy.jl
+|   |   |-- structure_report.jl       # numerical Verdict with tolerances
+|   |   |-- convergence.jl
+|   |   `-- oracle_1d1v.jl            # tensor-product reference evaluator
+|   |
+|   `-- IO/
+|       |-- output.jl
+|       `-- restart.jl
+|
+|-- ext/
+|-- test/
+|-- examples/
+|-- experiments/
+|-- benchmarks/
+|-- docs/
+`-- scripts/
+\end{lstlisting}
+
+\subsubsection{Implementation contract from \texttt{metridg}}
+
+The following is the minimal Julia contract suggested by the prototype. It is deliberately small: it fixes the domain, flux, sign, and status conventions that the symbolic checks exposed as easy to conflate.
+
+\begin{lstlisting}[language={}]
+# --- domain-tagged integral IR -----------------------------------------
+struct IntegralTerm
+    domain::Symbol      # :K, :Fx, :Fv, :dOmegaX, :dOmegaV
+    integrand::Any
+    tag::String
+end
+
+abstract type AbstractFlux end
+struct Central <: AbstractFlux end
+struct Upwind <: AbstractFlux end
+struct CurlCentral <: AbstractFlux end
+struct CurlAlternating <: AbstractFlux
+    beta::NTuple{3,Float64}
+end
+# Flux selection is keyed by (class, domain), e.g.
+#   (:hyperbolic, :x) => Central()
+#   (:hyperbolic, :v) => Upwind()
+#   (:curl,       :x) => CurlCentral()
+
+struct BoundaryClosure
+    kind::Symbol        # :inflow, :outflow, :periodic; :reflect is OPEN
+    domain::Symbol      # :x or :v
+    data
+end
+
+# --- Landau kernel, discrete bracket, and sign convention --------------
+struct LandauKernel
+    eps::Float64        # eps > 0 must be recorded as an assumption
+end
+
+struct DiscreteLandauBracket
+    vnodes::Vector{NTuple{3,Float64}}
+    weights::Vector{Float64}
+    kappa::Float64
+    kernel::LandauKernel
+end
+
+# Store L_PSD so that (A,B)_h = -1/2 * G_A' * L_PSD * G_B.
+# For evolution use G_NSD = -M^{-1} L_PSD M^{-1}.
+function assemble_L_psd(B::DiscreteLandauBracket, M_of_f)
+    # sum pair blocks (e_i - e_j) * kappa*w_i*w_j*M_i*M_j*U_eps(v_i-v_j)
+    # over i != j; skip i == j (singular kernel, zero gradient difference)
+    ...
+end
+
+# --- verification vocabulary -------------------------------------------
+struct Verdict
+    claim::String
+    status::Symbol      # :identity, :conditional, :numerical,
+                        # :literature, :violated, :open
+    assumptions::Vector{String}
+    detail::String
+end
+\end{lstlisting}
+
+\paragraph{Minimum API requirements for the Julia DG code.}
+\begin{enumerate}
+    \item \textbf{Never collapse the phase-space domains.} A term must know whether it lives on $K$, $F[x]$, $F[v]$, $\partial\Omega_x$, or $\partial\Omega_v$; flux and boundary selectors are keyed by $(\text{class},\text{domain})$, and boundary conditions are keyed by domain.
+    \item \textbf{No silent defaults.} If a flux is not chosen for a domain, stop and return an open decision, as \texttt{metridg} does. Boundary data for \texttt{inflow} must be supplied explicitly; \texttt{outflow} uses the interior trace; \texttt{periodic} removes physical boundary faces for that domain only.
+    \item \textbf{Landau kernel assumptions are explicit.} Store \texttt{eps}, skip same-node pairs rather than evaluating $U(0)$, and report all \texttt{eps > 0} runs as assumption-dependent.
+    \item \textbf{One sign convention, tested twice.} Use the \texttt{L\_PSD} convention above; unit-test both the bracket quadratic form and the assembled matrix, and report the matrix checks as \texttt{:numerical} observations with stated tolerances.
+    \item \textbf{Entropy families and discrete gradients are separate APIs.} Provide $s$, $s'$, and $s''$, check $M(f)s''(f)=-1$ where claimed, and make the AVF/difference-quotient path a selectable mode. Reject non-positive quadrature values; under inexact quadrature, do not claim degeneracy/H-theorem from the pointwise chain rule.
+    \item \textbf{Maxwell first, constraints later.} Implement the weak curl form with local single-valued tangential traces and test \texttt{CurlCentral} for consistency/conservation; treat \texttt{CurlAlternating} dissipation sign as unestablished. Characteristic Maxwell fluxes, \texttt{div B}/Gauss control, and kinetic specular boundaries are open modules, not hidden inside the flux catalogue.
+    \item \textbf{Validation order.} First reproduce the periodic 1D1V oracle checks (mass, central energy, upwind dissipation, constants in kernel, $p$-convergence), then the symbolic curl certificates, then non-periodic velocity boundaries and the production collision operator.
+\end{enumerate}
