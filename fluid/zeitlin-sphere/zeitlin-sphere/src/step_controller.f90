@@ -52,11 +52,17 @@ module step_controller
      character(len=16) :: norm = 'frobenius'            !< 'frobenius' | 'streamfunction'
      character(len=8)  :: on_solver_failure = 'abort'   !< 'shrink' | 'abort'
      character(len=16) :: monitor = 'stream_norm'       !< reversible_density: 'stream_norm' | 'rate'
+     character(len=24) :: controller = 'integral'       !< error_control: integral|pi|pid|gustafsson|fixed_safety
+     character(len=24) :: estimator = 'double_step'      !< error_control: double_step|embedded_euler|richardson
      real(wp) :: atol = 0.0_wp, rtol = 0.0_wp
      real(wp) :: safety = 0.0_wp, fac_min = 0.0_wp, fac_max = 0.0_wp
      real(wp) :: dt_min = 0.0_wp, dt_max = 0.0_wp
      integer  :: max_reject = 0
      real(wp) :: dt_next = 0.0_wp                       !< proposed size of the next step
+     ! controller history (error control)
+     real(wp) :: err_prev = 1.0_wp, err_prev2 = 1.0_wp  !< previous scaled error estimates (1 = "no history")
+     real(wp) :: dt_prev_step = 0.0_wp                  !< previous accepted step size
+     logical  :: have_prev = .false.
      ! reversible density controller
      real(wp) :: eps = 0.0_wp, gain = 0.0_wp, rho = 1.0_wp, g_cur = 0.0_wp
      logical  :: g_valid = .false.
@@ -77,11 +83,14 @@ contains
     c%norm = cfg%ad_norm
     c%on_solver_failure = cfg%ad_on_solver_failure
     c%monitor = cfg%ad_monitor
+    c%controller = cfg%ad_controller
+    c%estimator = cfg%ad_estimator
     c%atol = cfg%ad_tol_abs; c%rtol = cfg%ad_tol_rel
     c%safety = cfg%ad_safety; c%fac_min = cfg%ad_fac_min; c%fac_max = cfg%ad_fac_max
     c%dt_min = cfg%ad_dt_min; c%dt_max = cfg%ad_dt_max
     c%max_reject = cfg%ad_max_reject
     c%dt_next = cfg%dt
+    c%err_prev = 1.0_wp; c%err_prev2 = 1.0_wp; c%dt_prev_step = cfg%dt; c%have_prev = .false.
     c%eps = cfg%dt; c%gain = cfg%ad_gain; c%rho = 1.0_wp
     c%g_valid = .false.
   end subroutine controller_init
@@ -111,7 +120,7 @@ contains
     end select
   end subroutine controller_advance
 
-  ! ------------------------------------------------------------------ error control (step doubling)
+  ! ------------------------------------------------------------------ error control
   subroutine advance_error_control(c, integ, model, w, dt_limit, stats, clipped, ok, msg)
     type(controller_t), intent(inout) :: c
     class(time_integrator_t), intent(inout) :: integ
@@ -140,15 +149,81 @@ contains
     nrej = 0; iters = 0; wall = 0.0_wp; err = 0.0_wp; fac = 1.0_wp; resid = 0.0_wp
     c%wsave = w
     do
-       c%w1 = c%wsave
-       call integ%step(model, c%w1, h, s1)
-       w = c%wsave
-       call integ%step(model, w, 0.5_wp*h, s2)
-       call integ%step(model, w, 0.5_wp*h, s3)
-       iters = iters + s1%nl_iterations + s2%nl_iterations + s3%nl_iterations
-       wall = wall + s1%wall_time + s2%wall_time + s3%wall_time
-       resid = max(s1%nl_residual, s2%nl_residual, s3%nl_residual)
-       conv = s1%nl_converged .and. s2%nl_converged .and. s3%nl_converged
+       select case (trim(c%estimator))
+       case ('double_step', 'richardson')
+          c%w1 = c%wsave
+          call integ%step(model, c%w1, h, s1)
+          w = c%wsave
+          call integ%step(model, w, 0.5_wp*h, s2)
+          call integ%step(model, w, 0.5_wp*h, s3)
+          iters = iters + s1%nl_iterations + s2%nl_iterations + s3%nl_iterations
+          wall = wall + s1%wall_time + s2%wall_time + s3%wall_time
+          resid = max(s1%nl_residual, s2%nl_residual, s3%nl_residual)
+          conv = s1%nl_converged .and. s2%nl_converged .and. s3%nl_converged
+          if (conv) then
+             c%d = w - c%w1
+             den = c%atol + c%rtol*err_norm(c, model, c%wsave)
+             err = err_norm(c, model, c%d)/real(2**p - 1, wp)/den
+          end if
+       case ('embedded_euler')
+          ! Embedded lower-order estimate: compare order-2 midpoint (propagated) with explicit Euler (order 1).
+          ! Difference is O(h^2) => local error estimate for the Euler solution; exponent uses k = p_low+1 = 2.
+          call model_rhs(model, c%wsave, c%f)
+          c%w1 = c%wsave + h*c%f           ! Euler (lower order)
+          w = c%wsave
+          call integ%step(model, w, h, s1) ! midpoint (propagated)
+          iters = iters + s1%nl_iterations
+          wall = wall + s1%wall_time
+          resid = s1%nl_residual
+          conv = s1%nl_converged
+          if (conv) then
+             c%d = w - c%w1
+             den = c%atol + c%rtol*err_norm(c, model, c%wsave)
+             err = err_norm(c, model, c%d)/den
+          end if
+       case ('defect')
+          ! Defect-based estimate (trapezoidal defect): one midpoint step, then
+          ! d = (W1-W0) - h/2*(F(W0)+F(W1)), which is O(h^3) for smooth solutions.
+          ! Propagates the isospectral midpoint result.
+          w = c%wsave
+          call integ%step(model, w, h, s1)
+          iters = iters + s1%nl_iterations
+          wall = wall + s1%wall_time
+          resid = s1%nl_residual
+          conv = s1%nl_converged
+          if (conv) then
+             call model_rhs(model, c%wsave, c%f)
+             call model_rhs(model, w, c%df)
+             c%d = (w - c%wsave) - 0.5_wp*h*(c%f + c%df)
+             den = c%atol + c%rtol*err_norm(c, model, c%wsave)
+             err = err_norm(c, model, c%d)/den
+          end if
+       case ('spectral')
+          ! Spectral error estimate: double-step difference measured in the streamfunction (spectrally weighted)
+          ! norm, emphasizing large-scale / modal error content. Propagates the two-half-step result.
+          c%w1 = c%wsave
+          call integ%step(model, c%w1, h, s1)
+          w = c%wsave
+          call integ%step(model, w, 0.5_wp*h, s2)
+          call integ%step(model, w, 0.5_wp*h, s3)
+          iters = iters + s1%nl_iterations + s2%nl_iterations + s3%nl_iterations
+          wall = wall + s1%wall_time + s2%wall_time + s3%wall_time
+          resid = max(s1%nl_residual, s2%nl_residual, s3%nl_residual)
+          conv = s1%nl_converged .and. s2%nl_converged .and. s3%nl_converged
+          if (conv) then
+             c%d = w - c%w1
+             call lap_solve(model%lap, c%d, c%b)
+             call lap_solve(model%lap, c%wsave, c%t2)
+             den = c%atol + c%rtol*frobenius_norm(c%t2)
+             err = frobenius_norm(c%b)/real(2**p - 1, wp)/den
+          end if
+       case default
+          w = c%wsave
+          ok = .false.
+          msg = 'unsupported error estimator "'//trim(c%estimator)//'"'
+          call fill_stats(.false.); return
+       end select
+
        if (.not. conv) then
           if (trim(c%on_solver_failure) == 'abort') then
              w = c%wsave
@@ -162,19 +237,11 @@ contains
           fac = 0.5_wp
           err = huge(1.0_wp)
        else
-          c%d = w - c%w1
-          den = c%atol + c%rtol*err_norm(c, model, c%wsave)
-          err = err_norm(c, model, c%d)/real(2**p - 1, wp)/den
           if (.not. (err <= huge(1.0_wp))) then
              w = c%wsave; ok = .false.; msg = 'non-finite error estimate'; call fill_stats(.false.); return
           end if
-          if (err > 0.0_wp) then
-             fac = c%safety*err**(-1.0_wp/real(p + 1, wp))
-          else
-             fac = c%fac_max
-          end if
-          fac = min(c%fac_max, max(c%fac_min, fac))
-          if (err <= 1.0_wp) exit                              ! accepted: w holds the two-half-step result
+          fac = controller_factor(c, err, p)
+          if (err <= 1.0_wp) exit                              ! accepted
           c%n_error_reject = c%n_error_reject + 1
        end if
        ! rejected
@@ -198,6 +265,10 @@ contains
     cand = h*fac
     if (clipped .and. fac >= 1.0_wp) cand = max(cand, dt_prev)   ! a step shortened only to hit a target is no evidence to shrink
     c%dt_next = min(c%dt_max, max(c%dt_min, cand))
+    c%err_prev2 = c%err_prev
+    c%err_prev = max(err, 1.0e-16_wp)
+    c%dt_prev_step = h
+    c%have_prev = .true.
     call fill_stats(.true.)
   contains
     subroutine fill_stats(accepted)
@@ -208,6 +279,55 @@ contains
       stats%wall_time = wall
     end subroutine fill_stats
   end subroutine advance_error_control
+
+  !> Step-size factor from the selected controller. err is the scaled error (<=1 means accept).
+  !> p is the integrator order (used to set the base exponent k = p+1 for double-step, or 2 for embedded Euler).
+  real(wp) function controller_factor(c, err, p) result(fac)
+    type(controller_t), intent(in) :: c
+    real(wp), intent(in) :: err
+    integer, intent(in) :: p
+    real(wp) :: k, e, e1, e2, kI, kP, kD
+    select case (trim(c%estimator))
+    case ('embedded_euler')
+       k = 2.0_wp                 ! error is O(h^2) (lower-order estimate)
+    case ('defect')
+       k = 3.0_wp                 ! trapezoidal defect is O(h^3)
+    case default
+       k = real(p + 1, wp)        ! double-step/Richardson/spectral: error is O(h^(p+1))
+    end select
+    e = max(err, 1.0e-16_wp)
+    e1 = max(c%err_prev, 1.0e-16_wp)
+    e2 = max(c%err_prev2, 1.0e-16_wp)
+    select case (trim(c%controller))
+    case ('integral', 'fixed_safety')
+       fac = c%safety * e**(-1.0_wp/k)
+    case ('pi')
+       kI = 0.8_wp/k; kP = 0.31_wp/k
+       if (c%have_prev) then
+          fac = c%safety * e**(-kI) * e1**(kP)
+       else
+          fac = c%safety * e**(-1.0_wp/k)
+       end if
+    case ('pid')
+       kI = 0.58_wp/k; kP = 0.21_wp/k; kD = 0.10_wp/k
+       if (c%have_prev) then
+          fac = c%safety * e**(-kI) * e1**(kP) * e2**(-kD)
+       else
+          fac = c%safety * e**(-1.0_wp/k)
+       end if
+    case ('gustafsson')
+       ! Gustafsson (1991) predictive controller: I on first step / after reject-like history, else PI with shift.
+       if (c%have_prev) then
+          kI = 0.4_wp/k; kP = 0.2_wp/k
+          fac = c%safety * e**(-kI) * (e/e1)**(-kP)
+       else
+          fac = c%safety * e**(-1.0_wp/k)
+       end if
+    case default
+       fac = c%safety * e**(-1.0_wp/k)
+    end select
+    fac = min(c%fac_max, max(c%fac_min, fac))
+  end function controller_factor
 
   !> Norm used for the error estimate: Frobenius norm of the matrix, or of its stream matrix Delta^{-1} X
   !> (weights the large scales: 1/(l(l+1)) per harmonic).  X must be traceless (differences of su(N) elements are).

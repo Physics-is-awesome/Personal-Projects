@@ -56,6 +56,8 @@ module configuration
      character(len=24) :: ad_mode = 'fixed'           !< 'fixed' | 'error_control' | 'reversible_density'
      character(len=16) :: ad_norm = ''               !< error_control: 'frobenius' | 'streamfunction'
      character(len=8)  :: ad_on_solver_failure = ''  !< error_control: 'shrink' | 'abort'
+     character(len=24) :: ad_controller = 'integral' !< error_control: integral|pi|pid|gustafsson|fixed_safety
+     character(len=24) :: ad_estimator = 'double_step' !< error_control: double_step|embedded_euler|richardson|defect|spectral
      real(wp) :: ad_tol_abs = 0.0_wp, ad_tol_rel = 0.0_wp
      real(wp) :: ad_safety = 0.0_wp, ad_fac_min = 0.0_wp, ad_fac_max = 0.0_wp
      real(wp) :: ad_dt_min = 0.0_wp, ad_dt_max = 0.0_wp
@@ -412,6 +414,8 @@ contains
           call toml_get_int(t, 'adaptive', 'max_rejections', cfg%ad_max_reject)
           call toml_get_str(t, 'adaptive', 'on_solver_failure', cfg%ad_on_solver_failure)
           call toml_get_real(t, 'adaptive', 'output_dt', cfg%ad_output_dt)
+          if (toml_has(t, 'adaptive', 'controller')) call toml_get_str(t, 'adaptive', 'controller', cfg%ad_controller)
+          if (toml_has(t, 'adaptive', 'error_estimator')) call toml_get_str(t, 'adaptive', 'error_estimator', cfg%ad_estimator)
        case ('reversible_density')
           call toml_get_real(t, 'adaptive', 'gain', cfg%ad_gain)
           call toml_get_str(t, 'adaptive', 'monitor', cfg%ad_monitor)
@@ -533,6 +537,16 @@ contains
           case ('shrink', 'abort')
           case default
              call cfg_fail('adaptive.on_solver_failure must be "shrink" or "abort"')
+          end select
+          select case (trim(cfg%ad_controller))
+          case ('integral', 'pi', 'pid', 'gustafsson', 'fixed_safety')
+          case default
+             call cfg_fail('adaptive.controller must be "integral", "pi", "pid", "gustafsson" or "fixed_safety"')
+          end select
+          select case (trim(cfg%ad_estimator))
+          case ('double_step', 'embedded_euler', 'richardson', 'defect', 'spectral')
+          case default
+             call cfg_fail('adaptive.error_estimator must be "double_step", "embedded_euler", "richardson", "defect" or "spectral"')
           end select
        else   ! reversible_density
           if (cfg%ad_gain <= 0.0_wp) call cfg_fail('adaptive.gain must be > 0')
@@ -665,6 +679,8 @@ contains
        write(u,'(a,i0)') 'max_rejections = ', cfg%ad_max_reject
        write(u,'(a)') 'on_solver_failure = "'//trim(cfg%ad_on_solver_failure)//'"'
        write(u,'(a,es24.16)') 'output_dt = ', cfg%ad_output_dt
+       write(u,'(a)') 'controller = "'//trim(cfg%ad_controller)//'"'
+       write(u,'(a)') 'error_estimator = "'//trim(cfg%ad_estimator)//'"'
     case ('reversible_density')
        write(u,'(a,es24.16)') 'gain = ', cfg%ad_gain
        write(u,'(a)') 'monitor = "'//trim(cfg%ad_monitor)//'"'

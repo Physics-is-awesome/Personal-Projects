@@ -4004,7 +4004,7 @@ And it worked, kind of. As I said in that video, the code was very limited. It r
 
 I should also be honest about the bigger picture. My long-term goal is still to build, step by step, a toy model of a quasi-star: a black hole sitting inside a massive stellar envelope, where accretion physics really matters. To get there, I eventually need general relativity, relativistic hydrodynamics, and probably some extra microphysics later, like magnetic fields or a nuclear equation of state. As I have been working on this, I have started to question whether that project is actually feasible for me. But it is still technically the goal, so we are going to keep going one step at a time.
 
-This step is deliberately narrow. It is a vacuum black hole in axisymmetry, with no matter at all. The point is to get the spacetime evolution, the gauge, and the numerics right \emph{before} I couple anything to it. If the foundation is shaky, everything built on top of it will be too.
+This step is deliberately narrow. It is a vacuum black hole in axisymmetry, with no matter at all. The point is to get the spacetime evolution, the gauge, and the numerics right before I couple anything to it. If the foundation is shaky, everything built on top of it will be too.
 
 Throughout the video I will use geometric units,
 \[
@@ -4233,3 +4233,658 @@ The next step is to put matter on this grid. That is relativistic hydrodynamics,
 Thanks for watching.
 %######################################################################################################################################################################
 \section{Examing Time-Adaptive Isospectral Integration of Zeitlin-Euler Model}
+
+% ---------------------------------------------------------------------------
+\subsection{Introduction}
+% ---------------------------------------------------------------------------
+
+Two-dimensional incompressible flow is one of the cleanest places to study
+geometric numerical integration. The Euler equations on a surface carry an
+infinite family of conserved quantities, the Casimirs, and the dynamics has a
+Lie--Poisson structure underneath it. A good numerical method should respect as
+much of that structure as it can.
+
+In this video we look at one specific problem. Suppose we have a structure
+preserving integrator for the Zeitlin model of 2D Euler flow on the sphere.
+Suppose we now want that integrator to choose its own time step, so that we
+control the accuracy instead of guessing a step size. What happens to the
+structure when we do that? What survives, what breaks, and what should the
+controller actually be measuring?
+
+\textit{On screen: title card, a vorticity field on the sphere evolving in time.}
+
+The project grew out of five references: the Lie--Poisson methods for isospectral
+flows of Modin and Viviani, their later work with Cifani on incompressible
+hydrodynamics on the sphere, the Zeitlin truncation of a shallow-water
+quasi-geostrophic model by Franken and collaborators, the explicit time-reversible
+adaptive step size control of Hairer and S\"oderlind, and a 2022 assessment of
+energy-preserving adaptive variational integrators.
+
+It has grown into a Fortran 2008 code called \texttt{zeitlin-sphere}. It contains
+the Zeitlin model itself, the isospectral midpoint integrator, a classical RK4
+integrator that we use only as a non-geometric reference, five error estimators,
+five step-size controllers behind one interface, and a reversible step-density
+controller. Around that sits diagnostics, output, tests, and an independent NumPy
+re-implementation that checks the stored snapshots.
+
+\subsubsection{The research question}
+
+Here is the question we want to answer.
+
+\begin{quote}
+Can one construct an accuracy-controlled adaptive time integration of the Zeitlin
+model of incompressible fluid flow, and what geometric or algebraic structures
+survive the adaptive step selection?
+\end{quote}
+
+Underneath that are four smaller questions. Does adaptive stepping preserve
+isospectrality? Does it preserve the Lie--Poisson structure? Does it preserve
+energy? And what error should the controller control in the first place? We will
+come back to each of them at the end, once we have the tools to answer them.
+
+% ---------------------------------------------------------------------------
+\subsection{The Zeitlin Model}
+% ---------------------------------------------------------------------------
+
+\subsubsection{Notation}
+
+Let $N = 2j+1$, so the largest spherical harmonic degree is
+$\ell_{\max} = N-1$. The vorticity is replaced by a matrix
+\begin{equation}
+  W \in \mathfrak{su}(N), \qquad \Omega = -iW \ \text{Hermitian and traceless}.
+\end{equation}
+So the unknown is a skew-Hermitian, traceless $N\times N$ matrix, and the
+corresponding Hermitian matrix $\Omega$ plays the role of the vorticity.
+
+The deformation parameter, which plays the role of Planck's constant, is
+\begin{equation}
+  \hbar = \frac{1}{\sqrt{j(j+1)}} = \frac{2}{\sqrt{N^2-1}}.
+\end{equation}
+As $N$ grows, $\hbar$ goes to zero, and we recover the continuum.
+
+\subsubsection{Matrix spherical harmonics and the Laplacian}
+
+The role of the spherical harmonics is played by matrices $T_{\ell m}$, with
+$0 \le \ell \le N-1$ and $|m| \le \ell$. They are eigenmatrices of a discrete
+Laplacian built entirely from commutators with the angular momentum matrices
+$L_a$:
+\begin{equation}
+  \Delta_N W = -\sum_{a=x,y,z} [L_a,[L_a,W]],
+  \qquad
+  \Delta_N T_{\ell m} = -\ell(\ell+1)\, T_{\ell m}.
+\end{equation}
+They are normalised so that
+\begin{equation}
+  \frac{4\pi}{N}\operatorname{tr}\!\left(T_{\ell m}^\dagger T_{\ell' m'}\right)
+  = \delta_{\ell\ell'}\delta_{mm'}.
+\end{equation}
+
+There is a useful computational fact here. The operator $\sum_a \operatorname{ad}_{L_a}^2$
+maps each matrix diagonal to itself, and on each diagonal it is a real symmetric
+tridiagonal matrix. So applying the Laplacian, and inverting it, costs only
+$O(N^2)$ operations using LAPACK tridiagonal routines. The single singular mode,
+$\ell = 0$, is removed by a projection.
+
+\subsubsection{The equation of motion}
+
+The Zeitlin equation is a finite-dimensional Lie--Poisson system,
+\begin{equation}
+  \frac{\mathrm{d}W}{\mathrm{d}t} = \frac{1}{\hbar}\,[B(W),W],
+  \qquad B(W) = \Delta_N^{-1} W.
+  \label{eq:zeitlin}
+\end{equation}
+Here $B$ is the stream matrix, the discrete analogue of the streamfunction. The
+factor of $1/\hbar$ is what makes the time scale match the continuum Euler
+equation, because the commutator corresponds to $i\hbar$ times the Poisson
+bracket, with a relative error of order $\hbar^2$, which is order $N^{-2}$.
+
+The commutator is the expensive part. It costs two complex matrix multiplications,
+so one evaluation of the right-hand side is $O(N^3)$.
+
+\subsubsection{Why isospectrality matters}
+
+Equation~\eqref{eq:zeitlin} is an isospectral flow. The matrix $W(t)$ stays
+unitarily similar to $W(0)$ for all time, so its eigenvalues never change. That
+means all the Casimirs
+\begin{equation}
+  C_k = \operatorname{tr}(\Omega^k), \qquad k = 2, 3, 4, 6, \ldots
+\end{equation}
+are conserved exactly by the continuous system. These are the finite-dimensional
+version of the conservation of moments of vorticity.
+
+The energy is the Hamiltonian
+\begin{equation}
+  H_N = -\frac{2\pi}{N}\operatorname{Re}\operatorname{tr}\!\left(B^\dagger W\right)
+      = \frac12 \sum_{\ell \ge 1} \frac{|\omega_{\ell m}|^2}{\ell(\ell+1)},
+\end{equation}
+and the enstrophy is $C_2 = N\,\omega_{\mathrm{rms}}^2$.
+
+\subsubsection{Checking the model against an exact solution}
+
+Before trusting any integrator we should trust the model. The Rossby--Haurwitz
+wave, with vorticity $\omega = a\,Y_{10} + b\,Y_{\ell m} + \text{c.c.}$, solves
+both the continuum equation and the matrix equation exactly. It rotates with
+frequency
+\begin{equation}
+  \omega_{\mathrm{RH}} = m\alpha\left(\frac12 - \frac{1}{\ell(\ell+1)}\right),
+  \qquad \alpha = a\sqrt{\frac{3}{4\pi}}.
+\end{equation}
+The code compares against this exact solution, which gives us a ground truth that
+does not depend on any other numerical method.
+
+% ---------------------------------------------------------------------------
+\subsection{The Isospectral Midpoint Integrator}
+% ---------------------------------------------------------------------------
+
+\subsubsection{The scheme}
+
+Write one step of size $h$ as $W_{n+1} = \Phi_h(W_n)$. The code uses the one-stage
+Gauss, or midpoint, Lie--Poisson method of Modin and Viviani. Define
+\begin{equation}
+  B_h = h\,B(\widetilde W), \qquad A = I - \tfrac12 B_h,
+\end{equation}
+where $\widetilde W$ is the midpoint stage. After simplification, the stage
+equation and the update become
+\begin{equation}
+  \widetilde W = A^{-1} W_n A^{-\dagger},
+  \qquad
+  W_{n+1} = A^\dagger \widetilde W A = Q\, W_n\, Q^\dagger,
+  \qquad
+  Q = A^\dagger A^{-1}.
+\end{equation}
+
+\subsubsection{Why this preserves the spectrum}
+
+The key observation is that $B(\widetilde W)$ is skew-Hermitian, because
+$\widetilde W$ is. So $A^\dagger = I + \tfrac12 B_h$, and therefore
+\begin{equation}
+  Q = \left(I + \tfrac12 B_h\right)\left(I - \tfrac12 B_h\right)^{-1}.
+\end{equation}
+This is a Cayley transform of a skew-Hermitian matrix, and a Cayley transform of a
+skew-Hermitian matrix is unitary.
+
+Notice what we did \emph{not} need. We did not need $h$ to be small. We did not
+need the nonlinear equation for $\widetilde W$ to be solved accurately. For any
+$\widetilde W$ and any $h$, the new matrix is a unitary conjugate of the old one.
+So the spectrum, every Casimir, skew-Hermiticity, and tracelessness are preserved to
+round-off. Keep this in mind, because it is the reason the adaptive layer will turn
+out to be so cheap structurally.
+
+\subsubsection{The other properties}
+
+For a fixed step the method is symmetric, which means time-reversible, and has
+order two. It is a Lie--Poisson map, but only when the implicit equation is solved
+exactly. And it does not conserve the Hamiltonian exactly: the energy oscillates
+with a bounded amplitude of order $h^2$.
+
+\subsubsection{The nonlinear solver}
+
+The implicit equation is solved by Picard fixed-point iteration,
+\begin{equation}
+  \widetilde W_{k+1} = A_k^{-1} W_n A_k^{-\dagger},
+\end{equation}
+optionally started from an Euler predictor. Each iteration costs one LU
+factorisation and two triangular solves.
+
+The iteration only contracts when
+\begin{equation}
+  \frac{h\,N\,\omega_{\max}}{4} \lesssim 1.
+\end{equation}
+This is a CFL-like restriction on the step size, and it does not depend on the
+accuracy we ask for. I want to be clear that this is a limitation of the nonlinear
+solver, not of the Zeitlin model. If the iteration fails to converge, the code
+reports it. It is never silently accepted. A Newton--Krylov solver would remove the
+cap and could replace the Picard loop without changing the integrator interface,
+but it has not been implemented yet.
+
+% ---------------------------------------------------------------------------
+\subsection{Designing the Adaptive Layer}
+% ---------------------------------------------------------------------------
+
+The adaptive layer wraps the fixed-step integrator without modifying it. It has two
+modes. The first is error control, where an estimator measures a local error and a
+controller picks the next step. The second is reversible step-density control, which
+follows Hairer and S\"oderlind and uses no error estimate at all.
+
+A few design decisions are worth stating. The driver clips a proposed step so that it
+lands exactly on the next output time and on the final time, and a step shortened only
+for landing does not make the controller shrink its next proposal. Rejections,
+non-convergence, steps outside the configured bounds, and exceeding the step limit are
+all reported, and most are fatal. Every configuration key is required, there are no
+hidden defaults, and unknown keys are rejected.
+
+\subsubsection{Why we do not use Richardson extrapolation}
+
+There is one decision here that is easy to miss and important. In error control, the
+state we propagate is the more accurate two-half-step result. We do \emph{not}
+propagate the Richardson-extrapolated combination of the full step and the two half
+steps.
+
+Extrapolation would raise the local order, but it is a linear combination of
+matrices that are each unitarily similar to $W_n$, and a linear combination of similar
+matrices is generally not similar to them. It would destroy isospectrality. So we pay
+a little accuracy to keep the central structural property.
+
+% ---------------------------------------------------------------------------
+\subsection{Error Estimators}
+% ---------------------------------------------------------------------------
+
+All estimators produce a scaled error, and a step is accepted when that error is at
+most one:
+\begin{equation}
+  \mathrm{err} = \frac{\text{unnormalised estimate}}
+  {\mathrm{atol} + \mathrm{rtol}\,\Vert W_n\Vert}.
+\end{equation}
+The norm is a choice. It can be the Frobenius norm $\Vert X\Vert_F$, which weights all
+scales equally, or the streamfunction norm $\Vert \Delta_N^{-1}X\Vert_F$, which weights
+degree $\ell$ by $[\ell(\ell+1)]^{-1/2}$ and therefore favours the large scales.
+That choice turns out to matter a great deal.
+
+\subsubsection{Double step}
+
+Let $p=2$ be the order of the method. Take one step of size $h$, and two steps of
+size $h/2$:
+\begin{equation}
+  W_h = \Phi_h(W_n), \qquad W_{h/2,h/2} = \Phi_{h/2}\!\left(\Phi_{h/2}(W_n)\right).
+\end{equation}
+For a smooth solution the difference between them scales like $h^{p+1}$, so the
+estimate
+\begin{equation}
+  \mathrm{est} = \frac{\Vert W_{h/2,h/2} - W_h\Vert}{2^p - 1}
+\end{equation}
+approximates the local error of the two-half-step result, which is the one we keep.
+The cost is three nonlinear solves per trial step.
+
+\paragraph{What tolerance buys you.}
+If every step has local error about $\mathrm{tol}$, then $h \propto
+\mathrm{tol}^{1/(p+1)}$, and the number of steps is $T/h$. The global error is
+therefore
+\begin{equation}
+  E_{\mathrm{global}} \sim \frac{T}{h}\,\mathrm{tol}
+  \;\propto\; \mathrm{tol}^{\,p/(p+1)} = \mathrm{tol}^{2/3}
+  \qquad (p=2).
+\end{equation}
+Note that the exponent is two thirds, not one. Halving the local tolerance does not
+halve the global error. This is exactly what our tolerance sweep will test.
+
+\subsubsection{Richardson}
+
+The configuration accepts the name \texttt{richardson}. In the present
+implementation it follows exactly the same code path as double step. The estimate is
+the step-doubling difference, and the propagated state is still the two-half-step
+result, for the isospectrality reason we just discussed. So the two produce identical
+runs. The name records the intended estimator family, not a distinct implementation.
+
+\subsubsection{Embedded Euler}
+
+Here we compare the midpoint step with an explicit Euler step,
+\begin{equation}
+  W_E = W_n + h\,F(W_n), \qquad F(W) = \frac{1}{\hbar}\left[\Delta_N^{-1}W, W\right].
+\end{equation}
+The difference is order $h^2$, because Euler has local error of order $h^2$, so
+the controller uses error exponent $k=2$. But notice what this measures. It estimates
+the error of the first-order companion, not the order $h^3$ local error of the
+midpoint solution we actually keep. It is conservative, and it forces noticeably
+smaller steps. It costs one nonlinear solve and one right-hand-side evaluation.
+
+\subsubsection{Defect}
+
+After one midpoint step, form the trapezoidal defect
+\begin{equation}
+  d = \left(W_1 - W_n\right) - \frac h2\left(F(W_n) + F(W_1)\right).
+\end{equation}
+For a smooth solution this is order $h^3$, so the exponent is $k=3$. It is not
+identical to the local truncation error of the midpoint method, but it has the right
+asymptotic scaling. It costs one nonlinear solve and two right-hand-side evaluations.
+
+\subsubsection{Spectral}
+
+The spectral estimator performs the same step-doubling comparison, but measures the
+difference in the streamfunction norm:
+\begin{equation}
+  \mathrm{err}_{\mathrm{spec}}
+  = \frac{\Vert \Delta_N^{-1}(W_{h/2,h/2} - W_h)\Vert_F/(2^p-1)}
+  {\mathrm{atol} + \mathrm{rtol}\,\Vert \Delta_N^{-1}W_n\Vert_F}.
+\end{equation}
+Because the inverse Laplacian suppresses the high-$\ell$ components, this allows much
+larger steps, at the cost of controlling an error that is weighted toward large
+scales. We should not compare its results naively against the Frobenius-norm
+estimators at the same nominal tolerance, because it is measuring a different
+quantity.
+
+% ---------------------------------------------------------------------------
+\subsection{Step-Size Controllers}
+% ---------------------------------------------------------------------------
+
+Once an estimator gives us a scaled error, a controller decides the next step. The
+scaled error behaves like $h^k$, where $k$ is the exponent supplied by the estimator.
+Every controller returns a factor $f$, and the new step is
+\begin{equation}
+  h_{\mathrm{new}} = h\cdot\operatorname{clamp}\!\left(f, f_{\min}, f_{\max}\right),
+\end{equation}
+with $f$ additionally capped at one right after a rejection. Let
+$e = \max(\mathrm{err}, 10^{-16})$, and let $e_1, e_2$ be the previous two scaled
+errors.
+
+The integral controller, which is also what the fixed-safety controller computes in
+the current code, is
+\begin{equation}
+  f = \mathrm{safety}\; e^{-1/k}.
+\end{equation}
+The PI controller adds memory of the previous error,
+\begin{equation}
+  f = \mathrm{safety}\; e^{-k_I}\, e_1^{k_P},
+  \qquad k_I = \frac{0.8}{k}, \quad k_P = \frac{0.31}{k}.
+\end{equation}
+The PID controller adds one more past error,
+\begin{equation}
+  f = \mathrm{safety}\; e^{-k_I}\, e_1^{k_P}\, e_2^{-k_D},
+  \qquad k_I = \frac{0.58}{k}, \quad k_P = \frac{0.21}{k}, \quad k_D = \frac{0.10}{k}.
+\end{equation}
+And the Gustafsson controller, on steps after the first, uses the ratio of
+consecutive errors,
+\begin{equation}
+  f = \mathrm{safety}\; e^{-k_I}\left(\frac{e}{e_1}\right)^{-k_P},
+  \qquad k_I = \frac{0.4}{k}, \quad k_P = \frac{0.2}{k}.
+\end{equation}
+All of these are standard formulas with fixed constants. And all of them are
+non-reversible, in the sense that the accept or reject decision and the estimate
+depend on the direction of time.
+
+\paragraph{When the solver fails.}
+In error-control mode, an unconverged Picard solve is either a counted rejection with
+the step halved, or a fatal error, depending on the configuration. Falling below the
+minimum step, too many consecutive rejections, a non-finite estimate, or reaching the
+step limit before the final time all abort the run.
+
+% ---------------------------------------------------------------------------
+\subsection{Reversible Step-Density Control}
+% ---------------------------------------------------------------------------
+
+Error control is the standard approach, but it breaks a symmetry we care about. The
+second mode follows Hairer and S\"oderlind, and it is built to be time-reversible.
+
+\subsubsection{The scheme}
+
+Introduce a step density $\rho$, a monitor function $Q(W)$, and the logarithmic
+rate of change of the monitor along the flow, $G = \mathrm{d}\ln Q/\mathrm{d}t$. With
+a setpoint $\varepsilon$, which is the nominal time step, and a gain $\alpha$, one
+step is
+\begin{align}
+  \rho_{n+1/2} &= \rho_n + \frac{\varepsilon\alpha}{2}\,G(W_n),
+  \qquad h_n = \frac{\varepsilon}{\rho_{n+1/2}},\\
+  W_{n+1} &= \Phi_{h_n}(W_n),\\
+  \rho_{n+1} &= \rho_{n+1/2} + \frac{\varepsilon\alpha}{2}\,G(W_{n+1}),
+\end{align}
+starting from $\rho_0 = 1$. In the continuous limit this gives
+$\rho \propto (Q/Q_0)^\alpha$, and therefore $h \approx \varepsilon\,(Q_0/Q)^\alpha$.
+The step is smaller where the monitor is large.
+
+\subsubsection{Why it is reversible}
+
+The right-hand side of the Zeitlin equation is quadratic in $W$, so
+$F(-W) = F(W)$. That makes $S(W) = -W$ a reversing symmetry. Indeed, if $W(t)$ is a
+solution, then $V(t) = -W(-t)$ satisfies $\dot V(t) = F(W(-t)) = F(-V(t)) = F(V(t))$,
+so it is a solution too.
+
+The symmetric midpoint step inherits this property:
+\begin{equation}
+  \Phi_h(-W) = -\Phi_h^{-1}(W).
+\end{equation}
+If the monitor is an even function of $W$, then $G$ is odd. The augmented map on the
+pair $(W,\rho)$ is then reversible under
+\begin{equation}
+  (W,\rho) \mapsto (-W, \rho),
+\end{equation}
+because the midpoint density $\rho_{n+1/2}$ is unchanged when we step backward from
+$(-W_{n+1}, \rho_{n+1})$. The code checks this numerically by integrating forward,
+flipping the sign of $W$, and integrating back.
+
+\subsubsection{The two monitors}
+
+Two even monitors are implemented. The first is the stream norm,
+$Q = \Vert \Delta_N^{-1}W\Vert_F$. On the flows we tested it is nearly constant. It
+is exactly constant for a single mode, and otherwise it changes $h$ by about a tenth
+of a percent, so it is nearly inert.
+
+The second is the rate monitor,
+\begin{equation}
+  Q = \Vert F(W)\Vert_F = \left\Vert \frac{\mathrm{d}W}{\mathrm{d}t}\right\Vert_F,
+  \qquad
+  G = \frac{\operatorname{Re}\langle F, DF(W)[F]\rangle}{\Vert F\Vert^2},
+\end{equation}
+with the derivative of the right-hand side
+\begin{equation}
+  DF(W)[V] = \frac1\hbar\left([\Delta_N^{-1}V, W] + [B, V]\right).
+\end{equation}
+This one responds to the formation of small scales and varies the step by roughly one
+percent. It is the recommended monitor.
+
+\subsubsection{Limitations}
+
+This mode has no local error estimate. Accuracy is set by $\varepsilon$, and has to be
+checked after the fact. To stay reversible, the controller does not shrink a step
+after a solver failure, and it does not clip a step except to land on a target time.
+Leaving the allowed step range is fatal, and a monitor that vanishes, as at a steady
+state, also stops the run with an error.
+
+% ---------------------------------------------------------------------------
+\subsection{Implementation and Verification}
+% ---------------------------------------------------------------------------
+
+\subsubsection{Code architecture}
+
+The code is split into modules for precision, constants, timing, the Lie algebra,
+matrix operations, spherical harmonics, the Zeitlin basis, the Laplacian, the model
+right-hand side, the Hamiltonian and Casimirs, the integrators, configuration,
+initial conditions, field reconstruction, the step controller, diagnostics, output,
+the simulation driver, and error analysis. The integrators implement one abstract
+type, and the adaptive layer drives any integrator through step statistics: whether
+the step was accepted, how many rejections occurred, and the local error estimate.
+The reversible mode is restricted to the symmetric isospectral midpoint integrator.
+
+Five initial conditions are supported: a single harmonic, smooth modes, superposed
+vortices, a deterministic random spectrum, and coefficients read from a file. Every
+built-in condition is normalised to a prescribed RMS vorticity.
+
+\subsubsection{How we check ourselves}
+
+The test suite covers the basis, Laplacian, commutator, invariants, integrator, and
+adaptive layer. The adaptive tests check scale covariance, reversibility of the
+augmented scheme, isospectrality under variable step sequences, exact landing on
+output times, rejection paths, solver-failure handling, and loud failure for invalid
+settings.
+
+A separate verification driver checks temporal convergence, spatial convergence, the
+exact Rossby--Haurwitz solution, tolerance sweeps, work--precision, and long-time
+runs. And a Python script recomputes the Laplacian, Hamiltonian, Casimirs and
+eigenvalues from the stored snapshots in NumPy, so the validation does not rely on
+the Fortran code alone.
+
+% ---------------------------------------------------------------------------
+\subsection{Results}
+% ---------------------------------------------------------------------------
+
+\subsubsection{Order and structure}
+
+First, the order. Against an RK4 reference, the isospectral midpoint method shows
+observed orders $1.91$, $1.98$ and $1.99$. Against the exact Rossby--Haurwitz
+solution they are $1.93$, $1.98$ and $1.995$. RK4 itself gives $4.00$.
+
+Second, the structure, on a long run at $N=16$. The maximum Casimir error is
+$1.6\times10^{-13}$ for the isospectral midpoint method, compared with
+$3.3\times10^{-5}$ for RK4, and the maximum eigenvalue error is of order $10^{-14}$.
+Then we deliberately loosened the solver tolerance, and the eigenvalues stayed
+accurate to $7.7\times10^{-15}$. That confirms the point from earlier: isospectrality
+is structural and does not depend on how well we solve the implicit equation.
+
+\subsubsection{Tolerance versus global error}
+
+Now the tolerance sweep, from $10^{-3}$ down to $10^{-7}$. Fitted slopes of global
+error against tolerance are $0.669$, $0.661$, $0.667$ and $0.665$ against the exact
+solution, and $0.689$, $0.671$, $0.666$ and $0.667$ against the RK4 vortex reference.
+This is consistent with the predicted exponent of two thirds. The adaptive layer gives
+a reliable relationship between the tolerance we request and the global error we get.
+
+\subsubsection{Reversibility}
+
+For the reversible scheme, we integrate forward, flip the sign of $W$, and integrate
+back. The return error is $6.0\times10^{-15}$ for the stream-norm monitor and
+$4.6\times10^{-15}$ for the rate monitor. The scheme is reversible to round-off.
+
+\subsubsection{A long run, three ways}
+
+Take four vortices at $N=24$ up to $T=30$. With a fixed step of $0.01$, the run uses
+3000 steps, and the maximum relative Hamiltonian error is $3.3\times10^{-5}$. With
+error control at tolerance $10^{-6}$, it uses 5063 steps and the Hamiltonian error is
+$3.0\times10^{-6}$. With reversible density control and $\varepsilon = 0.01$, it uses
+2978 steps and the error is $3.6\times10^{-5}$.
+
+In all three runs, the eigenvalue and Casimir errors stay at round-off. We saw no
+secular drift in the Hamiltonian, but I want to be careful about that. It is an
+observation across the runs we performed. It is not a theorem, and our verification
+code reports drift slopes as information, not as a pass--fail criterion.
+
+\subsubsection{Does adaptivity make it faster?}
+
+On the vortex problem, at equal accuracy, error control needed roughly $1.3$ to $3$
+times more Picard iterations than fixed steps. The reason is that the best step size
+is nearly constant in time on these flows, so there is little for an adaptive method
+to exploit. The value here is robustness, and a quantitative accuracy knob, not speed.
+
+% ---------------------------------------------------------------------------
+\subsection{Comparing Estimators and Controllers}
+% ---------------------------------------------------------------------------
+
+We ran all twenty-five combinations of estimator and controller on the same four
+vortex initial condition at relative tolerance $10^{-6}$, with $N=24$ and $T=5$.
+Every combination completed. Each had one or two error rejections and no solver
+rejections, and every one preserved the eigenvalues to about $3\times10^{-14}$ or
+better.
+
+\textit{On screen: the two tables below, revealed one row at a time.}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+estimator & steps & max $|H-H_0|/|H_0|$ & Picard iters \\
+\midrule
+double\_step    & 783  & $1.29\times10^{-6}$ & 11715 \\
+richardson      & 783  & $1.29\times10^{-6}$ & 11715 \\
+embedded\_euler & 4177 & $1.76\times10^{-7}$ & 16711 \\
+defect          & 1235 & $2.08\times10^{-6}$ & 6159  \\
+spectral        & 368  & $6.08\times10^{-6}$ & 5865  \\
+\bottomrule
+\end{tabular}
+\caption{Estimators with the integral controller.}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+controller & steps & max $|H-H_0|/|H_0|$ \\
+\midrule
+integral      & 783 & $1.29\times10^{-6}$ \\
+fixed\_safety & 783 & $1.29\times10^{-6}$ \\
+PI            & 887 & $1.02\times10^{-6}$ \\
+PID           & 891 & $1.01\times10^{-6}$ \\
+Gustafsson    & 930 & $0.92\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\caption{Controllers with the double-step estimator.}
+\end{table}
+
+Read these tables as a map of behaviour, not as a ranking. The estimators are not all
+estimating the same small quantity at the same nominal tolerance.
+
+Double step is the baseline, at 783 steps. Richardson is numerically identical, as
+we discussed. Embedded Euler takes about five times as many steps, because it
+controls the larger first-order error, and the Hamiltonian oscillation shrinks
+accordingly. Its Picard count grows less than fivefold because each of its steps uses
+only one nonlinear solve. The defect estimator sits in between, with about one and a
+half times as many steps as double step and a comparable Hamiltonian error. The
+spectral estimator takes about half as many steps as double step, so it is the
+cheapest, but it is controlling a different norm, and its Hamiltonian error at the
+same nominal tolerance is larger.
+
+For the controllers, PI, PID and Gustafsson all reduce the Hamiltonian error
+modestly, at the cost of thirteen to nineteen percent more accepted steps than the
+integral controller. Wall-clock times in this sweep are noisy, so the deterministic
+step and iteration counts are the more trustworthy measure.
+
+% ---------------------------------------------------------------------------
+\subsection{What Survives, and What Is Still Open}
+% ---------------------------------------------------------------------------
+
+\subsubsection{Answering the four questions}
+
+Let us return to the sub-questions.
+
+\textbf{Is isospectrality preserved?} Yes, automatically. Every step is a unitary
+conjugation, independent of the step size and the solver tolerance, so any sequence
+of accepted and rejected steps preserves the spectrum, the Casimirs, skew-Hermiticity
+and tracelessness to round-off. The adaptive layer does not enforce it. It only calls
+the existing step with a chosen $h$.
+
+\textbf{Is the Lie--Poisson structure preserved?} Only up to the nonlinear solver
+tolerance. The map is Lie--Poisson when the implicit equation is solved exactly, and
+adaptive step selection neither improves nor damages that.
+
+\textbf{Is energy preserved?} No. The Hamiltonian oscillates with a bounded
+amplitude of order $h^2$, as in the fixed-step method. Exact conservation would need a
+different method.
+
+\textbf{What should we control?} That is a modelling choice. The Frobenius norm and
+the streamfunction norm give different step sizes and different cost per unit of
+accuracy, and the spectral estimator showed that clearly.
+
+There is one more lesson. We originally expected that the adaptive method itself
+might have to be structure preserving. It does not. What matters is that the
+\emph{controller} is symmetric and time-reversible, as the step-density method is,
+not whether the sequence of step sizes is itself invariant under time reversal.
+
+\subsubsection{Limitations}
+
+Let me be direct about what this work does not show.
+
+The Picard cap, $hN\omega_{\max}/4 \lesssim 1$, is independent of accuracy, and at
+large $N$ it may bind before the tolerance does. A Newton--Krylov solver would remove
+it while keeping the unitary-conjugation structure.
+
+We have not compared estimators and norms at matched \emph{global} error. We only
+compared them at matched nominal tolerance, and those are different things. Other
+estimators, such as true embedded higher-order pairs, remain to be built, and any
+extrapolation-based propagation would have to be checked against the loss of
+isospectrality.
+
+The controller formulas have fixed constants, and the differences between them were
+small on these flows. Whether predictive or cost-aware controllers help on harder
+problems is open, as is a systematic choice of monitor and gain for the reversible
+method.
+
+Finally, the results use $N$ between 24 and 32 and times up to about 40, on a handful
+of initial conditions. We saw no secular Hamiltonian drift, but we have no proof of a
+drift bound. Any claim about merging vortices, turbulent cascades, or very long runs
+needs more experiments.
+
+\subsubsection{What comes next}
+
+The next steps are a Newton--Krylov solver, a comparison of estimators at matched
+global error, broader exploration of monitors and controllers, larger $N$ and longer
+$T$, and a rigorous drift analysis.
+
+\subsubsection{Closing}
+
+So, to summarise. Isospectrality and every Casimir survive arbitrary adaptive step
+sequences to round-off, because each step is a unitary conjugation. The Lie--Poisson
+property survives to solver tolerance. The Hamiltonian is bounded at order $h^2$ but
+not conserved. The step-density controller is genuinely time-reversible, while error
+control is not. And adaptive error control gives a reliable tolerance-to-error
+relationship, with global error scaling as tolerance to the two thirds for this
+second-order method, though on smooth flows it did not buy us speed.
+
+Thanks for watching.
