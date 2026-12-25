@@ -1,0 +1,22 @@
+services:
+  reels-autoposter:
+    build: .
+    image: reels-autoposter:latest
+    container_name: reels-autoposter
+    restart: unless-stopped
+    # Run as your own user so the bind-mounted ./data and ./logs are writable.
+    # Create them first:  mkdir -p data logs      (Docker would otherwise create them as root)
+    # Override with PUID/PGID in your shell or in .env if your uid is not 1000.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    env_file: .env
+    environment:
+      # Paths inside the container; they map onto the volumes below.
+      DATABASE_PATH: /app/data/reels.db
+      GOOGLE_SERVICE_ACCOUNT_FILE: /app/credentials/service-account.json
+      LOG_DIR: /app/logs
+      WORK_DIR: /app/data/work
+    volumes:
+      - ./data:/app/data            # SQLite database + queue (survives restarts)
+      - ./logs:/app/logs            # rotating log files
+      - ./credentials:/app/credentials:ro
+    stop_grace_period: 2m           # let an in-flight upload finish on `docker compose stop`

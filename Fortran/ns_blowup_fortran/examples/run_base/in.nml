@@ -1,0 +1,4 @@
+&input
+ tau_end=0.02, nframes=150, frame_t0=0.40, frame_t1=0.98, frame_log=.true.,
+ ntr_r=7, ntr_z=7, ntr_th=3, tr_rmax=1.2, tr_zmax=1.0, t_release=0.40
+/

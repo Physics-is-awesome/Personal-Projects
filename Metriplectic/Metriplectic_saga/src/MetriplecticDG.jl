@@ -98,6 +98,8 @@ include("Models/Vlasov/advection1d2v.jl")
 # Diagnostics (oracles last)
 include("Diagnostics/oracle_1d1v.jl")
 include("Diagnostics/bracket_report.jl")
+include("Diagnostics/metriplectic_1d2v.jl")
+include("Diagnostics/vlasov_oracle_1d2v.jl")
 
 # Exports
 export AbstractBasis1D, AbstractQuadratureRule1D
@@ -252,5 +254,13 @@ export PoissonStructure1D2V
 export LandauMetricStructure1D2V
 export VlasovAdvection1D2V
 export MetriplecticBracketModel1D2V
+export Metriplectic1D2VInvariants, Metriplectic1D2VTrajectory
+export metriplectic_1d2v_test_initial_data, metriplectic_1d2v_rk4_step
+export evolve_metriplectic_1d2v, metriplectic_1d2v_assumptions
+export metriplectic_1d2v_report, run_metriplectic_1d2v_oracle
+export vlasov_1d2v_free_streaming_initial_data
+export exact_vlasov_1d2v_free_streaming
+export vlasov_1d2v_spatial_convergence, vlasov_1d2v_temporal_convergence
+export run_vlasov_1d2v_transport_oracle
 
 end # module

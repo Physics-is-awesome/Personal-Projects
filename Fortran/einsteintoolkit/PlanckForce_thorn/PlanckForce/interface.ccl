@@ -1,0 +1,21 @@
+# interface.ccl for thorn PlanckForce
+#
+# This thorn does NOT define new evolved grid functions of its own. It reads
+# ADMBase's and HydroBase's PUBLIC grid functions (metric, lapse, shift,
+# fluid velocity, Lorentz factor) and GRHydro's PUBLIC conserved-variable RHS
+# grid functions, and adds an external-force contribution directly to
+# GRHydro's already-computed source terms for the momentum (S_i) and energy
+# (tau) equations.
+#
+# VERIFY BEFORE COMPILING: the grid function names referenced in the source
+# file (srhs, taurhs, dens, sdetg, vel, w_lorentz, gxx..gzz, alp, betax..z)
+# are current as of the GRHydro ThornGuide as of this writing:
+#   https://einsteintoolkit.org/thornguide/EinsteinEvolve/GRHydro/documentation.html
+# Confirm they still match arrangements/EinsteinEvolve/GRHydro/interface.ccl
+# and arrangements/CactusBase/HydroBase/interface.ccl in YOUR checkout before
+# trusting this to compile or run correctly -- thorn interfaces do change
+# between Einstein Toolkit releases.
+
+IMPLEMENTS: planckforce
+
+INHERITS: admbase grhydro hydrobase

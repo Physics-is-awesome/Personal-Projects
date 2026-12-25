@@ -1,0 +1,40 @@
+# param.ccl for thorn PlanckForce
+
+restricted:
+
+CCTK_REAL total_force_newtons "Total external force to apply, in SI Newtons (default: the Planck force c^4/G)"
+{
+  0:* :: "positive"
+} 1.2103099659967772e44
+
+CCTK_REAL star_rest_mass_kg "Baryonic rest mass of the star being pushed, in kg -- used to turn the total force into a force DENSITY (force per unit mass) that is applied proportional to local rest-mass density. Set this to the mass reported by TOVSolver for your parameter choices, not an assumed value."
+{
+  0:* :: "positive"
+} 5.972e24
+
+CCTK_REAL star_center_x "x-coordinate of the force direction's origin (for a radial push)"
+{
+  *:* :: "any"
+} 0.0
+
+CCTK_REAL star_center_y "y-coordinate of the force direction's origin"
+{
+  *:* :: "any"
+} 0.0
+
+CCTK_REAL star_center_z "z-coordinate of the force direction's origin"
+{
+  *:* :: "any"
+} 0.0
+
+CCTK_KEYWORD push_direction "Direction of the applied force"
+{
+  "radial"    :: "push radially outward from (star_center_x,y,z)"
+  "x"         :: "push in the +x coordinate direction"
+  "along_vel" :: "push along the local fluid 3-velocity direction (falls back to +x where velocity is ~0)"
+} "x"
+
+CCTK_REAL rho_floor_for_force "Do not apply the force where HydroBase::rho is below this value (avoid dividing by ~0 / kicking the atmosphere). Should be set well above your rho_abs_min / rho_rel_min atmosphere floor."
+{
+  0:* :: "positive"
+} 1.0e-10

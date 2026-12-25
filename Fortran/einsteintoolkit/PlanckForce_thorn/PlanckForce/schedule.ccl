@@ -1,0 +1,28 @@
+# schedule.ccl for thorn PlanckForce
+#
+# GOAL: run once per RHS evaluation, AFTER GRHydro has filled in srhs/taurhs
+# from geometry+hydro, and ADD this thorn's external-force contribution on
+# top before MoL integrates the update.
+#
+# "CCTK_MoL_CalcRHS" is the standard Cactus/MoL scheduling bin for RHS
+# computations and should be stable across Einstein Toolkit versions.
+# The "AFTER GRHydro_Calc_Update" clause below is a BEST-EFFORT GUESS at the
+# name of GRHydro's own RHS routine -- before compiling, run:
+#     grep -i "schedule" -A2 arrangements/EinsteinEvolve/GRHydro/schedule.ccl \
+#       | grep -i "CalcRHS\|MoL_CalcRHS" -B2
+# in your checkout and replace GRHydro_Calc_Update with whatever routine
+# name actually appears scheduled in that bin, so this genuinely runs after
+# GRHydro's own source terms rather than before or in an undefined order.
+
+SCHEDULE PlanckForce_AddSource IN CCTK_MoL_CalcRHS AFTER GRHydro_Calc_Update
+{
+  LANG: C
+  READS: ADMBase::metric(everywhere)
+  READS: ADMBase::lapse(everywhere)
+  READS: ADMBase::shift(everywhere)
+  READS: HydroBase::vel(everywhere)
+  READS: HydroBase::w_lorentz(everywhere)
+  READS: HydroBase::rho(everywhere)
+  WRITES: GRHydro::srhs(everywhere)
+  WRITES: GRHydro::taurhs(everywhere)
+} "Add the external Planck-force density to GRHydro's momentum and energy RHS"

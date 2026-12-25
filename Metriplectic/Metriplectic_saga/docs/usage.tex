@@ -41,14 +41,19 @@ tensor-product substrate, a genuine 1D1V product phase-space layer with
 domain-tagged flux and boundary-closure contracts, a semidiscrete periodic
 Vlasov advection operator and verification oracle, and a bracket-first
 metriplectic layer with entropy/energy/free-energy functionals, variational
-derivatives, a discrete Poisson bracket, a Landau kernel, a nodal quadrature
-metric bracket for $d\ge2$, a bracket-driven 1D1V RHS model, and a spatially
-homogeneous 2V Landau minimal working prototype with a private fixed-step RK4
-trajectory report. It does not yet include a production DG Landau collision
-operator, Maxwell fields, production time integration, physical velocity-space
-boundary conditions, or full Vlasov--Maxwell coupling. Physical Landau
-dissipation is identically zero on the present 1D1V space because the Landau
-tensor $U_\epsilon$ vanishes in one velocity dimension.
+derivatives, a discrete Poisson bracket, a Landau kernel, and bracket-first
+models for 1D1V, homogeneous 2V, and spatially resolved 1D2V. The 1D2V slice
+includes a three-axis DG space, periodic free-streaming Poisson operator,
+three-direction Vlasov advection, an $x$-local two-velocity Landau metric
+operator, a derived $J+G$ semi-discrete RHS, and a small-problem verification
+report with a short RK4 diagnostic. It does not include a production Landau
+collision operator, Maxwell fields, a production time integrator, physical
+velocity-space boundary conditions, or full Vlasov--Maxwell coupling. The
+1D2V Poisson bracket currently uses periodic velocity axes, while the
+finite-box metric omits velocity-boundary lifting; this is a prototype
+limitation, not a physical boundary model. Physical Landau dissipation is
+identically zero on the 1D1V space because the Landau tensor $U_\epsilon$
+vanishes in one velocity dimension.
 
 \section{Setup}
 From the package root:
@@ -379,27 +384,25 @@ positivity, and strict entropy increase. On the default configuration it
 observes conserved mass, momentum, and energy to about $10^{-14}$, entropy
 increasing from $-0.1482187001$ to $-0.0697127141$, and no violations.
 
-\section{Expanding to full 2V: detailed implementation guide}
-This section is a complete engineering guide for expanding the present
-1D1V/homogeneous-2V implementation into a genuine two-velocity-dimensional
-(2V) phase-space discretization. It distinguishes two targets that are easy to
-confuse:
+\section{Spatially resolved 1D2V model}
+This section documents the implemented spatially resolved three-axis
+$(x,v_1,v_2)$ slice and its extension boundary. It distinguishes two targets
+that are easy to confuse:
 \begin{itemize}
   \item \textbf{Homogeneous 2V.} The state depends only on $(v_1,v_2)$, with no
   spatial coordinate. This is already implemented by
   \texttt{HomogeneousLandau2VModel}.
   \item \textbf{Spatially resolved 1D2V.} The state depends on
   $(x,v_1,v_2)$: one spatial coordinate and two velocity coordinates. This is
-  the natural next full phase-space extension and is \emph{not} implemented in
-  the current package. The present \texttt{ProductMesh1D1V} and
-  \texttt{ProductDGSpace} have exactly two product axes, named \texttt{x} and
-  \texttt{v}; the homogeneous 2V prototype deliberately reinterprets those two
-  axes as the two velocity components instead of adding a third axis.
+  implemented by separate \texttt{ProductMesh1D2V},
+  \texttt{ProductDGSpace1D2V}, and bracket types. The older
+  \texttt{ProductMesh1D1V} and \texttt{ProductDGSpace} remain two-axis APIs;
+  they are not overloaded to mean three dimensions.
 \end{itemize}
 In the rest of this guide, ``1D2V'' means $(x,v_1,v_2)$, and ``2V'' without a
-spatial qualifier means two velocity dependencies. The same construction
-generalizes to 2D3V or higher dimensional velocity spaces by repeating the
-axis rules below.
+spatial qualifier means two velocity dependencies. The 1D2V model is a
+research prototype; its documented boundary assumptions and small diagnostic
+mesh are part of the model contract. Generalization to 2D3V is not implemented.
 
 \subsection{Current assets and current gaps}
 The existing code gives several reusable pieces and several hard boundaries:
@@ -407,7 +410,7 @@ The existing code gives several reusable pieces and several hard boundaries:
 \small
 \begin{tabular}{p{0.22\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
 \toprule
-Layer & What already works & What must be added for 1D2V \\
+Layer & Implemented 1D2V slice & Remaining limitation \\
 \midrule
 Velocity kernel & \texttt{LandauKernel(2,eps)} and
 \texttt{landau\_tensor} work for arbitrary $d\ge2$ with explicit finite
@@ -415,37 +418,38 @@ nonnegative \texttt{eps} & nothing in the kernel itself; choose an explicit
 regularization and record it in every report \\
 Nodal Landau bracket & \texttt{NodalLandauBracket}, symmetric PSD
 \texttt{assemble\_landau\_psd\_matrix}, direct bracket evaluation, same-node
-omission & spatially local block assembly for each spatial quadrature point;
-a single global velocity-node list would couple different $x$ locations \\
+omission; 1D2V builds a separate 2V block at each spatial quadrature point &
+dense nodal blocks are for small problems; production sparse collision
+kernels remain future work \\
 Functionals & entropy family domain checks, quadrature gradients,
-$M^{-1}\nabla_u F$ variational derivatives, free energy $F=H-S$ & a 1D2V
-quadrature data type and a kinetic energy functional using both $v_1$ and
-$v_2$ and integrating over $x$; do not reuse the 1D kinetic energy blindly \\
+\texttt{ProductQuadratureData1D2V}; entropy and isotropic energy use both
+\texttt{v1s} and \texttt{v2s}, and free energy is $F=H-S$ &
+AVF/difference-quotient gradients and a fully discrete H-theorem remain open \\
 Product space & two-axis \texttt{ProductDGSpace} on
-\texttt{ProductMesh1D1V}; element-major global DOFs; exact diagonal Legendre
-mass; broken gradients and face lifting for two axes & three-axis mesh, basis,
-quadrature, connectivity, traces, lifting, and nodal maps; extrema are
-currently named \texttt{x} and \texttt{v}, not \texttt{v1} and \texttt{v2} \\
-Brackets & periodic 1D1V Poisson bracket and zero 1D metric; nonzero
-homogeneous 2V metric bracket and derived EoM prototype & Poisson bracket and
-Vlasov weak form with three axes; spatial-local 1D2V Landau metric bracket
-and derived semi-discrete EoM \\
+\texttt{ProductMesh1D2V}, \texttt{ProductDGSpace1D2V}, three-axis faces,
+traces, lifting, nodal maps, and diagonal Legendre mass &
+boundary lifting is omitted on nonperiodic faces; no physical boundary
+closures are implemented \\
+Brackets & periodic 1D2V Poisson bracket; local-in-$x$ 2V Landau metric;
+three-direction Vlasov RHS; derived $J+G$ EoM & Jacobi identity, exact
+entropy Casimir, Maxwell/Lorentz coupling, and physical velocity boundaries \\
 Diagnostics & \texttt{StructureReport}, numerical verdicts with assumptions
 and tolerances, \texttt{run\_bracket\_oracle},
-\texttt{run\_homogeneous\_landau\_2v\_prototype} & new report for $J\nabla F+
-G\nabla F$, conservation, local metric structure, domain positivity, and
-bracket/EoM identity; keep discrete Poisson Jacobi/Casimir claims explicitly
-\texttt{:open} unless proved \\
-Time integration & private fixed-step classical RK4 diagnostic driver for the
-homogeneous 2V prototype & extend as a diagnostic only; no production or
-structure-preserving time integrator exists \\
+\texttt{run\_homogeneous\_landau\_2v\_prototype} and
+\texttt{run\_metriplectic\_1d2v\_oracle}; reports include assumptions,
+tolerances, locality, invariant and bracket checks & numerical verdicts are
+finite tests, not proofs; Jacobi/Casimir remain \texttt{:open} \\
+Time integration & private fixed-step RK4 diagnostics for homogeneous 2V and
+1D2V & no production or structure-preserving time integrator exists \\
 \bottomrule
 \end{tabular}
 \end{center}
-The homogeneous 2V prototype must not be described as a spatially resolved 2V
-Vlasov--Maxwell--Landau model. It has no $x$-advection, no Maxwell fields, no
-Poisson bracket, and a truncated finite velocity box with nonperiodic
-connectivity and omitted boundary lifting.
+The homogeneous 2V prototype must not be described as a spatially resolved
+Vlasov--Maxwell--Landau model. It has no $x$-advection, no Maxwell fields, and
+no Poisson bracket. The spatial 1D2V prototype does include the kinetic
+bracket pieces, but its metric uses a truncated finite velocity box and omits
+velocity-boundary lifting; neither model implements physical
+velocity-boundary conditions.
 
 \subsection{Target A: working with and expanding the homogeneous 2V prototype}
 If the immediate goal is a spatially homogeneous two-velocity calculation, no
@@ -580,29 +584,59 @@ the \texttt{NodalLandauBracket} assembly does this, and direct calls to
 \texttt{landau\_tensor(kernel, [0.0,0.0])} explicitly throw rather than
 returning a NaN.
 
-If the scientific target is spatial coupling, do not add an $x$-axis by
-quietly renaming or stretching the two-axis homogeneous types. Build the
-dedicated 1D2V layer described next while preserving the existing
-\texttt{HomogeneousLandau2VModel}, 1D1V, and Vlasov oracle APIs. The existing
-nonperiodic finite-box prototype is a finished compatibility slice, not a
-substitute for physical velocity-space boundary conditions.
+The spatially resolved extension uses new three-axis types and leaves the
+homogeneous 2V, 1D1V, and existing Vlasov-oracle APIs unchanged. Reproduce the
+current 1D2V setup with:
+\begin{lstlisting}
+mesh = uniform_product_mesh_1d2v(
+    -pi, pi, 2, -2.0, 2.0, 2, -2.0, 2.0, 2)
+space = ProductDGSpace1D2V(2, 2, 2, 3, 3, 3, mesh)
+family = BoltzmannEntropy()
 
-\subsection{Target B: extending to spatially resolved 1D2V}
+# The current Poisson structure requires periodicity on all three axes.
+poisson = PoissonStructure1D2V(space, ProductBoundaryConditions1D2V(
+    xperiodic=true, v1periodic=true, v2periodic=true))
+
+# The metric uses an explicitly truncated, nonperiodic velocity box.
+metric_conn = build_connectivity(
+    mesh, ProductBoundaryConditions1D2V(xperiodic=true))
+metric = LandauMetricStructure1D2V(
+    space, metric_conn, family; eps=0.1, kappa=1.0)
+model = MetriplecticBracketModel1D2V(
+    space, poisson, metric, EntropyFunctional(family); mass=1.0)
+
+u0 = to_global_vector(project_field(
+    metriplectic_1d2v_test_initial_data, space))
+rhs = metriplectic_rhs(model, u0)
+@show length(rhs)
+
+result = run_metriplectic_1d2v_oracle(T=2e-7, dt=1e-7)
+@show has_violation(result.report)
+\end{lstlisting}
+The checked runner is \texttt{julia --project=.\ scripts/metriplectic\_1d2v\_check.jl}.
+It records 23 verdicts (21 finite-precision checks and two explicitly open
+questions). The dense coefficient matrices are intentionally limited to small
+verification cases. The Poisson structure uses periodic velocity wraps, while
+the metric uses a finite box with nonperiodic velocity faces and omitted
+boundary lifting; this combination is a prototype boundary contract, not a
+validated physical boundary treatment.
+
+\subsection{1D2V equations and implementation details}
 A 1D2V model evolves $f_h(x,v_1,v_2,t)$ on a product of three one-dimensional
-meshes. The full semi-discrete structure is
+meshes. Its current semi-discrete structure is
 \[
   \frac{du}{dt}=J(u)\nabla_u F_h+G_{2V}(u)\nabla_u F_h,
   \qquad F_h=H_h-S_h,
 \]
 where $J$ is the discrete Poisson bracket matrix for free-streaming (and later
 Lorentz-force) advection and $G_{2V}$ is the velocity-space Landau metric
-operator, local in $x$. The following subsections specify the geometry,
-ordering, operators, brackets, and verification required to add it without
-silently changing the existing two-axis code.
+operator, local in $x$. The following subsections document the exact geometry,
+ordering, operators, and bracket formulas used by the implementation. They
+also state the checks and gaps a developer should preserve when extending it.
 
 \subsubsection{Three-axis mesh, cells, and deterministic ordering}
-Add a dedicated geometry type, for example
-\texttt{ProductMesh1D2V}, with fields
+The implementation provides a dedicated geometry type
+\texttt{ProductMesh1D2V} with fields
 \begin{lstlisting}
 struct ProductMesh1D2V{T<:Real}
     xmesh::Mesh1D{T}
@@ -616,18 +650,16 @@ A phase-space cell is the rectangular box
 $K_{e_x,e_{v_1},e_{v_2}}=[x_{e_x},x_{e_x+1}]\times
 [v_{1,e_{v_1}},v_{1,e_{v_1}+1}]\times
 [v_{2,e_{v_2}},v_{2,e_{v_2}+1}]$.
-Use one documented linear cell ordering. A natural extension of the existing
-$x$-fastest convention is
+the implementation uses one documented linear cell ordering:
 \begin{lstlisting}
 # zero-based indices ex0, ev10, ev20:
 e0 = ex0 + Nx*(ev10 + Nv1*ev20)
 e  = e0 + 1                                  # one-based cell index
 \end{lstlisting}
-so $x$ is fastest, $v_1$ is next, and $v_2$ is slowest. Implement and test the
-inverse \texttt{cell\_indices1d2v(mesh,e)} against this formula. Every global
-operator must use exactly this ordering; mixing orderings is the quickest way
-to produce a matrix that looks symmetric by accident but couples the wrong
-cells.
+so $x$ is fastest, $v_1$ is next, and $v_2$ is slowest.
+\texttt{cell\_indices(mesh,e)} is its inverse. Every global operator uses this
+ordering; changing it requires updating the round-trip and matrix-structure
+regressions together.
 
 The corresponding affine element type \texttt{ProductElement1D2V} stores
 three one-dimensional elements and exposes
@@ -654,10 +686,9 @@ $J_xJ_{v_2}$, and a face normal to $v_2$ has tangential measure
 $J_xJ_{v_1}$.
 
 \subsubsection{Three-axis DG space, modal basis, quadrature, and mass}
-Extend the tensor-product machinery to rank three, preferably as a new
-\texttt{ProductDGSpace1D2V} type first (the existing
-\texttt{ProductDGSpace} and all legacy signatures remain unchanged). A
-convenient construction is
+The rank-three tensor-product machinery is exposed through
+\texttt{ProductDGSpace1D2V}; the existing \texttt{ProductDGSpace} and its
+legacy signatures remain unchanged. Its data layout is
 \begin{lstlisting}
 struct ProductDGSpace1D2V{T<:AbstractFloat}
     basis::TensorLegendreBasis3D{T}   # three factors
@@ -701,11 +732,11 @@ physical diagonal mass entries are
   =\frac{h_x h_{v_1} h_{v_2}}
   {(2i+1)(2j+1)(2k+1)}.
 \end{equation}
-Implement \texttt{global\_mass\_diagonal(space)}, \texttt{global\_mass\_apply},
-and \texttt{global\_mass\_solve} by the same $O(N)$ diagonal scaling as the
-two-axis code, and retain a quadrature-assembled mass matrix as a dense
-cross-check on small meshes. Prove in tests that the diagonal fast path
-matches the assembled product mass to roundoff.
+The exact diagonal mass path provides
+\texttt{global\_mass\_diagonal(space)}, \texttt{global\_mass\_apply}, and
+\texttt{global\_mass\_solve} with $O(N)$ scaling. A quadrature-assembled mass
+matrix is retained as a small-mesh cross-check; the regression suite compares
+the two paths and checks the mass solve.
 
 The projection of a supplied function \texttt{f(x,v1,v2)} onto each cell uses
 \[
@@ -713,14 +744,13 @@ The projection of a supplied function \texttt{f(x,v1,v2)} onto each cell uses
        f(x_q,v_{1,q},v_{2,q})\,\Phi_m(\xi_q,\eta_q,\zeta_q),
 \]
 and stores coefficients element-major as in
-\texttt{ProductDGField}. A three-axis version of \texttt{project\_field}
-should accept a three-argument callable and return a
-\texttt{ProductDGField1D2V}; all array-size and exponent checks must reject
-wrong lengths explicitly.
+\texttt{ProductDGField}. The \texttt{project\_field} overload accepts a
+three-argument callable and returns a \texttt{ProductDGField1D2V}; global
+vector conversions reject wrong lengths.
 
 \subsubsection{Faces, connectivity, and boundary conditions}
-Create an explicit three-axis connectivity type, for example
-\texttt{ProductConnectivity1D2V}, with separate face vectors for each axis:
+The explicit three-axis \texttt{ProductConnectivity1D2V} keeps separate face
+vectors for each axis:
 \begin{align*}
   &\texttt{xinterior},\ \texttt{xperiodic},\ \texttt{xboundary},\\
   &\texttt{v1interior},\ \texttt{v1periodic},\ \texttt{v1boundary},\\
@@ -741,16 +771,16 @@ ordering should mirror the two-axis convention:
   $(e_x,e_{v_1},e_{v_2})\leftrightarrow
   (e_x,e_{v_1},e_{v_2}+1)$, with wrap at $N_{v_2}$ or boundary faces.
 \end{itemize}
-Build a separate \texttt{ProductBoundaryConditions1D2V(x,v1,v2)} with three
-independent periodic/nonperiodic axes. Do not pass a single old
+The separate \texttt{ProductBoundaryConditions1D2V} has three independent
+periodic/nonperiodic axes. Do not pass a single old
 \texttt{vperiodic} flag to both velocity directions. In the current two-axis
 slice, nonperiodic boundary faces deliberately contribute no lifting (the
 boundary-face lifting matrix is zero, corresponding to a homogeneous zero
 normal-flux prototype). Preserve that assumption explicitly in the new layer
 until physical inflow/outflow/reflection/penalty boundary closures are
 specified and tested; in particular \texttt{:reflect} remains an explicit
-rejection/open problem rather than a hidden default. If domain closures are
-added, extend the domain-tag vocabulary with explicit
+rejection/open problem rather than a hidden default. Domain closures use
+explicit
 \texttt{:dOmegaV1}/\texttt{:dOmegaV2} (or a generic axis-indexed closure
 contract) and validate coverage and side consistency for all three axes. The
 legacy names \texttt{:dOmegaX}, \texttt{:dOmegaV} must retain their existing
@@ -774,7 +804,7 @@ Test face orientation on adjacent cells, support of a single-face lifting, and
 constant/linear reproduction before using these maps in either bracket.
 
 \subsubsection{Quadrature data, functionals, and discrete variational derivatives}
-Define a 1D2V quadrature-data type containing at least
+The implementation's 1D2V quadrature-data type contains
 \begin{lstlisting}
 struct ProductQuadratureData1D2V{T<:AbstractFloat}
     E::Matrix{T}          # Nq x N evaluation map at all phase-space nodes
@@ -811,11 +841,11 @@ space; in the current 1D1V quadrature data, \texttt{xs} is the spatial
 coordinate and \texttt{vs} is one velocity. It is safe for the homogeneous
 two-axis 2V reinterpretation because both axes are velocities there, but a
 1D2V energy functional must explicitly use \texttt{v1s} and \texttt{v2s} and
-integrate out $x$ through the quadrature weights. Implement
-\texttt{FreeEnergyFunctional} as the difference of the new energy and entropy
-gradients, and test all gradients against central differences of the
-quadrature values, including domain-rejection tests (nonpositive Boltzmann,
-outside $(0,1)$ Fermi--Dirac, nonfinite quadratic arguments). Under inexact
+integrate out $x$ through the quadrature weights.
+\texttt{FreeEnergyFunctional} is the difference of the energy and entropy
+gradients. The regression tests compare these gradients against central
+differences and exercise entropy-domain rejection (nonpositive Boltzmann,
+outside $(0,1)$ Fermi--Dirac, and nonfinite quadratic arguments). Under inexact
 quadrature, the chain-rule coefficient gradient and a separate AVF/difference
 quotient discrete gradient are not automatically identical; keep that
 distinction explicit and do not claim a fully discrete H-theorem from the
@@ -851,31 +881,32 @@ test that mass and the relevant discrete Casimirs lie in its action kernel as
 numerical verdicts; do not promote discrete Poisson Jacobi identity or an
 exact local-entropy Casimir to an identity without proof. The current
 \texttt{PoissonStructure1D1V} rejects nonperiodic boundary faces in this
-slice. The 1D2V Poisson extension must either retain the same explicit
-periodicity/boundary restriction or implement and validate boundary lifting
-and closure terms; it must not drop boundary faces silently.
+slice. \texttt{PoissonStructure1D2V} retains the explicit periodicity
+restriction: it rejects nonperiodic boundary faces instead of silently
+dropping boundary lifting or closure terms.
 
 The associated weak-form Vlasov advection equation is
 \[
   \partial_t f+\partial_x(v_1f)+\partial_{v_1}(a_1f)
   +\partial_{v_2}(a_2f)=0,
 \]
-where $a_1,a_2$ are prescribed accelerations (zero for free streaming, or a
-Lorentz acceleration only after Maxwell fields are implemented). Assemble the
-semidiscrete residual from the three volume directional terms
+where $a_1,a_2$ are prescribed accelerations (zero for free streaming; a
+Lorentz acceleration requires future Maxwell coupling). The
+\texttt{VlasovAdvection1D2V} residual assembles the three volume terms
 $v_1f\,\partial_x\Phi$, $a_1f\,\partial_{v_1}\Phi$, and
 $a_2f\,\partial_{v_2}\Phi$ plus face flux contributions on all three face
-families, using tangential measures for the two untouched axes. The old
-\texttt{FluxSelection} keys \texttt{(:hyperbolic,:Fx)} and
+families, using tangential measures for the two untouched axes. \texttt{FluxSelection} keys \texttt{(:hyperbolic,:Fx)} and
 \texttt{(:hyperbolic,:Fv)} are mandatory for
-\texttt{VlasovAdvection1D1V}. For 1D2V, add explicit keys such as
-\texttt{(:hyperbolic,:Fv1)} and \texttt{(:hyperbolic,:Fv2)} (or an equivalent
-axis-indexed selection) and reject missing keys with an
-\texttt{ArgumentError}; never map two velocity fluxes to a single ambiguous
-\texttt{:Fv}. Keep the legacy 1D1V keys and oracle semantics unchanged. A
-periodic 1D2V Vlasov oracle should verify polynomial/constant reproducibility,
-mass conservation, and convergence under refinement before it is combined
-with the collision metric.
+\texttt{VlasovAdvection1D1V}. \texttt{VlasovAdvection1D2V} requires the
+explicit
+\begin{lstlisting}
+(:hyperbolic, :Fx), (:hyperbolic, :Fv1), (:hyperbolic, :Fv2)
+\end{lstlisting}
+keys and has no legacy \texttt{:Fv} alias. Missing keys throw
+\texttt{ArgumentError}; the legacy 1D1V keys and oracle semantics are
+unchanged. Current 1D2V regression tests cover constant states, mass
+conservation, and missing-key rejection. A multi-resolution Vlasov convergence
+oracle remains an explicit next verification task.
 
 \subsubsection{Landau metric bracket in 1D2V: keep collisions local in \texorpdfstring{$x$}{x}}
 The Landau collision bracket is local in physical space and nonlocal only in
@@ -898,7 +929,7 @@ would introduce a spurious collision coupling between distributions at
 different spatial locations, break the intended local conservation structure,
 and make the velocity dimension look like three instead of two.
 
-The correct nodal discretization uses a separate spatial quadrature weight
+The implemented nodal discretization uses a separate spatial quadrature weight
 $\omega_a$ for each spatial quadrature location $a$ and, at that location, a
 two-velocity nodal set $v_p=(v_{1,p},v_{2,p})$ with weights $w_p$:
 \begin{equation}
@@ -957,7 +988,7 @@ not assumed. In particular, nonperiodic finite-box boundaries omit lifting in
 the current prototype; adding physical velocity-boundary terms changes the
 weak form and requires a new nullspace/conservation analysis.
 
-For performance, implement a matrix-free application rather than building
+For performance, the primary operation is matrix-free rather than building
 $G_{2V}$: given any coefficient gradient $g$,
 \begin{enumerate}
   \item compute $\delta=M^{-1}g$ using the diagonal mass solve;
@@ -991,8 +1022,8 @@ hence
   \frac{du}{dt}=J(u)\nabla_u F_h+G_{2V}(u)\nabla_u F_h,
   \qquad F_h=H_h-S_h.}
 \end{equation}
-The RHS routine should evaluate $\nabla_u H_h$ and $\nabla_u S_h$ separately
-to form $\nabla_u F_h$, then apply $J$ and $G_{2V}$ matrix-free. The metric
+The RHS routine evaluates $\nabla_u H_h$ and $\nabla_u S_h$ separately
+to form $\nabla_u F_h$, then applies $J$ and $G_{2V}$ matrix-free. The metric
 part moves entropy in the nonnegative direction when the degeneracy identity
 $\nabla_u S_h^{\mathsf T}J(u)\nabla_u H_h=0$ and the sign/nullspace checks
 hold for the tested discrete setup; the Poisson part is skew. The reports
@@ -1003,10 +1034,10 @@ convention: the present code stores $L_{\mathrm{PSD}}\succeq0$ and puts the
 minus sign in the bracket/operator, so $(A,B)_h=-\frac12 G_A^{\mathsf T}L
 G_B$ and $G_{2V}$ is negative semidefinite.
 
-\subsubsection{Time integration, diagnostics, and report design for 1D2V}
+\subsubsection{Diagnostic time stepping and verification}
 There is no production time integrator and no AVF/difference-quotient fully
-discrete H-theorem in the package. For an initial 1D2V prototype, extend the
-private fixed-step classical RK4 driver with explicit caveats:
+discrete H-theorem in the package. The private 1D2V fixed-step classical RK4
+driver checks entropy-family admissibility at every stage and after each step:
 \begin{itemize}
   \item start with tight tolerances and verify the domain at every RK4 stage
   and after every accepted step; reject nonpositive Boltzmann nodes, Fermi
@@ -1026,12 +1057,14 @@ private fixed-step classical RK4 driver with explicit caveats:
   finite-precision claim; exit scripts with status 1 on any violation; keep
   \texttt{:open} for unproved discrete Jacobi/Casimir claims.
 \end{itemize}
-The homogeneous 2V report already demonstrates the expected contract:
-9 numerical verdicts, explicit assumptions/tolerances, and no claim of
-production time integration or full Vlasov--Maxwell--Landau coupling. A 1D2V
-report should add separate verdicts for Poisson skewness, local-in-$x$
-metric-block support/PSD, three-direction face lifting, the $J+G$ EoM
-identity, and each invariant/entropy check that is actually implemented.
+The 1D2V report records assumptions and tolerances on every finite check. Its
+23 verdicts cover Poisson skewness, local-in-$x$ metric-block support and PSD,
+directional constant reproduction, matrix-free/matrix agreement, bracket/RHS
+duality, semidiscrete mass/momentum/energy rates, metric entropy production,
+short-run invariant drift, admissibility, and observed entropy/free-energy
+behavior. It labels the unproved Jacobi and exact entropy-Casimir properties
+\texttt{:open}. The trajectory checks are numerical observations for one
+finite horizon, not claims of a fully discrete theorem.
 
 \subsection{Common implementation pitfalls to avoid}
 \begin{enumerate}
@@ -1057,9 +1090,9 @@ identity, and each invariant/entropy check that is actually implemented.
   DOFs, and stacked Landau gradients. Test both cell-index inversion and
   matrix symmetry; an inconsistent ordering can masquerade as a
   sign/asymmetry bug.
-  \item \textbf{Ambiguous boundary and flux policies.} Extend
-  \texttt{ProductBoundaryConditions} and \texttt{FluxSelection} with explicit
-  $v_1$/$v_2$ axis information. Missing closures or flux keys must throw, not
+  \item \textbf{Ambiguous boundary and flux policies.}
+  \texttt{ProductBoundaryConditions1D2V} and \texttt{FluxSelection} carry
+  explicit $v_1$/$v_2$ axis information. Missing closures or flux keys throw, not
   default. Keep \texttt{:reflect} explicitly open until implemented, and do
   not silently drop boundary faces if a nonperiodic Poisson/advection term is
   introduced.
@@ -1079,99 +1112,128 @@ identity, and each invariant/entropy check that is actually implemented.
   matrix-free applications, block loops, and sparse directional blocks; build
   dense matrices only for small regression problems.
   \item \textbf{Silent entropy-family mismatch.} The metric bracket mobility
-  and entropy functional must use the same family. In the homogeneous
-  constructor this is enforced automatically; in a new 1D2V model validate
-  it explicitly and throw on mismatch, as the existing bracket model does.
+  and entropy functional must use the same family. Both homogeneous and 1D2V
+  model constructors validate this and throw on mismatch.
 \end{enumerate}
 
-\subsection{Acceptance checklist and minimal test matrix}
-Before claiming a 1D2V layer is working, add tests (and a report script) for
-at least the following:
+\subsection{Regression coverage and known gaps}
+The 1D2V acceptance suite is \texttt{test/test\_metriplectic\_1d2v.jl}; run
+it as part of the full package test command in the Setup section. It currently
+covers:
+\begin{itemize}
+  \item 3-axis cell ordering and inverse indexing, affine map/Jacobian/measure,
+  malformed bounds, tensor polynomial projection, and global vector layout;
+  \item diagonal mass against quadrature assembly, mass apply/solve, face
+  trace orientation, boundary-face zero lifting, local lifting support, and
+  directional constant/linear reproduction;
+  \item entropy, 1D2V isotropic energy, and free-energy gradients against
+  central differences, variational derivative conversion, and invalid
+  entropy-domain rejection;
+  \item periodic Poisson skewness/bracket antisymmetry, explicit nonperiodic
+  rejection, 2V Landau tensor properties, finite-box metric restrictions,
+  spatial-block locality, metric symmetry/negative semidefiniteness,
+  invariant nullspaces, and direct/matrix/matrix-free agreement;
+  \item the 3-direction Vlasov constant-state and mass checks, required
+  per-axis flux keys, derived $J+G$ identity, admissible RK4 stages, and a
+  short trajectory report with explicit \texttt{:open} Jacobi/Casimir verdicts.
+\end{itemize}
+All finite-precision report claims carry assumptions and tolerances. The
+trajectory tests exercise one smooth positive state and a very short time
+horizon; they are not a proof of a discrete H-theorem.
+
+The periodic free-streaming convergence gate is now implemented and
+reproducible with
+\texttt{julia --project=. scripts/vlasov\_1d2v\_transport\_check.jl}.
+For $p=2$, it measured spatial orders $3.19$ and $2.98$ over $N_x=2,4,8$,
+RK4 temporal orders $4.00$ under step halving, and mass drift below
+$1.5\times10^{-14}$. This validates the periodic zero-acceleration transport
+slice only; it does not resolve the boundary mismatch in the combined
+metriplectic model.
+
+The next decision is the velocity-boundary contract. Choose one before
+implementing shared boundary terms:
+\begin{itemize}
+  \item \textbf{Periodic velocity torus:} wrap $v_1,v_2$ in Poisson, Vlasov,
+  and metric connectivity. This is the simplest fully periodic prototype,
+  but is not a finite physical velocity-box model.
+  \item \textbf{Finite velocity box with zero-normal-flux closure:} keep the
+  velocity domain open and derive/implement the compatible boundary terms in
+  Poisson, Vlasov, and Landau structures. Verify mass, both momenta, and
+  energy, rather than assuming zero flux preserves each one.
+  \item \textbf{Finite velocity box with prescribed inflow/outflow or
+  reflection:} specify the incoming data or reflection law and its effect on
+  the metriplectic degeneracies before implementation. Reflection is not
+  currently supported.
+\end{itemize}
+After that choice, follow the gates below in order. Retain existing tests,
+record measured results and assumptions, and do not start Maxwell coupling
+or a production time integrator before the prior gates pass.
 \begin{enumerate}
-  \item \textbf{Geometry and ordering:} cell index/inverse round trip,
-  element Jacobians and measure, partition of unity of basis evaluation,
-  reference-to-physical round trip, and explicit rejection of malformed
-  meshes/bounds.
-  \item \textbf{Mass and projection:} diagonal Legendre mass equals
-  quadrature-assembled product mass on small cells; \texttt{project\_field}
-  reproduces constants and polynomials of degree at most $p$ per axis;
-  mass solve is exact to tolerance; wrong vector lengths throw.
-  \item \textbf{Directional operators and lifting:} broken derivative
-  matrices reproduce constants/linear polynomials; face trace orientation on
-  adjacent cells has the correct sign; single-face lifting has local support;
-  periodic and nonperiodic face policies are separately tested and explicit.
-  \item \textbf{Functionals:} entropy domain rejection; exact-quadrature
-  gradient and variational derivative against central differences for
-  entropy, isotropic 1D2V kinetic energy, and free energy; mass/momentum
-  functional consistency.
-  \item \textbf{Poisson bracket:} matrix skew-symmetry and antisymmetry to
-  roundoff; tested mass/energy/Casimir action residuals; periodic Vlasov
-  oracle convergence in $x,v_1,v_2$; explicit failure for missing
-  \texttt{Fv1}/\texttt{Fv2} flux selections.
-  \item \textbf{Landau metric:} \texttt{LandauKernel(2,eps)} symmetry, PSD,
-  tangency, same-node omission, and $U_\epsilon(0)=0$ behavior for
-  $\epsilon>0$ versus explicit throw for $\epsilon=0$; local-in-$x$ block
-  support (zero off-block coupling); block symmetry/PSD; direct bracket versus
-  matrix representation; negative semidefiniteness of $G_{2V}$; mass,
-  momentum, and energy nullspace residual; explicit finite-box/periodic
-  boundary assumptions.
-  \item \textbf{Derived EoM:} for multiple test functionals,
-  \[
-    \nabla_u A_h^{\mathsf T}\frac{du}{dt}
-    \approx \{A_h,F_h\}_h+(A_h,F_h)_h,
-  \]
-  including the pure-metric limit and homogeneous 2V reduction; compare
-  matrix-free application against an explicitly assembled small matrix.
-  \item \textbf{Diagnostic evolution:} over a short RK4 horizon, invariant
-  drifts, entropy nondecrease, free-energy nonincrease, admissible nodal
-  domain, and strict entropy increase are reported as numerical verdicts with
-  recorded tolerances; domain violations and invalid steps throw; no claim
-  beyond the tested horizon/assumptions.
+  \item \textbf{Implement the selected boundary contract.} Update
+  connectivity, constructors, boundary fluxes, and lifting together.
+  Prohibit unsupported combinations at construction time. Derive and test
+  the boundary contributions to mass, both momenta, and energy; remove the
+  current Poisson/metric mismatch only when these checks pass.
+  \item \textbf{Then: settle the Poisson claim.} Use the existing nonzero
+  coordinate Jacobi diagnostic to isolate a minimal failing triple and check
+  its behavior under mesh refinement. Either derive/test a Jacobi-compatible
+  construction and its Casimirs, or preserve the explicit \texttt{:open}
+  status; skew symmetry by itself is not sufficient.
+  \item \textbf{Then: scale the Landau apply.} Keep the current dense local
+  blocks as a reference. Profile increasing velocity-node counts and spatial
+  quadrature points, then implement a pairwise or matrix-free local kernel.
+  Compare it to the reference and report memory/runtime, $x$ locality,
+  symmetry, sign, mass/momentum/energy nullspaces, and quadrature refinement.
+  Add positivity treatment before claiming dissipation for under-resolved
+  states.
+  \item \textbf{Then: add a fully discrete integrator.} Specify the discrete
+  gradient, admissible state set, and nonlinear residual first. Implement an
+  AVF/discrete-gradient step with admissibility checks at every nonlinear
+  iterate; verify solver residuals, invariants, and entropy behavior under
+  solver and $\Delta t$ refinement. Keep RK4 as a diagnostic reference.
+  \item \textbf{Last: add Maxwell and full coupling.} Test weak curl and
+  constraints independently, then verify field-particle energy exchange.
+  Implement Lorentz acceleration and the end-to-end Vlasov--Maxwell--Landau
+  driver only after the boundary, Poisson, metric, and integrator gates pass.
 \end{enumerate}
 
-\subsection{Suggested file-by-file implementation order}
-A safe extension keeps the existing package and tests untouched and adds the
-new layer in small reviewable slices:
-\begin{enumerate}
-  \item \texttt{Geometry/ProductMesh1D2V.jl}: mesh, element, indexing,
-  boundary conditions, connectivity, face ordering.
-  \item \texttt{Discretization/ProductDGSpace1D2V.jl}: rank-three tensor
-  basis/quadrature, DG space/field, projection, global mass, ordering.
-  \item \texttt{Discretization/ProductOperators1D2V.jl}: face traces and
-  weights, lifting, directional broken gradients and DG gradients, nodal
-  evaluation, quadrature data.
-  \item \texttt{Functionals/derivatives1d2v.jl}: 1D2V energy/entropy/free
-  energy gradients and variational derivatives, with domain checks.
-  \item \texttt{Structures/poisson1d2v.jl}: skew Poisson matrix/apply/bracket
-  and explicit boundary/flux restrictions.
-  \item \texttt{Structures/metric1d2v.jl}: local-in-$x$ Landau block
-  assembly/apply, direct bracket, coefficient matrix for small tests, nullspace
-  helpers.
-  \item \texttt{Models/Vlasov/advection1d2v.jl}: three-direction weak-form
-  Vlasov residual and explicit flux validation.
-  \item \texttt{Models/Metriplectic/bracket\_model1d2v.jl}: derived
-  $J\nabla F+G\nabla F$ RHS; no production time integrator.
-  \item Diagnostics/scripts/tests: a 1D2V report with numerical verdicts and
-  a fixed-step diagnostic script (exit status 1 on violations). Wire includes
-  and exports in \texttt{src/MetriplecticDG.jl} only when each slice's tests
-  pass, and update \texttt{README.md}, \texttt{docs/usage.tex}/PDF, and
-  \texttt{metri-gyro.tex} with explicit status and limitations.
-\end{enumerate}
-The minimal 2V deliverable already in the package is the homogeneous
-\texttt{HomogeneousLandau2VModel}; the full spatial 1D2V deliverable above is
-the next authorized implementation boundary, not part of the current tested
-API.
+The transport regression is in \texttt{test/test\_vlasov\_1d2v\_oracle.jl};
+its standalone command reports spatial and temporal refinement separately.
+It uses periodic conditions on all axes to match the current Poisson and
+Vlasov transport contracts. It is intentionally separate from the metric RK4
+trajectory: it measures transport convergence, not metric structure or an
+H-theorem.
+
+\paragraph{Code map.}
+\texttt{Geometry/ProductMesh1D2V.jl} owns the mesh, cells, boundaries, and
+connectivity. \texttt{Discretization/ProductDGSpace1D2V.jl} and
+\texttt{ProductOperators1D2V.jl} own the rank-three DG data, mass, traces,
+lifting, and directional gradients. \texttt{Functionals/derivatives1d2v.jl}
+owns quadrature and functional derivatives.
+\texttt{Structures/poisson1d2v.jl} and \texttt{metric1d2v.jl} own the
+brackets; \texttt{Models/Vlasov/advection1d2v.jl} and
+\texttt{Models/Metriplectic/bracket\_model1d2v.jl} own the two RHS paths.
+\texttt{Diagnostics/metriplectic\_1d2v.jl} owns the metric diagnostic and
+\texttt{Diagnostics/vlasov\_oracle\_1d2v.jl} owns pure-transport convergence;
+\texttt{test/test\_metriplectic\_1d2v.jl} and
+\texttt{test/test\_vlasov\_1d2v\_oracle.jl} are the focused regression suites.
+The scripts \texttt{metriplectic\_1d2v\_check.jl} and
+\texttt{vlasov\_1d2v\_transport\_check.jl} reproduce the corresponding
+diagnostics.
 
 \section{Example scripts}
 The included demos run a projection/convergence study, the global 1D
-assembly/lifting check, the periodic 1D1V Vlasov oracle check, and the
-bracket-first verification check:
+assembly/lifting check, the periodic 1D1V Vlasov oracle check, the
+bracket-first verification check, the homogeneous 2V prototype, and the
+spatial 1D2V diagnostics:
 \begin{lstlisting}[language=bash]
 julia --project=. scripts/polynomial_projection.jl
 julia --project=. scripts/dg_structure_check.jl
 julia --project=. scripts/vlasov_oracle_check.jl
 julia --project=. scripts/bracket_oracle_check.jl
 julia --project=. scripts/minimal_prototype.jl
+julia --project=. scripts/metriplectic_1d2v_check.jl
+julia --project=. scripts/vlasov_1d2v_transport_check.jl
 \end{lstlisting}
 The Vlasov check prints the discretization configuration (degrees,
 quadrature, mesh, \texttt{dt}, \texttt{T}, acceleration, policies), the full
@@ -1182,7 +1244,10 @@ violation. The bracket check prints its configuration, the 23-verdict report
 \texttt{:violated} verdict. The minimal-prototype script prints the 2V
 configuration, trajectory checkpoints, the derived-EoM/discrete-bracket
 identity diagnostic, and a 9-verdict report, with the same exit-status
-convention.
+convention. The 1D2V script prints its three-axis mesh and polynomial data,
+boundary assumptions, trajectory invariants, all 23 verdicts (including the
+two open mathematical questions), and exits with status 1 if any numerical
+verdict is violated.
 
 \section{Public API summary}
 \begin{center}
@@ -1203,6 +1268,8 @@ Vlasov 1D1V & \texttt{VlasovAdvection1D1V}, \texttt{vlasov\_rhs!}, \texttt{mass\
 Entropies/functionals & \texttt{BoltzmannEntropy}, \texttt{EntropyFunctional}, \texttt{KineticEnergyFunctional}, \texttt{FreeEnergyFunctional} \\
 Brackets/Landau & \texttt{PoissonStructure1D1V}, \texttt{LandauKernel}, \texttt{NodalLandauBracket}, \texttt{LandauMetricStructure} \\
 Bracket model & \texttt{MetriplecticBracketModel}, \texttt{metriplectic\_rhs!} \\
+Spatial 1D2V & \texttt{ProductMesh1D2V}, \texttt{ProductDGSpace1D2V}, \texttt{PoissonStructure1D2V}, \texttt{LandauMetricStructure1D2V}, \texttt{VlasovAdvection1D2V} \\
+1D2V derived RHS & \texttt{MetriplecticBracketModel1D2V}, \texttt{metriplectic\_rhs}, \texttt{metriplectic\_1d2v\_report}, \texttt{run\_metriplectic\_1d2v\_oracle} \\
 Metric discretization & \texttt{NodalLandauBracket}, \texttt{homogeneous\_landau\_2v\_bracket}, \texttt{homogeneous\_landau\_2v\_metric\_matrix} \\
 Derived EoM prototype & \texttt{HomogeneousLandau2VModel}, \texttt{IsotropicKineticEnergyFunctional}, \texttt{homogeneous\_landau\_2v\_rhs}, \texttt{evolve\_homogeneous\_landau\_2v} \\
 Prototype report & \texttt{homogeneous\_landau\_2v\_report}, \texttt{run\_homogeneous\_landau\_2v\_prototype} \\

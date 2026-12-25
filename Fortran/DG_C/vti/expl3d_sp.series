@@ -1,0 +1,1165 @@
+{
+  "file-series-version": "1.0",
+  "files": [
+    {
+      "name": "expl3d_sp_1_30.vti",
+      "time": 0.0491003609
+    },
+    {
+      "name": "expl3d_sp_2_30.vti",
+      "time": 0.0736527154
+    },
+    {
+      "name": "expl3d_sp_3_30.vti",
+      "time": 0.0982070351
+    },
+    {
+      "name": "expl3d_sp_4_30.vti",
+      "time": 0.122762836
+    },
+    {
+      "name": "expl3d_sp_5_30.vti",
+      "time": 0.147318691
+    },
+    {
+      "name": "expl3d_sp_6_30.vti",
+      "time": 0.171872014
+    },
+    {
+      "name": "expl3d_sp_7_30.vti",
+      "time": 0.196418761
+    },
+    {
+      "name": "expl3d_sp_8_30.vti",
+      "time": 0.220953179
+    },
+    {
+      "name": "expl3d_sp_9_30.vti",
+      "time": 0.245467537
+    },
+    {
+      "name": "expl3d_sp_10_30.vti",
+      "time": 0.269951174
+    },
+    {
+      "name": "expl3d_sp_11_30.vti",
+      "time": 0.294392414
+    },
+    {
+      "name": "expl3d_sp_12_30.vti",
+      "time": 0.31877779
+    },
+    {
+      "name": "expl3d_sp_13_30.vti",
+      "time": 0.343096252
+    },
+    {
+      "name": "expl3d_sp_14_30.vti",
+      "time": 0.367350304
+    },
+    {
+      "name": "expl3d_sp_15_30.vti",
+      "time": 0.391522347
+    },
+    {
+      "name": "expl3d_sp_16_30.vti",
+      "time": 0.415628342
+    },
+    {
+      "name": "expl3d_sp_17_30.vti",
+      "time": 0.43965858
+    },
+    {
+      "name": "expl3d_sp_18_30.vti",
+      "time": 0.463610634
+    },
+    {
+      "name": "expl3d_sp_19_30.vti",
+      "time": 0.487370307
+    },
+    {
+      "name": "expl3d_sp_20_30.vti",
+      "time": 0.510839771
+    },
+    {
+      "name": "expl3d_sp_21_30.vti",
+      "time": 0.534073975
+    },
+    {
+      "name": "expl3d_sp_22_30.vti",
+      "time": 0.557116738
+    },
+    {
+      "name": "expl3d_sp_23_30.vti",
+      "time": 0.580021613
+    },
+    {
+      "name": "expl3d_sp_24_30.vti",
+      "time": 0.602811999
+    },
+    {
+      "name": "expl3d_sp_25_30.vti",
+      "time": 0.625515913
+    },
+    {
+      "name": "expl3d_sp_26_30.vti",
+      "time": 0.648206653
+    },
+    {
+      "name": "expl3d_sp_27_30.vti",
+      "time": 0.670923941
+    },
+    {
+      "name": "expl3d_sp_28_30.vti",
+      "time": 0.693676807
+    },
+    {
+      "name": "expl3d_sp_29_30.vti",
+      "time": 0.716415593
+    },
+    {
+      "name": "expl3d_sp_30_30.vti",
+      "time": 0.739227848
+    },
+    {
+      "name": "expl3d_sp_31_30.vti",
+      "time": 0.762037151
+    },
+    {
+      "name": "expl3d_sp_32_30.vti",
+      "time": 0.784950889
+    },
+    {
+      "name": "expl3d_sp_33_30.vti",
+      "time": 0.808064372
+    },
+    {
+      "name": "expl3d_sp_34_30.vti",
+      "time": 0.831242274
+    },
+    {
+      "name": "expl3d_sp_35_30.vti",
+      "time": 0.854654591
+    },
+    {
+      "name": "expl3d_sp_36_30.vti",
+      "time": 0.878256458
+    },
+    {
+      "name": "expl3d_sp_37_30.vti",
+      "time": 0.902055546
+    },
+    {
+      "name": "expl3d_sp_38_30.vti",
+      "time": 0.926047465
+    },
+    {
+      "name": "expl3d_sp_39_30.vti",
+      "time": 0.950226722
+    },
+    {
+      "name": "expl3d_sp_40_30.vti",
+      "time": 0.974555011
+    },
+    {
+      "name": "expl3d_sp_41_30.vti",
+      "time": 0.999008477
+    },
+    {
+      "name": "expl3d_sp_42_30.vti",
+      "time": 1.02367908
+    },
+    {
+      "name": "expl3d_sp_43_30.vti",
+      "time": 1.04841946
+    },
+    {
+      "name": "expl3d_sp_44_30.vti",
+      "time": 1.07334575
+    },
+    {
+      "name": "expl3d_sp_45_30.vti",
+      "time": 1.09853314
+    },
+    {
+      "name": "expl3d_sp_46_30.vti",
+      "time": 1.123767
+    },
+    {
+      "name": "expl3d_sp_47_30.vti",
+      "time": 1.14952712
+    },
+    {
+      "name": "expl3d_sp_48_30.vti",
+      "time": 1.17524033
+    },
+    {
+      "name": "expl3d_sp_49_30.vti",
+      "time": 1.20147389
+    },
+    {
+      "name": "expl3d_sp_50_30.vti",
+      "time": 1.22775292
+    },
+    {
+      "name": "expl3d_sp_51_30.vti",
+      "time": 1.25439668
+    },
+    {
+      "name": "expl3d_sp_52_30.vti",
+      "time": 1.2812791
+    },
+    {
+      "name": "expl3d_sp_53_30.vti",
+      "time": 1.3084674
+    },
+    {
+      "name": "expl3d_sp_54_30.vti",
+      "time": 1.33588461
+    },
+    {
+      "name": "expl3d_sp_55_30.vti",
+      "time": 1.36363855
+    },
+    {
+      "name": "expl3d_sp_56_30.vti",
+      "time": 1.39157988
+    },
+    {
+      "name": "expl3d_sp_57_30.vti",
+      "time": 1.41979687
+    },
+    {
+      "name": "expl3d_sp_58_30.vti",
+      "time": 1.44822176
+    },
+    {
+      "name": "expl3d_sp_59_30.vti",
+      "time": 1.47699219
+    },
+    {
+      "name": "expl3d_sp_60_30.vti",
+      "time": 1.50607349
+    },
+    {
+      "name": "expl3d_sp_61_30.vti",
+      "time": 1.53540272
+    },
+    {
+      "name": "expl3d_sp_62_30.vti",
+      "time": 1.56519262
+    },
+    {
+      "name": "expl3d_sp_63_30.vti",
+      "time": 1.59512702
+    },
+    {
+      "name": "expl3d_sp_64_30.vti",
+      "time": 1.62562007
+    },
+    {
+      "name": "expl3d_sp_65_30.vti",
+      "time": 1.65626471
+    },
+    {
+      "name": "expl3d_sp_66_30.vti",
+      "time": 1.68725968
+    },
+    {
+      "name": "expl3d_sp_67_30.vti",
+      "time": 1.71867828
+    },
+    {
+      "name": "expl3d_sp_68_30.vti",
+      "time": 1.75029074
+    },
+    {
+      "name": "expl3d_sp_69_30.vti",
+      "time": 1.78230694
+    },
+    {
+      "name": "expl3d_sp_70_30.vti",
+      "time": 1.81469948
+    },
+    {
+      "name": "expl3d_sp_71_30.vti",
+      "time": 1.84745624
+    },
+    {
+      "name": "expl3d_sp_72_30.vti",
+      "time": 1.88043735
+    },
+    {
+      "name": "expl3d_sp_73_30.vti",
+      "time": 1.91388113
+    },
+    {
+      "name": "expl3d_sp_74_30.vti",
+      "time": 1.94752179
+    },
+    {
+      "name": "expl3d_sp_75_30.vti",
+      "time": 1.98153653
+    },
+    {
+      "name": "expl3d_sp_76_30.vti",
+      "time": 2.0159587
+    },
+    {
+      "name": "expl3d_sp_77_30.vti",
+      "time": 2.05068911
+    },
+    {
+      "name": "expl3d_sp_78_30.vti",
+      "time": 2.08589557
+    },
+    {
+      "name": "expl3d_sp_79_30.vti",
+      "time": 2.1214148
+    },
+    {
+      "name": "expl3d_sp_80_30.vti",
+      "time": 2.15712354
+    },
+    {
+      "name": "expl3d_sp_81_30.vti",
+      "time": 2.19131202
+    },
+    {
+      "name": "expl3d_sp_82_30.vti",
+      "time": 2.22355739
+    },
+    {
+      "name": "expl3d_sp_83_30.vti",
+      "time": 2.25411637
+    },
+    {
+      "name": "expl3d_sp_84_30.vti",
+      "time": 2.28324127
+    },
+    {
+      "name": "expl3d_sp_85_30.vti",
+      "time": 2.31112391
+    },
+    {
+      "name": "expl3d_sp_86_30.vti",
+      "time": 2.3377957
+    },
+    {
+      "name": "expl3d_sp_87_30.vti",
+      "time": 2.36338231
+    },
+    {
+      "name": "expl3d_sp_88_30.vti",
+      "time": 2.38800752
+    },
+    {
+      "name": "expl3d_sp_89_30.vti",
+      "time": 2.41175609
+    },
+    {
+      "name": "expl3d_sp_90_30.vti",
+      "time": 2.43462604
+    },
+    {
+      "name": "expl3d_sp_91_30.vti",
+      "time": 2.45671163
+    },
+    {
+      "name": "expl3d_sp_92_30.vti",
+      "time": 2.47808236
+    },
+    {
+      "name": "expl3d_sp_93_30.vti",
+      "time": 2.49877927
+    },
+    {
+      "name": "expl3d_sp_94_30.vti",
+      "time": 2.51877379
+    },
+    {
+      "name": "expl3d_sp_95_30.vti",
+      "time": 2.53798525
+    },
+    {
+      "name": "expl3d_sp_96_30.vti",
+      "time": 2.55642899
+    },
+    {
+      "name": "expl3d_sp_97_30.vti",
+      "time": 2.57412793
+    },
+    {
+      "name": "expl3d_sp_98_30.vti",
+      "time": 2.59103748
+    },
+    {
+      "name": "expl3d_sp_99_30.vti",
+      "time": 2.60720858
+    },
+    {
+      "name": "expl3d_sp_100_30.vti",
+      "time": 2.62274502
+    },
+    {
+      "name": "expl3d_sp_101_30.vti",
+      "time": 2.63773672
+    },
+    {
+      "name": "expl3d_sp_102_30.vti",
+      "time": 2.65227651
+    },
+    {
+      "name": "expl3d_sp_103_30.vti",
+      "time": 2.66637193
+    },
+    {
+      "name": "expl3d_sp_104_30.vti",
+      "time": 2.68004647
+    },
+    {
+      "name": "expl3d_sp_105_30.vti",
+      "time": 2.69336081
+    },
+    {
+      "name": "expl3d_sp_106_30.vti",
+      "time": 2.70634745
+    },
+    {
+      "name": "expl3d_sp_107_30.vti",
+      "time": 2.71902454
+    },
+    {
+      "name": "expl3d_sp_108_30.vti",
+      "time": 2.73141048
+    },
+    {
+      "name": "expl3d_sp_109_30.vti",
+      "time": 2.7435218
+    },
+    {
+      "name": "expl3d_sp_110_30.vti",
+      "time": 2.75538067
+    },
+    {
+      "name": "expl3d_sp_111_30.vti",
+      "time": 2.76698921
+    },
+    {
+      "name": "expl3d_sp_112_30.vti",
+      "time": 2.77833258
+    },
+    {
+      "name": "expl3d_sp_113_30.vti",
+      "time": 2.78942994
+    },
+    {
+      "name": "expl3d_sp_114_30.vti",
+      "time": 2.80030581
+    },
+    {
+      "name": "expl3d_sp_115_30.vti",
+      "time": 2.81097197
+    },
+    {
+      "name": "expl3d_sp_116_30.vti",
+      "time": 2.8214227
+    },
+    {
+      "name": "expl3d_sp_117_30.vti",
+      "time": 2.83165587
+    },
+    {
+      "name": "expl3d_sp_118_30.vti",
+      "time": 2.8416919
+    },
+    {
+      "name": "expl3d_sp_119_30.vti",
+      "time": 2.85155248
+    },
+    {
+      "name": "expl3d_sp_120_30.vti",
+      "time": 2.86125963
+    },
+    {
+      "name": "expl3d_sp_121_30.vti",
+      "time": 2.87080241
+    },
+    {
+      "name": "expl3d_sp_122_30.vti",
+      "time": 2.88017075
+    },
+    {
+      "name": "expl3d_sp_123_30.vti",
+      "time": 2.88938435
+    },
+    {
+      "name": "expl3d_sp_124_30.vti",
+      "time": 2.89846193
+    },
+    {
+      "name": "expl3d_sp_125_30.vti",
+      "time": 2.90741516
+    },
+    {
+      "name": "expl3d_sp_126_30.vti",
+      "time": 2.91622785
+    },
+    {
+      "name": "expl3d_sp_127_30.vti",
+      "time": 2.92491274
+    },
+    {
+      "name": "expl3d_sp_128_30.vti",
+      "time": 2.93348279
+    },
+    {
+      "name": "expl3d_sp_129_30.vti",
+      "time": 2.94192124
+    },
+    {
+      "name": "expl3d_sp_130_30.vti",
+      "time": 2.9502326
+    },
+    {
+      "name": "expl3d_sp_131_30.vti",
+      "time": 2.95842828
+    },
+    {
+      "name": "expl3d_sp_132_30.vti",
+      "time": 2.96648842
+    },
+    {
+      "name": "expl3d_sp_133_30.vti",
+      "time": 2.97442078
+    },
+    {
+      "name": "expl3d_sp_134_30.vti",
+      "time": 2.98224038
+    },
+    {
+      "name": "expl3d_sp_135_30.vti",
+      "time": 2.98992997
+    },
+    {
+      "name": "expl3d_sp_136_30.vti",
+      "time": 2.9974893
+    },
+    {
+      "name": "expl3d_sp_137_30.vti",
+      "time": 3.00493359
+    },
+    {
+      "name": "expl3d_sp_138_30.vti",
+      "time": 3.01226035
+    },
+    {
+      "name": "expl3d_sp_139_30.vti",
+      "time": 3.01944929
+    },
+    {
+      "name": "expl3d_sp_140_30.vti",
+      "time": 3.02651743
+    },
+    {
+      "name": "expl3d_sp_141_30.vti",
+      "time": 3.03347563
+    },
+    {
+      "name": "expl3d_sp_142_30.vti",
+      "time": 3.04029699
+    },
+    {
+      "name": "expl3d_sp_143_30.vti",
+      "time": 3.04698884
+    },
+    {
+      "name": "expl3d_sp_144_30.vti",
+      "time": 3.05355417
+    },
+    {
+      "name": "expl3d_sp_145_30.vti",
+      "time": 3.0599847
+    },
+    {
+      "name": "expl3d_sp_146_30.vti",
+      "time": 3.06629224
+    },
+    {
+      "name": "expl3d_sp_147_30.vti",
+      "time": 3.07246125
+    },
+    {
+      "name": "expl3d_sp_148_30.vti",
+      "time": 3.07849822
+    },
+    {
+      "name": "expl3d_sp_149_30.vti",
+      "time": 3.08442273
+    },
+    {
+      "name": "expl3d_sp_150_30.vti",
+      "time": 3.09024719
+    },
+    {
+      "name": "expl3d_sp_151_30.vti",
+      "time": 3.09596964
+    },
+    {
+      "name": "expl3d_sp_152_30.vti",
+      "time": 3.10161031
+    },
+    {
+      "name": "expl3d_sp_153_30.vti",
+      "time": 3.10716618
+    },
+    {
+      "name": "expl3d_sp_154_30.vti",
+      "time": 3.11263721
+    },
+    {
+      "name": "expl3d_sp_155_30.vti",
+      "time": 3.11803631
+    },
+    {
+      "name": "expl3d_sp_156_30.vti",
+      "time": 3.12337587
+    },
+    {
+      "name": "expl3d_sp_157_30.vti",
+      "time": 3.12866419
+    },
+    {
+      "name": "expl3d_sp_158_30.vti",
+      "time": 3.13390695
+    },
+    {
+      "name": "expl3d_sp_159_30.vti",
+      "time": 3.1391108
+    },
+    {
+      "name": "expl3d_sp_160_30.vti",
+      "time": 3.1442777
+    },
+    {
+      "name": "expl3d_sp_161_30.vti",
+      "time": 3.14941388
+    },
+    {
+      "name": "expl3d_sp_162_30.vti",
+      "time": 3.15452428
+    },
+    {
+      "name": "expl3d_sp_163_30.vti",
+      "time": 3.15961264
+    },
+    {
+      "name": "expl3d_sp_164_30.vti",
+      "time": 3.16468179
+    },
+    {
+      "name": "expl3d_sp_165_30.vti",
+      "time": 3.16973216
+    },
+    {
+      "name": "expl3d_sp_166_30.vti",
+      "time": 3.17476133
+    },
+    {
+      "name": "expl3d_sp_167_30.vti",
+      "time": 3.17977108
+    },
+    {
+      "name": "expl3d_sp_168_30.vti",
+      "time": 3.18476325
+    },
+    {
+      "name": "expl3d_sp_169_30.vti",
+      "time": 3.18973816
+    },
+    {
+      "name": "expl3d_sp_170_30.vti",
+      "time": 3.19469135
+    },
+    {
+      "name": "expl3d_sp_171_30.vti",
+      "time": 3.19962194
+    },
+    {
+      "name": "expl3d_sp_172_30.vti",
+      "time": 3.20452991
+    },
+    {
+      "name": "expl3d_sp_173_30.vti",
+      "time": 3.20941546
+    },
+    {
+      "name": "expl3d_sp_174_30.vti",
+      "time": 3.21427896
+    },
+    {
+      "name": "expl3d_sp_175_30.vti",
+      "time": 3.21911898
+    },
+    {
+      "name": "expl3d_sp_176_30.vti",
+      "time": 3.22393548
+    },
+    {
+      "name": "expl3d_sp_177_30.vti",
+      "time": 3.22872971
+    },
+    {
+      "name": "expl3d_sp_178_30.vti",
+      "time": 3.23350316
+    },
+    {
+      "name": "expl3d_sp_179_30.vti",
+      "time": 3.23825753
+    },
+    {
+      "name": "expl3d_sp_180_30.vti",
+      "time": 3.24299446
+    },
+    {
+      "name": "expl3d_sp_181_30.vti",
+      "time": 3.24771542
+    },
+    {
+      "name": "expl3d_sp_182_30.vti",
+      "time": 3.25242158
+    },
+    {
+      "name": "expl3d_sp_183_30.vti",
+      "time": 3.2571128
+    },
+    {
+      "name": "expl3d_sp_184_30.vti",
+      "time": 3.26178811
+    },
+    {
+      "name": "expl3d_sp_185_30.vti",
+      "time": 3.26644785
+    },
+    {
+      "name": "expl3d_sp_186_30.vti",
+      "time": 3.27109202
+    },
+    {
+      "name": "expl3d_sp_187_30.vti",
+      "time": 3.27572032
+    },
+    {
+      "name": "expl3d_sp_188_30.vti",
+      "time": 3.28033212
+    },
+    {
+      "name": "expl3d_sp_189_30.vti",
+      "time": 3.28492645
+    },
+    {
+      "name": "expl3d_sp_190_30.vti",
+      "time": 3.28950219
+    },
+    {
+      "name": "expl3d_sp_191_30.vti",
+      "time": 3.294058
+    },
+    {
+      "name": "expl3d_sp_192_30.vti",
+      "time": 3.29859224
+    },
+    {
+      "name": "expl3d_sp_193_30.vti",
+      "time": 3.30310308
+    },
+    {
+      "name": "expl3d_sp_194_30.vti",
+      "time": 3.30758803
+    },
+    {
+      "name": "expl3d_sp_195_30.vti",
+      "time": 3.31204267
+    },
+    {
+      "name": "expl3d_sp_196_30.vti",
+      "time": 3.31646443
+    },
+    {
+      "name": "expl3d_sp_197_30.vti",
+      "time": 3.320851
+    },
+    {
+      "name": "expl3d_sp_198_30.vti",
+      "time": 3.3252001
+    },
+    {
+      "name": "expl3d_sp_199_30.vti",
+      "time": 3.32950946
+    },
+    {
+      "name": "expl3d_sp_200_30.vti",
+      "time": 3.33377676
+    },
+    {
+      "name": "expl3d_sp_201_30.vti",
+      "time": 3.33799826
+    },
+    {
+      "name": "expl3d_sp_202_30.vti",
+      "time": 3.34215085
+    },
+    {
+      "name": "expl3d_sp_203_30.vti",
+      "time": 3.34622839
+    },
+    {
+      "name": "expl3d_sp_204_30.vti",
+      "time": 3.35023284
+    },
+    {
+      "name": "expl3d_sp_205_30.vti",
+      "time": 3.35416591
+    },
+    {
+      "name": "expl3d_sp_206_30.vti",
+      "time": 3.35802919
+    },
+    {
+      "name": "expl3d_sp_207_30.vti",
+      "time": 3.36182457
+    },
+    {
+      "name": "expl3d_sp_208_30.vti",
+      "time": 3.3655538
+    },
+    {
+      "name": "expl3d_sp_209_30.vti",
+      "time": 3.36921815
+    },
+    {
+      "name": "expl3d_sp_210_30.vti",
+      "time": 3.37281627
+    },
+    {
+      "name": "expl3d_sp_211_30.vti",
+      "time": 3.37634503
+    },
+    {
+      "name": "expl3d_sp_212_30.vti",
+      "time": 3.37980596
+    },
+    {
+      "name": "expl3d_sp_213_30.vti",
+      "time": 3.38320062
+    },
+    {
+      "name": "expl3d_sp_214_30.vti",
+      "time": 3.38653054
+    },
+    {
+      "name": "expl3d_sp_215_30.vti",
+      "time": 3.3897971
+    },
+    {
+      "name": "expl3d_sp_216_30.vti",
+      "time": 3.3930015
+    },
+    {
+      "name": "expl3d_sp_217_30.vti",
+      "time": 3.39614464
+    },
+    {
+      "name": "expl3d_sp_218_30.vti",
+      "time": 3.39922745
+    },
+    {
+      "name": "expl3d_sp_219_30.vti",
+      "time": 3.40225071
+    },
+    {
+      "name": "expl3d_sp_220_30.vti",
+      "time": 3.40521597
+    },
+    {
+      "name": "expl3d_sp_221_30.vti",
+      "time": 3.40812461
+    },
+    {
+      "name": "expl3d_sp_222_30.vti",
+      "time": 3.41097745
+    },
+    {
+      "name": "expl3d_sp_223_30.vti",
+      "time": 3.41377488
+    },
+    {
+      "name": "expl3d_sp_224_30.vti",
+      "time": 3.41651702
+    },
+    {
+      "name": "expl3d_sp_225_30.vti",
+      "time": 3.4192043
+    },
+    {
+      "name": "expl3d_sp_226_30.vti",
+      "time": 3.42183817
+    },
+    {
+      "name": "expl3d_sp_227_30.vti",
+      "time": 3.42442005
+    },
+    {
+      "name": "expl3d_sp_228_30.vti",
+      "time": 3.42695081
+    },
+    {
+      "name": "expl3d_sp_229_30.vti",
+      "time": 3.4294302
+    },
+    {
+      "name": "expl3d_sp_230_30.vti",
+      "time": 3.43185779
+    },
+    {
+      "name": "expl3d_sp_231_30.vti",
+      "time": 3.43423478
+    },
+    {
+      "name": "expl3d_sp_232_30.vti",
+      "time": 3.43656309
+    },
+    {
+      "name": "expl3d_sp_233_30.vti",
+      "time": 3.43884434
+    },
+    {
+      "name": "expl3d_sp_234_30.vti",
+      "time": 3.44107837
+    },
+    {
+      "name": "expl3d_sp_235_30.vti",
+      "time": 3.44326453
+    },
+    {
+      "name": "expl3d_sp_236_30.vti",
+      "time": 3.44540475
+    },
+    {
+      "name": "expl3d_sp_237_30.vti",
+      "time": 3.44750192
+    },
+    {
+      "name": "expl3d_sp_238_30.vti",
+      "time": 3.44955706
+    },
+    {
+      "name": "expl3d_sp_239_30.vti",
+      "time": 3.45156947
+    },
+    {
+      "name": "expl3d_sp_240_30.vti",
+      "time": 3.45353867
+    },
+    {
+      "name": "expl3d_sp_241_30.vti",
+      "time": 3.45546314
+    },
+    {
+      "name": "expl3d_sp_242_30.vti",
+      "time": 3.457344
+    },
+    {
+      "name": "expl3d_sp_243_30.vti",
+      "time": 3.45918225
+    },
+    {
+      "name": "expl3d_sp_244_30.vti",
+      "time": 3.46097875
+    },
+    {
+      "name": "expl3d_sp_245_30.vti",
+      "time": 3.46273542
+    },
+    {
+      "name": "expl3d_sp_246_30.vti",
+      "time": 3.46445466
+    },
+    {
+      "name": "expl3d_sp_247_30.vti",
+      "time": 3.46613772
+    },
+    {
+      "name": "expl3d_sp_248_30.vti",
+      "time": 3.46778562
+    },
+    {
+      "name": "expl3d_sp_249_30.vti",
+      "time": 3.46939997
+    },
+    {
+      "name": "expl3d_sp_250_30.vti",
+      "time": 3.47098335
+    },
+    {
+      "name": "expl3d_sp_251_30.vti",
+      "time": 3.47253735
+    },
+    {
+      "name": "expl3d_sp_252_30.vti",
+      "time": 3.4740628
+    },
+    {
+      "name": "expl3d_sp_253_30.vti",
+      "time": 3.47556126
+    },
+    {
+      "name": "expl3d_sp_254_30.vti",
+      "time": 3.47703497
+    },
+    {
+      "name": "expl3d_sp_255_30.vti",
+      "time": 3.47848676
+    },
+    {
+      "name": "expl3d_sp_256_30.vti",
+      "time": 3.47991792
+    },
+    {
+      "name": "expl3d_sp_257_30.vti",
+      "time": 3.48133024
+    },
+    {
+      "name": "expl3d_sp_258_30.vti",
+      "time": 3.482726
+    },
+    {
+      "name": "expl3d_sp_259_30.vti",
+      "time": 3.48410825
+    },
+    {
+      "name": "expl3d_sp_260_30.vti",
+      "time": 3.48548003
+    },
+    {
+      "name": "expl3d_sp_261_30.vti",
+      "time": 3.4868443
+    },
+    {
+      "name": "expl3d_sp_262_30.vti",
+      "time": 3.48819371
+    },
+    {
+      "name": "expl3d_sp_263_30.vti",
+      "time": 3.48952171
+    },
+    {
+      "name": "expl3d_sp_264_30.vti",
+      "time": 3.49083044
+    },
+    {
+      "name": "expl3d_sp_265_30.vti",
+      "time": 3.4921212
+    },
+    {
+      "name": "expl3d_sp_266_30.vti",
+      "time": 3.49339414
+    },
+    {
+      "name": "expl3d_sp_267_30.vti",
+      "time": 3.49464994
+    },
+    {
+      "name": "expl3d_sp_268_30.vti",
+      "time": 3.49588951
+    },
+    {
+      "name": "expl3d_sp_269_30.vti",
+      "time": 3.49711337
+    },
+    {
+      "name": "expl3d_sp_270_30.vti",
+      "time": 3.49832259
+    },
+    {
+      "name": "expl3d_sp_271_30.vti",
+      "time": 3.49951863
+    },
+    {
+      "name": "expl3d_sp_272_30.vti",
+      "time": 3.50070304
+    },
+    {
+      "name": "expl3d_sp_273_30.vti",
+      "time": 3.50187716
+    },
+    {
+      "name": "expl3d_sp_274_30.vti",
+      "time": 3.50304206
+    },
+    {
+      "name": "expl3d_sp_275_30.vti",
+      "time": 3.50419856
+    },
+    {
+      "name": "expl3d_sp_276_30.vti",
+      "time": 3.50534711
+    },
+    {
+      "name": "expl3d_sp_277_30.vti",
+      "time": 3.50648785
+    },
+    {
+      "name": "expl3d_sp_278_30.vti",
+      "time": 3.5076208
+    },
+    {
+      "name": "expl3d_sp_279_30.vti",
+      "time": 3.50874594
+    },
+    {
+      "name": "expl3d_sp_280_30.vti",
+      "time": 3.5098633
+    },
+    {
+      "name": "expl3d_sp_281_30.vti",
+      "time": 3.51097282
+    },
+    {
+      "name": "expl3d_sp_282_30.vti",
+      "time": 3.51207425
+    },
+    {
+      "name": "expl3d_sp_283_30.vti",
+      "time": 3.51316717
+    },
+    {
+      "name": "expl3d_sp_284_30.vti",
+      "time": 3.51425108
+    },
+    {
+      "name": "expl3d_sp_285_30.vti",
+      "time": 3.51532516
+    },
+    {
+      "name": "expl3d_sp_286_30.vti",
+      "time": 3.51638578
+    },
+    {
+      "name": "expl3d_sp_287_30.vti",
+      "time": 3.51743193
+    },
+    {
+      "name": "expl3d_sp_288_30.vti",
+      "time": 3.51846369
+    },
+    {
+      "name": "expl3d_sp_289_30.vti",
+      "time": 3.51948142
+    },
+    {
+      "name": "expl3d_sp_290_30.vti",
+      "time": 3.52048553
+    }
+  ]
+}

@@ -24,4 +24,6 @@ using SparseArrays
     include("test_brackets.jl")
     include("test_homogeneous_landau_2v.jl")
     include("test_vlasov_oracle.jl")
+    include("test_metriplectic_1d2v.jl")
+    include("test_vlasov_1d2v_oracle.jl")
 end

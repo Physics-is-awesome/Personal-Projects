@@ -4,6 +4,16 @@
 \usepackage{amssymb}
 \usepackage{setspace}
 \usepackage{tipa}
+% tipa redefines \;, \:, \! as text commands, which breaks math spacing/macros (e.g. \implies).
+% Restore standard math spacing in math mode while preserving tipa text commands.
+\let\tipa@semicolon\;
+\let\tipa@colon\:
+\let\tipa@exclam\!
+\AtBeginDocument{%
+  \DeclareRobustCommand{\;}{\ifmmode\mskip\thickmuskip\else\tipa@semicolon\fi}%
+  \DeclareRobustCommand{\:}{\ifmmode\mskip\medmuskip\else\tipa@colon\fi}%
+  \DeclareRobustCommand{\!}{\ifmmode\mskip-\thinmuskip\else\tipa@exclam\fi}%
+}
 \usepackage{tgbonum}
 \usepackage{dirtree}
 \usepackage[hidelinks]{hyperref}
@@ -16,9 +26,12 @@
 \usepackage{float}
 \usepackage{mathtools}
 \usepackage{bm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{tabularx}
 \usepackage{tabularray}
 \usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 % axiom through Axiomthm
 \newtheorem{axiomthm}{Axiom}[chapter]
 % Definition through "definition"
@@ -104,8 +117,8 @@
 \fancyhead[RE]{\bfseries\leftmark}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\footrulewidth}{0pt}
-\addtolength{\headheight}{0.5pt}
-\setlength{\footskip}{0in}
+\setlength{\headheight}{14.5pt}
+\setlength{\footskip}{14pt}
 \renewcommand{\footruleskip}{0pt}
 \fancypagestyle{plain}{%
 \fancyhead{}

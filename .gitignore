@@ -169,9 +169,23 @@ cython_debug/
 
 
 *.dat
+*.csv
+*.tsv
 *.log
 *.aux
 *.hdf5
+*.h5
+*.h5ad
+*.nc
+*.npy
+*.npz
+*.parquet
+*.feather
+*.pvd
+*.vtu
+*.vtk
+*.pvtu
+*.xmf
 *.svg
 *.pptx
 *.mod
@@ -182,9 +196,46 @@ cython_debug/
 *.el
 *.toml
 *.wav
-manim/New/media/videos/*
-*.h5
 # PyPI configuration file
 *.pypirc
 
 *.env
+
+# LaTeX build artifacts
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.synctex(busy)
+*.out
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.lof
+*.lot
+*.cut
+
+# AUCTeX
+.auctex-auto/
+
+# Manim generated media (renders, TeX intermediates, partial movies)
+manim/**/media/
+**/partial_movie_files/
+
+# Build artifacts / binaries
+*.o
+*.a
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local tool outputs
+tools/outputs/
+tools/videos/
